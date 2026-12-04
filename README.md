@@ -25,7 +25,7 @@ All copy lives in [`content/en.json`](content/en.json) and
 ## Quick start
 
 ```bash
-npm install
+npm ci
 npm run dev        # http://localhost:3000  (redirects to /en)
 ```
 
@@ -35,6 +35,11 @@ npm run dev        # http://localhost:3000  (redirects to /en)
 npm run build
 npm run start      # http://localhost:3000
 ```
+
+> **Standalone output:** `next.config.mjs` sets `output: 'standalone'`, so
+> `next start` prints a warning. For a standalone deployment, copy `public`
+> and `.next/static` into `.next/standalone`, then run
+> `node .next/standalone/server.js`. The Docker image below does this for you.
 
 ## Environment variables
 
