@@ -15,7 +15,7 @@ export default async function ContactPage({ params }: { params: Promise<{ lang: 
 
   const rows = [
     { label: o.title, value: o.address },
-    { label: o.emailLabel, value: siteConfig.email, href: isConfiguredEmail(siteConfig.email) ? `mailto:${siteConfig.email}` : undefined },
+    { label: o.emailLabel, value: siteConfig.publicEmail, href: isConfiguredEmail(siteConfig.publicEmail) ? `mailto:${siteConfig.publicEmail}` : undefined },
     { label: o.phoneLabel, value: siteConfig.phone },
     { label: o.linkedinLabel, value: siteConfig.linkedin, href: isSecureExternalUrl(siteConfig.linkedin) ? siteConfig.linkedin : undefined },
   ]

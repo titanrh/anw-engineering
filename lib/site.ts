@@ -2,11 +2,17 @@
  * Central site configuration — edit here, not in components.
  * Replace each [PLACEHOLDER] with verified company details before launch.
  */
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://anw-engineering.com').replace(/\/+$/, '')
+
 export const siteConfig = {
   name: 'ANW Engineering',
   domain: 'anw-engineering.com',
-  url: 'https://anw-engineering.com',
-  email: process.env.CONTACT_TO_EMAIL || '[PLACEHOLDER: contact email]',
+  url: siteUrl,
+  /**
+   * Publicly rendered contact address. Kept separate from CONTACT_TO_EMAIL so
+   * the private notification recipient is never exposed in the UI or JSON-LD.
+   */
+  publicEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || '[PLACEHOLDER: contact email]',
   phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || '[PLACEHOLDER: phone]',
   address: {
     street: process.env.NEXT_PUBLIC_OFFICE_ADDRESS || '[PLACEHOLDER: office address]',

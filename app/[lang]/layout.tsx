@@ -95,7 +95,7 @@ export default async function LangLayout({
         '@id': `${siteConfig.url}/#service`,
         name: siteConfig.name,
         url: siteConfig.url,
-        ...(isConfiguredEmail(siteConfig.email) ? { email: siteConfig.email } : {}),
+        ...(isConfiguredEmail(siteConfig.publicEmail) ? { email: siteConfig.publicEmail } : {}),
         address: {
           '@type': 'PostalAddress',
           addressLocality: 'Rabat',

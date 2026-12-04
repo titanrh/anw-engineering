@@ -78,12 +78,12 @@ export function Footer({ content, lang }: { content: FooterContent; lang: Locale
             <address className="mt-5 space-y-3 text-copy not-italic leading-relaxed text-white/70">
               <p>{f.address}</p>
               <p>
-                {isConfiguredEmail(siteConfig.email) ? (
-                  <a className={linkCls} href={`mailto:${siteConfig.email}`}>
-                    {siteConfig.email}
+                {isConfiguredEmail(siteConfig.publicEmail) ? (
+                  <a className={linkCls} href={`mailto:${siteConfig.publicEmail}`}>
+                    {siteConfig.publicEmail}
                   </a>
                 ) : (
-                  siteConfig.email
+                  siteConfig.publicEmail
                 )}
               </p>
               <p>{siteConfig.phone}</p>

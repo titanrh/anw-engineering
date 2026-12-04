@@ -1,6 +1,11 @@
 node_modules
 .next
 out
-.env*.local
+.env
+.env.*
+!.env.example
 *.log
+*.tsbuildinfo
 .DS_Store
+.build-check
+.config
