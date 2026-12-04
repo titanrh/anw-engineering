@@ -1,0 +1,26 @@
+import { getContent } from '@/lib/content'
+import type { Locale } from '@/lib/i18n'
+import { PageHero } from '@/components/PageHero'
+import { TimelineInteractive } from '@/components/Timeline'
+import { Reveal } from '@/components/Reveal'
+
+export default async function HowWeWorkPage({ params }: { params: Promise<{ lang: Locale }> }) {
+  const { lang } = await params
+  const c = getContent(lang)
+  const w = c.howWeWork
+
+  return (
+    <>
+      <PageHero index="01" eyebrow={w.hero.eyebrow} title={w.hero.title} intro={w.hero.intro} />
+
+      <section className="bg-paper">
+        <div className="mx-auto max-w-shell px-6 section-pad">
+          <TimelineInteractive steps={w.stages} labels={w.labels} />
+          <Reveal className="mt-16 max-w-measure">
+            <p className="border-l-2 border-royal pl-6 text-copy text-secondary">{w.footnote}</p>
+          </Reveal>
+        </div>
+      </section>
+    </>
+  )
+}

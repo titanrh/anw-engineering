@@ -1,0 +1,39 @@
+/**
+ * Central site configuration — edit here, not in components.
+ * Replace each [PLACEHOLDER] with verified company details before launch.
+ */
+export const siteConfig = {
+  name: 'ANW Engineering',
+  domain: 'anw-engineering.com',
+  url: 'https://anw-engineering.com',
+  email: process.env.CONTACT_TO_EMAIL || '[PLACEHOLDER: contact email]',
+  phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || '[PLACEHOLDER: phone]',
+  address: {
+    street: process.env.NEXT_PUBLIC_OFFICE_ADDRESS || '[PLACEHOLDER: office address]',
+    city: 'Rabat',
+    country: 'Morocco',
+  },
+  linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL || '[PLACEHOLDER: LinkedIn URL]',
+  pdf: '/docs/corporate-presentation-2026.pdf',
+}
+
+export function isConfiguredEmail(value: string): boolean {
+  return !/[\r\n]/.test(value) && /^[^\s<>@]+@[^\s<>@]+\.[^\s<>@]+$/.test(value)
+}
+
+export function isSecureExternalUrl(value: string): boolean {
+  try {
+    return new URL(value).protocol === 'https:'
+  } catch {
+    return false
+  }
+}
+
+/**
+ * Feature flags.
+ * The HTR-PM600 page stays OFF until its content is approved for publication.
+ * Set to true to enable /en/htr-pm600 and /fr/htr-pm600.
+ */
+export const featureFlags = {
+  showHtrPage: process.env.NEXT_PUBLIC_FEATURE_HTR === 'true',
+}

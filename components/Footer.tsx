@@ -1,0 +1,134 @@
+import Link from 'next/link'
+import { ArrowRight, Download } from 'lucide-react'
+import { Logo } from './Logo'
+import { LanguageSwitcher } from './LanguageSwitcher'
+import { localizedPath, type Locale } from '@/lib/i18n'
+import { isConfiguredEmail, isSecureExternalUrl, siteConfig } from '@/lib/site'
+import type { Content } from '@/lib/content'
+
+/**
+ * Navy footer: large closing statement + CTA, then four quiet columns.
+ * This statement is the closing CTA on every page (no separate CTA band).
+ */
+type FooterContent = {
+  nav: Content['nav']
+  footer: Content['footer']
+  home: { ctaBand: Content['home']['ctaBand'] }
+  legal: {
+    privacy: { hero: { title: string } }
+    legalNotice: { hero: { title: string } }
+    cookies: { hero: { title: string } }
+  }
+}
+
+export function Footer({ content, lang }: { content: FooterContent; lang: Locale }) {
+  const f = content.footer
+  const statement = content.home.ctaBand
+  const year = new Date().getFullYear()
+
+  const headingCls = 'font-mono text-small uppercase text-white/50'
+  const linkCls = 'text-copy text-white/70 transition-colors duration-150 hover:text-white'
+
+  return (
+    <footer className="bg-navy text-white">
+      <div className="mx-auto max-w-shell px-6 pb-16 pt-24">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
+          <p className="text-h2 max-w-[20ch] lg:col-span-8">{statement.title}</p>
+          <div className="lg:col-span-4 lg:justify-self-end">
+            <Link
+              href={localizedPath(lang, '/contact')}
+              className="inline-flex h-12 items-center gap-2 rounded-sm bg-white px-6 text-copy font-medium text-navy transition-colors duration-150 hover:bg-white/85"
+            >
+              {statement.cta}
+              <ArrowRight size={16} />
+            </Link>
+          </div>
+        </div>
+
+        <div className="mt-20 grid gap-12 border-t border-white/15 pt-14 md:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <Logo />
+            <p className="mt-5 max-w-[36ch] text-copy leading-relaxed text-white/60">{f.mission}</p>
+            <a
+              href={siteConfig.pdf}
+              download
+              className="mt-6 inline-flex min-h-[44px] items-center gap-2 text-copy font-medium text-white/80 transition-colors hover:text-white"
+            >
+              <Download size={16} />
+              {f.downloadLabel}
+            </a>
+            <p className="mt-1 text-small text-white/40">{f.downloadNote}</p>
+          </div>
+
+          <nav aria-label={f.sitemapTitle}>
+            <h3 className={headingCls}>{f.sitemapTitle}</h3>
+            <ul className="mt-5 space-y-3">
+              {content.nav.links.map((link) => (
+                <li key={link.href}>
+                  <Link className={linkCls} href={localizedPath(lang, link.href)}>
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div>
+            <h3 className={headingCls}>{f.contactTitle}</h3>
+            <address className="mt-5 space-y-3 text-copy not-italic leading-relaxed text-white/70">
+              <p>{f.address}</p>
+              <p>
+                {isConfiguredEmail(siteConfig.email) ? (
+                  <a className={linkCls} href={`mailto:${siteConfig.email}`}>
+                    {siteConfig.email}
+                  </a>
+                ) : (
+                  siteConfig.email
+                )}
+              </p>
+              <p>{siteConfig.phone}</p>
+              <p>
+                {isSecureExternalUrl(siteConfig.linkedin) ? (
+                  <a className={linkCls} href={siteConfig.linkedin} target="_blank" rel="noreferrer">
+                    {f.linkedin}
+                  </a>
+                ) : (
+                  f.linkedin
+                )}
+              </p>
+            </address>
+          </div>
+
+          <div>
+            <h3 className={headingCls}>{f.legalTitle}</h3>
+            <ul className="mt-5 space-y-3">
+              <li>
+                <Link className={linkCls} href={localizedPath(lang, '/legal/privacy')}>
+                  {content.legal.privacy.hero.title}
+                </Link>
+              </li>
+              <li>
+                <Link className={linkCls} href={localizedPath(lang, '/legal/legal-notice')}>
+                  {content.legal.legalNotice.hero.title}
+                </Link>
+              </li>
+              <li>
+                <Link className={linkCls} href={localizedPath(lang, '/legal/cookies')}>
+                  {content.legal.cookies.hero.title}
+                </Link>
+              </li>
+            </ul>
+            <div className="mt-8">
+              <LanguageSwitcher dark label={content.nav.languageLabel} />
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-16 flex flex-col justify-between gap-3 border-t border-white/15 pt-8 text-small text-white/40 sm:flex-row">
+          <p>{f.rights.replace('{year}', String(year))}</p>
+          <p className="font-mono uppercase tracking-wide">{siteConfig.domain}</p>
+        </div>
+      </div>
+    </footer>
+  )
+}

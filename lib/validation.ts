@@ -1,0 +1,31 @@
+/**
+ * Shared contact-form validation (used by the client form and the API route).
+ * Sanitisation = strip HTML tags and trim; length limits via zod.
+ */
+import { z } from 'zod'
+
+export const projectTypes = [
+  'work-package',
+  'fixed-price',
+  'dedicated-centre',
+  'catalogue',
+  'other',
+] as const
+
+export type ProjectType = (typeof projectTypes)[number]
+
+const sanitize = (v: string) => v.replace(/<[^>]*>/g, '').trim()
+
+export const contactSchema = z.object({
+  name: z.string().min(2, 'Name is required').max(100).transform(sanitize),
+  company: z.string().min(2, 'Company is required').max(150).transform(sanitize),
+  role: z.string().max(100).optional().transform((v) => (v ? sanitize(v) : v)),
+  email: z.string().email('A valid email is required').max(150).transform(sanitize),
+  phone: z.string().max(40).optional().transform((v) => (v ? sanitize(v) : v)),
+  projectType: z.enum(projectTypes),
+  message: z.string().min(10, 'Please add a few details about your project').max(5000).transform(sanitize),
+  consent: z.boolean().refine((v) => v === true, { message: 'Consent is required' }),
+  website: z.string().max(200).optional(), // honeypot — must stay empty
+})
+
+export type ContactInput = z.infer<typeof contactSchema>

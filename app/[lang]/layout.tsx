@@ -1,0 +1,151 @@
+import type { Metadata, Viewport } from 'next'
+import { notFound } from 'next/navigation'
+import { isLocale, locales, type Locale } from '@/lib/i18n'
+import { getContent } from '@/lib/content'
+import { isConfiguredEmail, isSecureExternalUrl, siteConfig } from '@/lib/site'
+import { Navbar } from '@/components/Navbar'
+import { Footer } from '@/components/Footer'
+import '../globals.css'
+
+/* Self-hosted variable fonts (Fontsource) — served from our own origin,
+   no build-time network dependency. Families are wired to the
+   --font-sans / --font-mono tokens in globals.css. */
+import '@fontsource-variable/inter-tight'
+import '@fontsource-variable/jetbrains-mono'
+
+export const viewport: Viewport = {
+  themeColor: '#0A1F4B',
+}
+
+export function generateStaticParams() {
+  return locales.map((lang) => ({ lang }))
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: string }>
+}): Promise<Metadata> {
+  const { lang: requestedLang } = await params
+  const lang: Locale = isLocale(requestedLang) ? requestedLang : 'en'
+  const c = getContent(lang)
+  const url = `${siteConfig.url}/${lang}`
+
+  return {
+    metadataBase: new URL(siteConfig.url),
+    title: {
+      default: c.meta.title,
+      template: `%s | ${siteConfig.name}`,
+    },
+    description: c.meta.description,
+    alternates: {
+      canonical: url,
+      languages: {
+        en: `${siteConfig.url}/en`,
+        fr: `${siteConfig.url}/fr`,
+      },
+    },
+    icons: {
+      icon: '/favicon.svg',
+      apple: '/apple-touch-icon.png',
+    },
+    openGraph: {
+      type: 'website',
+      url,
+      siteName: siteConfig.name,
+      title: c.meta.title,
+      description: c.meta.description,
+      images: [{ url: `/${lang}/opengraph-image`, width: 1200, height: 630, alt: siteConfig.name }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: c.meta.title,
+      description: c.meta.description,
+      images: [`/${lang}/opengraph-image`],
+    },
+  }
+}
+
+export default async function LangLayout({
+  children,
+  params,
+}: {
+  children: React.ReactNode
+  params: Promise<{ lang: string }>
+}) {
+  const { lang: requestedLang } = await params
+  if (!isLocale(requestedLang)) notFound()
+  const lang = requestedLang as Locale
+  const content = getContent(lang)
+
+  /* Organization + ProfessionalService + LocalBusiness (Rabat). */
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': `${siteConfig.url}/#organization`,
+        name: siteConfig.name,
+        url: siteConfig.url,
+        logo: `${siteConfig.url}/logo.svg`,
+        sameAs: isSecureExternalUrl(siteConfig.linkedin) ? [siteConfig.linkedin] : [],
+      },
+      {
+        '@type': 'ProfessionalService',
+        '@id': `${siteConfig.url}/#service`,
+        name: siteConfig.name,
+        url: siteConfig.url,
+        ...(isConfiguredEmail(siteConfig.email) ? { email: siteConfig.email } : {}),
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'Rabat',
+          addressCountry: 'MA',
+        },
+        areaServed: 'Worldwide',
+      },
+      {
+        '@type': 'LocalBusiness',
+        name: `${siteConfig.name} — Rabat design office`,
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'Rabat',
+          addressCountry: 'MA',
+        },
+      },
+    ],
+  }
+
+  const jsonLdString = JSON.stringify(jsonLd)
+    .replace(/</g, '\\u003c')
+    .replace(/\u2028/g, '\\u2028')
+    .replace(/\u2029/g, '\\u2029')
+
+  return (
+    <html lang={lang}>
+      <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString }} />
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-sm focus:bg-navy focus:px-4 focus:py-2 focus:font-medium focus:text-white"
+        >
+          {content.nav.skip}
+        </a>
+        <Navbar content={{ nav: content.nav }} lang={lang} />
+        <main id="main">{children}</main>
+        <Footer
+          content={{
+            nav: content.nav,
+            footer: content.footer,
+            home: { ctaBand: content.home.ctaBand },
+            legal: {
+              privacy: { hero: { title: content.legal.privacy.hero.title } },
+              legalNotice: { hero: { title: content.legal.legalNotice.hero.title } },
+              cookies: { hero: { title: content.legal.cookies.hero.title } },
+            },
+          }}
+          lang={lang}
+        />
+      </body>
+    </html>
+  )
+}

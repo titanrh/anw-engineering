@@ -1,0 +1,69 @@
+import { Suspense } from 'react'
+import { getContent } from '@/lib/content'
+import type { Locale } from '@/lib/i18n'
+import { isConfiguredEmail, isSecureExternalUrl, siteConfig } from '@/lib/site'
+import { PageHero } from '@/components/PageHero'
+import { SectionHeader } from '@/components/SectionHeader'
+import { ContactForm } from '@/components/ContactForm'
+import { MapPlaceholder } from '@/components/MapPlaceholder'
+import { Reveal } from '@/components/Reveal'
+
+export default async function ContactPage({ params }: { params: Promise<{ lang: Locale }> }) {
+  const { lang } = await params
+  const c = getContent(lang)
+  const o = c.contact.office
+
+  const rows = [
+    { label: o.title, value: o.address },
+    { label: o.emailLabel, value: siteConfig.email, href: isConfiguredEmail(siteConfig.email) ? `mailto:${siteConfig.email}` : undefined },
+    { label: o.phoneLabel, value: siteConfig.phone },
+    { label: o.linkedinLabel, value: siteConfig.linkedin, href: isSecureExternalUrl(siteConfig.linkedin) ? siteConfig.linkedin : undefined },
+  ]
+
+  return (
+    <>
+      <PageHero index="01" eyebrow={c.contact.hero.eyebrow} title={c.contact.hero.title} intro={c.contact.hero.intro} />
+
+      <section className="bg-paper">
+        <div className="mx-auto grid max-w-shell gap-16 px-6 section-pad lg:grid-cols-12">
+          {/* ── Form (Suspense: uses useSearchParams for ?type= preselect) ── */}
+          <Reveal className="lg:col-span-7">
+            <Suspense fallback={null}>
+              <ContactForm content={{ form: c.contact.form, honeypotLabel: c.contact.honeypotLabel }} lang={lang} />
+            </Suspense>
+          </Reveal>
+
+          {/* ── Rabat design office ──────────────────────────────────── */}
+          <aside className="lg:col-span-5">
+            <SectionHeader index="02" eyebrow={o.eyebrow} title={o.title} />
+            <Reveal delay={0.08} className="mt-10">
+              <MapPlaceholder label={o.mapLabel} />
+            </Reveal>
+            <Reveal delay={0.12}>
+              <dl className="mt-10 border-t hairline">
+                {rows.map((row) => (
+                  <div key={row.label} className="grid grid-cols-[110px_1fr] gap-4 border-b hairline py-5">
+                    <dt className="font-mono text-small uppercase text-secondary">{row.label}</dt>
+                    <dd className="text-copy text-navy">
+                      {row.href ? (
+                        <a
+                          href={row.href}
+                          {...(row.href.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})}
+                          className="link-slide font-medium text-royal"
+                        >
+                          {row.value}
+                        </a>
+                      ) : (
+                        row.value
+                      )}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </Reveal>
+          </aside>
+        </div>
+      </section>
+    </>
+  )
+}

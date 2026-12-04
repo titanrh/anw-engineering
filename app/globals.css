@@ -1,0 +1,136 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Font tokens (self-hosted variable fonts, see [lang]/layout.tsx) ── */
+:root {
+  --font-sans: 'Inter Tight Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --navy: #0a1f4b;
+  --royal: #1a3a8a;
+}
+
+/* ── Base ─────────────────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px; /* anchor offset under the sticky navbar */
+}
+
+body {
+  @apply bg-paper font-sans text-ink antialiased;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: var(--royal);
+  color: #ffffff;
+}
+
+/* Visible focus: 2px royal ring, offset — on every interactive element. */
+:focus-visible {
+  outline: 2px solid var(--royal);
+  outline-offset: 3px;
+}
+
+/* Quiet scrollbar. */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(10, 31, 75, 0.25);
+  border-radius: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ── Section rhythm: 72px mobile / 120px desktop, 8px scale ────────── */
+.section-pad {
+  padding-block: 72px;
+}
+@media (min-width: 1024px) {
+  .section-pad {
+    padding-block: 120px;
+  }
+}
+
+/* ── Hairline ─────────────────────────────────────────────────────── */
+.hairline {
+  border-color: rgba(10, 31, 75, 0.12);
+}
+
+/* ── Link underline slide-in (150–200ms) ──────────────────────────── */
+.link-slide {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: background-size 180ms ease-out;
+  padding-bottom: 2px;
+}
+.link-slide:hover {
+  background-size: 100% 1px;
+}
+
+/* ── Hero image treatment: desaturated navy duotone + vignette ────── */
+.hero-img {
+  filter: saturate(0.55) brightness(0.72) contrast(1.05);
+}
+.hero-vignette {
+  background:
+    linear-gradient(to top, rgba(4, 12, 36, 0.88) 0%, rgba(4, 12, 36, 0.45) 45%, rgba(4, 12, 36, 0.25) 100%),
+    linear-gradient(to right, rgba(4, 12, 36, 0.55) 0%, rgba(4, 12, 36, 0) 60%);
+}
+
+/* ── Duotone treatment for the (single) image per inner page ──────── */
+.duotone {
+  filter: grayscale(1) brightness(0.9) contrast(1.05);
+}
+
+/* ── Reduced motion: disable everything ───────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── Print: expertise & governance pages print cleanly ────────────── */
+@media print {
+  nav, footer, .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff;
+    color: #000000;
+  }
+  a {
+    color: #000000;
+    text-decoration: none;
+  }
+  table {
+    border-collapse: collapse;
+  }
+  th, td {
+    border-bottom: 1px solid #999999;
+  }
+  section {
+    padding-block: 24px !important;
+  }
+}

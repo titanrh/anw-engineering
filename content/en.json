@@ -1,0 +1,913 @@
+{
+  "meta": {
+    "title": "ANW Engineering — Nuclear & Industrial Engineering Consultancy, Rabat",
+    "description": "ANW Engineering is a nuclear and industrial engineering consultancy with a dedicated design office in Rabat, Morocco. Design, site coordination and handover — documented, controlled, on time."
+  },
+  "nav": {
+    "skip": "Skip to content",
+    "menuLabel": "Open menu",
+    "closeLabel": "Close menu",
+    "cta": "Start a project",
+    "links": [
+      {
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "label": "About",
+        "href": "/about"
+      },
+      {
+        "label": "Expertise",
+        "href": "/expertise"
+      },
+      {
+        "label": "How we work",
+        "href": "/how-we-work"
+      },
+      {
+        "label": "Engagement models",
+        "href": "/engagement-models"
+      },
+      {
+        "label": "Quality",
+        "href": "/quality"
+      },
+      {
+        "label": "Catalogue",
+        "href": "/catalogue"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact"
+      }
+    ],
+    "mainLabel": "Main navigation",
+    "mobileLabel": "Mobile navigation",
+    "homeLabel": "ANW Engineering home",
+    "languageLabel": "Language selection"
+  },
+  "footer": {
+    "mission": "Nuclear-grade engineering, delivered from a dedicated design centre in Rabat, Morocco.",
+    "sitemapTitle": "Sitemap",
+    "contactTitle": "Contact",
+    "legalTitle": "Legal",
+    "downloadLabel": "Corporate Presentation 2026",
+    "downloadNote": "PDF — placeholder file, replace in /public/docs",
+    "rights": "© {year} ANW Engineering. All rights reserved.",
+    "address": "Rabat, Morocco — [Placeholder: full address]",
+    "linkedin": "LinkedIn — [Placeholder]"
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "Engineering for nuclear and industrial projects",
+      "title": "Design, site coordination and handover",
+      "subtitle": "A nuclear-grade engineering culture, delivered from a dedicated design centre in Rabat, Morocco.",
+      "primaryCta": "Start a project",
+      "secondaryCta": "Explore our expertise",
+      "imageAlt": "Industrial power-generation interior — illustrative placeholder image, replace before publication."
+    },
+    "stats": {
+      "eyebrow": "Our track record",
+      "title": "Experience that carries into every package",
+      "items": [
+        {
+          "value": 24,
+          "suffix": " years",
+          "label": "Founder’s experience across the nuclear industry"
+        },
+        {
+          "value": 15,
+          "suffix": " years",
+          "label": "Project management at operating nuclear facilities in France"
+        },
+        {
+          "value": 1,
+          "label": "Dedicated design office in Rabat, Morocco, serving international clients"
+        }
+      ]
+    },
+    "why": {
+      "eyebrow": "Why clients choose ANW",
+      "title": "An operator’s mindset, applied to every deliverable",
+      "items": [
+        {
+          "title": "Operator’s perspective",
+          "text": "Our founder managed projects at operating nuclear facilities.",
+          "detail": "We design with plant reliability, safety and operability in mind."
+        },
+        {
+          "title": "Single point of contact",
+          "text": "A client-facing lead and a technical lead are assigned to each project.",
+          "detail": "Together, they keep decisions, interfaces and accountability simple."
+        },
+        {
+          "title": "Flexible capacity",
+          "text": "Several disciplines are available under one roof.",
+          "detail": "Experienced engineers supervise additional staff when workload peaks."
+        },
+        {
+          "title": "Controlled quality",
+          "text": "Work orders, delivery records and client feedback are tracked.",
+          "detail": "Performance indicators are followed through a quality management plan."
+        }
+      ]
+    },
+    "expertise": {
+      "eyebrow": "Our expertise",
+      "title": "From feasibility to handover",
+      "items": [
+        {
+          "title": "Engineering studies",
+          "text": "Feasibility, concept and detailed design; 2D drawings and 3D models; mechanical tooling."
+        },
+        {
+          "title": "Analysis and fabrication",
+          "text": "Finite element analysis, structural steelwork, pressure equipment and welding — designed for robustness."
+        },
+        {
+          "title": "Standards and safety",
+          "text": "CODAP and French nuclear pressure equipment requirements (ESPN) where applicable, risk management and safety reviews."
+        }
+      ],
+      "toolsTitle": "Tools we work with",
+      "tools": [
+        "CATIA",
+        "SOLIDWORKS",
+        "Creo",
+        "Inventor",
+        "AutoCAD",
+        "Ansys",
+        "Robot Structural Analysis",
+        "Mecaflux"
+      ],
+      "cta": "Explore our expertise"
+    },
+    "lifecycle": {
+      "eyebrow": "Project lifecycle",
+      "title": "Six stages, one controlled path to acceptance",
+      "steps": [
+        {
+          "title": "Feasibility and preliminary design",
+          "text": "Feasibility note; Assumptions; Baseline schedule."
+        },
+        {
+          "title": "Design and construction documentation",
+          "text": "Interface register; Drawing tracker; Approval tracker."
+        },
+        {
+          "title": "Site preparation",
+          "text": "Package schedules; Readiness checklist; Inspection schedule."
+        },
+        {
+          "title": "Construction coordination",
+          "text": "Meeting minutes; Updated schedules; Action log."
+        },
+        {
+          "title": "Testing and handover",
+          "text": "Test records; Test results; As-built documentation."
+        },
+        {
+          "title": "Owner acceptance",
+          "text": "Draft acceptance records; Close-out follow-up."
+        }
+      ],
+      "cta": "See how we work",
+      "stagesLabel": "Project stages"
+    },
+    "engagement": {
+      "eyebrow": "Engagement models",
+      "title": "Choose how we work together",
+      "items": [
+        {
+          "title": "Engineering work packages",
+          "text": "On-site or remote teams deliver a defined study. The client and ANW agree the input data, specialist skills and scope."
+        },
+        {
+          "title": "Fixed-price deliverables",
+          "text": "ANW assigns the team, manages the workload and delivers against an agreed scope, price and schedule."
+        },
+        {
+          "title": "Dedicated engineering centre",
+          "text": "A client-facing lead and the Rabat design office coordinate recurring packages through shared work orders, a quality plan and agreed rates.",
+          "badge": "Recommended for recurring needs"
+        }
+      ],
+      "cta": "Compare engagement models"
+    },
+    "ctaBand": {
+      "title": "Let's engineer your next project together.",
+      "text": "From design studies to project delivery, with the rigor of the nuclear industry.",
+      "cta": "Start a project"
+    },
+    "intro": {
+      "eyebrow": "From first study to formal handover",
+      "text": "ANW Engineering was founded by Anwar Ouazzani-Chahdi after a career spent managing projects inside the nuclear industry. That experience shapes how we work: documented deliverables, clear interfaces, controlled quality and a single point of contact from first study to formal handover.",
+      "quote": "We support nuclear and industrial clients with system design, safety reviews and the coordination of engineering work packages."
+    }
+  },
+  "about": {
+    "hero": {
+      "eyebrow": "About ANW Engineering",
+      "title": "Built inside the nuclear industry",
+      "intro": "ANW Engineering was founded on a simple observation: nuclear and industrial projects succeed when engineering is documented, interfaces are clear and quality is controlled from the first study to formal handover."
+    },
+    "story": {
+      "eyebrow": "Our story",
+      "title": "A career inside the industry, a company built on its discipline",
+      "paragraphs": [
+        "ANW Engineering was founded by Anwar Ouazzani-Chahdi, drawing on 24 years in the nuclear sector.",
+        "His experience includes 15 years of project management at operating nuclear facilities in France.",
+        "ANW Engineering serves international clients from its dedicated design office in Rabat, Morocco."
+      ]
+    },
+    "founder": {
+      "eyebrow": "The founder",
+      "name": "Anwar Ouazzani-Chahdi",
+      "role": "Founder",
+      "bio": "Anwar Ouazzani-Chahdi is the founder of ANW Engineering. His experience includes 24 years in the nuclear sector and 15 years of project management at operating nuclear facilities in France. ANW Engineering operates a design office in Rabat.",
+      "quote": "[PLACEHOLDER: founder quote]",
+      "photoPlaceholder": "[PLACEHOLDER: founder photo]"
+    },
+    "principles": {
+      "eyebrow": "How we work",
+      "title": "Four principles, applied to every package",
+      "items": [
+        {
+          "title": "Documented deliverables",
+          "text": "Work is recorded from the agreed scope through delivery."
+        },
+        {
+          "title": "Clear interfaces",
+          "text": "Responsibilities and interfaces are made explicit for each work package."
+        },
+        {
+          "title": "Controlled quality",
+          "text": "Work orders, delivery records, client feedback and performance indicators are tracked in a quality management plan."
+        },
+        {
+          "title": "Single point of contact",
+          "text": "A client-facing lead and a technical lead keep decisions and accountability clear."
+        }
+      ]
+    },
+    "ctaBand": {
+      "title": "Let’s engineer your next project together.",
+      "text": "Tell us about your project. We reply with a clear next step.",
+      "cta": "Start a project"
+    }
+  },
+  "expertise": {
+    "hero": {
+      "eyebrow": "Our expertise",
+      "title": "Engineering, analysis and standards — under one roof",
+      "intro": "Three complementary areas of expertise, delivered from our design office in Rabat with the discipline of the nuclear industry."
+    },
+    "sections": [
+      {
+        "title": "Engineering studies",
+        "text": "From feasibility to detailed design, we produce the documentation that lets a project move: clear assumptions, controlled drawings and models that match the site.",
+        "points": [
+          "Feasibility studies",
+          "Concept and detailed design",
+          "2D drawings",
+          "3D models",
+          "Mechanical tooling"
+        ]
+      },
+      {
+        "title": "Analysis and fabrication",
+        "text": "Calculation and fabrication engineering, sized and checked for the real conditions of the plant — not just for the nominal case.",
+        "points": [
+          "Finite element analysis",
+          "Structural steelwork",
+          "Pressure equipment",
+          "Welding",
+          "Design robustness"
+        ]
+      },
+      {
+        "title": "Standards and safety",
+        "text": "Designs are checked against the applicable codes and requirements, with risk management and safety reviews built into the process.",
+        "points": [
+          "CODAP",
+          "French nuclear pressure equipment requirements (ESPN), as applicable",
+          "Risk management",
+          "Safety reviews"
+        ]
+      }
+    ],
+    "tools": {
+      "eyebrow": "Tools and methods",
+      "title": "The tools we work with",
+      "items": [
+        "CATIA",
+        "SOLIDWORKS",
+        "Creo",
+        "Inventor",
+        "AutoCAD",
+        "Ansys",
+        "Robot Structural Analysis",
+        "Mecaflux"
+      ]
+    },
+    "ctaBand": {
+      "title": "Let’s engineer your next project together.",
+      "text": "Tell us about your project. We reply with a clear next step.",
+      "cta": "Start a project"
+    }
+  },
+  "howWeWork": {
+    "hero": {
+      "eyebrow": "Project lifecycle",
+      "title": "How we work: six stages to acceptance",
+      "intro": "Every package follows the same controlled path — from feasibility to formal owner acceptance. Select a stage to see its deliverables."
+    },
+    "stages": [
+      {
+        "title": "Feasibility and preliminary design",
+        "text": "Establish feasibility, assumptions and a baseline schedule before detailed design.",
+        "deliverables": [
+          "Feasibility note",
+          "Assumptions",
+          "Baseline schedule"
+        ]
+      },
+      {
+        "title": "Design and construction documentation",
+        "text": "Develop and control the design documentation and interfaces through review and approval.",
+        "deliverables": [
+          "Interface register",
+          "Drawing tracker",
+          "Approval tracker"
+        ]
+      },
+      {
+        "title": "Site preparation",
+        "text": "Prepare packages, readiness checks and inspection planning before work starts on site.",
+        "deliverables": [
+          "Package schedules",
+          "Readiness checklist",
+          "Inspection schedule"
+        ]
+      },
+      {
+        "title": "Construction coordination",
+        "text": "Coordinate progress, decisions and actions with the project team.",
+        "deliverables": [
+          "Meeting minutes",
+          "Updated schedules",
+          "Action log"
+        ]
+      },
+      {
+        "title": "Testing and handover",
+        "text": "Record test results and compile the documentation needed for handover.",
+        "deliverables": [
+          "Test records",
+          "Test results",
+          "As-built documentation"
+        ]
+      },
+      {
+        "title": "Owner acceptance",
+        "text": "Support the owner’s formal review and close-out of the works.",
+        "deliverables": [
+          "Draft acceptance records",
+          "Close-out follow-up"
+        ]
+      }
+    ],
+    "footnote": "Scope is agreed per package with the owner and contractors; the owner formally accepts the works.",
+    "ctaBand": {
+      "title": "Let’s engineer your next project together.",
+      "text": "Tell us about your project. We reply with a clear next step.",
+      "cta": "Start a project"
+    },
+    "labels": {
+      "stages": "Project stages",
+      "stage": "Stage",
+      "deliverables": "Deliverables"
+    }
+  },
+  "engagement": {
+    "hero": {
+      "eyebrow": "Engagement models",
+      "title": "Three ways to work with us",
+      "intro": "From a single study to a dedicated centre: choose the model that matches the rhythm of your project."
+    },
+    "models": [
+      {
+        "title": "Engineering work packages",
+        "text": "On-site or remote teams deliver a defined study. The client and ANW agree the input data, specialist skills and scope.",
+        "bestFor": "A defined study or work package",
+        "featured": false
+      },
+      {
+        "title": "Fixed-price deliverables",
+        "text": "ANW assigns the team, manages the workload and delivers against an agreed scope, price and schedule.",
+        "bestFor": "A clearly scoped deliverable",
+        "featured": false
+      },
+      {
+        "title": "Dedicated engineering centre",
+        "text": "A client-facing lead and the Rabat design office coordinate recurring packages through shared work orders, a quality plan and agreed rates.",
+        "bestFor": "Recurring engineering needs",
+        "badge": "Recommended for recurring needs",
+        "featured": true
+      }
+    ],
+    "note": "All models follow the same quality discipline: documented deliverables, clear interfaces and controlled release.",
+    "ctaBand": {
+      "title": "Let’s engineer your next project together.",
+      "text": "Tell us about your project. We reply with a clear next step.",
+      "cta": "Start a project"
+    }
+  },
+  "dedicatedCentre": {
+    "hero": {
+      "eyebrow": "Engagement model",
+      "title": "The Dedicated Engineering Centre",
+      "intro": "A dedicated design team in Rabat, led by a single point of contact, with a governance rhythm built around your needs."
+    },
+    "flow": {
+      "eyebrow": "How it flows",
+      "title": "From your need to your approval",
+      "topNode": {
+        "title": "Steering committee",
+        "text": "Provides oversight above the recurring work-order flow."
+      },
+      "nodes": [
+        {
+          "title": "Client need",
+          "text": "The client defines the requirement and work package."
+        },
+        {
+          "title": "Centre leads",
+          "text": "The client-facing and technical leads coordinate the work order."
+        },
+        {
+          "title": "Design team, Rabat",
+          "text": "The design team carries out the agreed engineering work."
+        },
+        {
+          "title": "Centre leads",
+          "text": "The leads coordinate checks, delivery records and interfaces."
+        },
+        {
+          "title": "Client approval",
+          "text": "The client reviews and approves the deliverables."
+        }
+      ]
+    },
+    "benefits": {
+      "eyebrow": "Why a centre",
+      "title": "Accountability, capacity and continuity",
+      "items": [
+        {
+          "title": "Accountability",
+          "text": "A lead is assigned to each work order; quality, schedule and workload are tracked through agreed indicators."
+        },
+        {
+          "title": "Flexible capacity",
+          "text": "Several disciplines are available; experienced engineers supervise temporary staff when workload peaks."
+        },
+        {
+          "title": "Continuity",
+          "text": "Lessons learned are captured, team skills grow and the client keeps a single contact for follow-up."
+        }
+      ]
+    },
+    "roadmap": {
+      "eyebrow": "Roadmap",
+      "title": "Getting started, then improving",
+      "items": [
+        {
+          "period": "Months 0–2",
+          "title": "Align the teams",
+          "text": "Identify recurring activities, agree working methods and define a first list of deliverables."
+        },
+        {
+          "period": "From month 3",
+          "title": "Review and refine",
+          "text": "Review initial packages with the client; adjust scope, workload and coordination."
+        },
+        {
+          "period": "Scale up",
+          "title": "Extend capacity",
+          "text": "Extend the catalogue and team capacity as workload becomes more predictable."
+        }
+      ]
+    },
+    "contracting": {
+      "eyebrow": "Contracting",
+      "title": "Three steps to a framework",
+      "items": [
+        {
+          "title": "Agree the framework",
+          "text": "Agree confidentiality terms and the framework order, including how work orders draw on the budget, term and renewal option."
+        },
+        {
+          "title": "Set rates by activity",
+          "text": "Set daily rates for design, checking, verification, supervision and project management."
+        },
+        {
+          "title": "Price recurring deliverables",
+          "text": "Classify packages by complexity: definition files, general arrangements, models, sizing and calculations."
+        }
+      ]
+    },
+    "ctaBand": {
+      "title": "Let’s engineer your next project together.",
+      "text": "Tell us about your project. We reply with a clear next step.",
+      "cta": "Start a project"
+    },
+    "imageAlt": "Engineering design office — illustrative placeholder image, replace before publication."
+  },
+  "quality": {
+    "hero": {
+      "eyebrow": "Quality and governance",
+      "title": "Controlled quality, visible governance",
+      "intro": "Quality is not a department at ANW Engineering — it is the way work is ordered, recorded and released."
+    },
+    "process": {
+      "eyebrow": "Work order process",
+      "title": "Four steps, no exceptions",
+      "steps": [
+        {
+          "title": "Define the scope",
+          "text": "Agree inputs, deliverables, acceptance criteria, milestones and price, with technical leads and quality targets."
+        },
+        {
+          "title": "Approve the work",
+          "text": "The centre lead, contract manager and client technical representative approve the work order and confirm the schedule."
+        },
+        {
+          "title": "Record delivery",
+          "text": "Record delivery and client feedback, and track quality and delivery indicators in the quality plan."
+        },
+        {
+          "title": "Invoice completed work",
+          "text": "Work orders closed during the month are invoiced and deducted from the open purchase order."
+        }
+      ]
+    },
+    "ims": {
+      "eyebrow": "Integrated management system",
+      "title": "Records that make quality auditable",
+      "items": [
+        {
+          "title": "Work order records",
+          "text": "Record scope, inputs, milestones, agreed price and expected deliverables for each work order."
+        },
+        {
+          "title": "Client feedback",
+          "text": "Assess feedback and corrective actions at close-out; review them at the next project meeting."
+        },
+        {
+          "title": "Performance indicators",
+          "text": "Delivery against milestones, deliverable quality and cost against budget inform improvement."
+        }
+      ]
+    },
+    "governance": {
+      "eyebrow": "Governance rhythm",
+      "title": "Meetings with an agenda and an owner",
+      "columns": [
+        "Frequency",
+        "Agenda",
+        "Participants"
+      ],
+      "rows": [
+        [
+          "Weekly coordination",
+          "Review current workload; resolve issues holding up delivery; approve work-order estimates; confirm delivery.",
+          "Prime contractor’s technical representative; ANW centre lead"
+        ],
+        [
+          "Monthly review (RCOM)",
+          "Review all work orders and client satisfaction indicators; agree actions; share the workload forecast.",
+          "Prime contractor’s discipline manager; ANW discipline technical lead; ANW centre lead"
+        ],
+        [
+          "Quarterly review (RCOT)",
+          "Review all work orders and client satisfaction indicators; agree actions; share the workload forecast.",
+          "Prime contractor’s discipline and operations managers; ANW contract manager"
+        ],
+        [
+          "Half-yearly steering committee",
+          "Review the quality audit and the project quality management plan.",
+          "Prime contractor’s discipline and operations managers; ANW contract manager, quality and commercial teams"
+        ]
+      ]
+    },
+    "ctaBand": {
+      "title": "Let’s engineer your next project together.",
+      "text": "Tell us about your project. We reply with a clear next step.",
+      "cta": "Start a project"
+    }
+  },
+  "catalogue": {
+    "hero": {
+      "eyebrow": "Service catalogue",
+      "title": "A catalogue built to be used",
+      "intro": "Services are identified, classified by complexity and priced — so ordering engineering is simple and predictable."
+    },
+    "steps": {
+      "eyebrow": "How it works",
+      "title": "Identify, classify, put into use",
+      "items": [
+        {
+          "title": "Identify recurring services",
+          "text": "Cover the activities the client expects to outsource most frequently."
+        },
+        {
+          "title": "Classify and price",
+          "text": "Group services by complexity—simple, complex or very complex—and define a unit price for each level."
+        },
+        {
+          "title": "Put the catalogue into use",
+          "text": "The client’s technical lead requests a service directly or submits a separate work order."
+        }
+      ]
+    },
+    "examples": {
+      "eyebrow": "Example lines",
+      "title": "What the catalogue contains",
+      "columns": [
+        "Category",
+        "Example lines"
+      ],
+      "rows": [
+        [
+          "Studies",
+          "Preliminary design (APS); detailed preliminary design (APD); detailed engineering study (ED); design definition package (DD)."
+        ],
+        [
+          "Calculations and sizing",
+          "Analytical calculations; individual component calculations; post-processing of results; subassembly and comparative studies."
+        ],
+        [
+          "Individual services",
+          "General arrangement drawing from a 3D model; CAD assembly model from a drawing."
+        ]
+      ]
+    },
+    "note": "Unit prices by complexity available on request.",
+    "cta": "Request the catalogue",
+    "ctaBand": {
+      "title": "Let’s engineer your next project together.",
+      "text": "Tell us about your project. We reply with a clear next step.",
+      "cta": "Start a project"
+    }
+  },
+  "htr": {
+    "hero": {
+      "eyebrow": "HTR-PM600 for Morocco",
+      "title": "HTR-PM600 for Morocco",
+      "intro": "A preliminary, illustrative concept under study. Moroccan context: electricity demand was about 49 TWh in 2025; the national desalination target is above 1.7 billion m³ per year by 2030."
+    },
+    "disclaimer": "Preliminary, illustrative, under study",
+    "overview": {
+      "eyebrow": "Concept and potential outlets",
+      "title": "Six modules, a shared turbine-generator, three potential outlets",
+      "items": [
+        {
+          "value": "1,500 MWth",
+          "label": "Six 250 MWth modules feeding a common turbine and generator."
+        },
+        {
+          "value": "750 °C / ~566 °C",
+          "label": "Helium core outlet / main steam, respectively."
+        },
+        {
+          "value": "600 MWe-class",
+          "label": "Reference unit."
+        }
+      ],
+      "intro": "Six 250 MWth modules provide 1,500 MWth in total to a common turbine and generator. Potential outlets are grid electricity, desalination and hydrogen, sized to Moroccan demand, the site and sales contracts."
+    },
+    "timeline": {
+      "eyebrow": "Reference points and planning",
+      "title": "Studies, decisions and target acceptance",
+      "items": [
+        {
+          "period": "Since 2023",
+          "title": "Shidaowan demonstrator",
+          "text": "The reference demonstrator has been in commercial operation since 2023."
+        },
+        {
+          "period": "Since Nov 2026",
+          "title": "HTR-PM600S at Xuwei",
+          "text": "The HTR-PM600S reference project has been under construction at Xuwei since November 2026."
+        },
+        {
+          "period": "Early 2027",
+          "title": "Studies and site assessment",
+          "text": "Studies and site assessment start early 2027. M3: scoping; M9: preliminary design; M12: go/no-go decision."
+        },
+        {
+          "period": "End 2029–end 2031",
+          "title": "Definitive acceptance target",
+          "text": "End 2029 is a very accelerated target; end 2031 is the five-year scenario. Both remain subject to the competent authorities."
+        }
+      ]
+    },
+    "governance": {
+      "eyebrow": "Governance split",
+      "title": "Roles and responsibilities",
+      "items": [
+        {
+          "title": "Owner",
+          "text": "Sets project requirements, contracts and formally accepts the works."
+        },
+        {
+          "title": "Supplier and builders",
+          "text": "Document the solution and deliver their agreed packages and tests."
+        },
+        {
+          "title": "Future operator",
+          "text": "Prepares operations, maintenance and commissioning."
+        },
+        {
+          "title": "ANW Engineering",
+          "text": "Under mandate, coordinates local studies, interfaces, schedule and documentation."
+        },
+        {
+          "title": "Competent authorities",
+          "text": "Review the files and issue decisions within their remit."
+        }
+      ]
+    },
+    "ctaBand": {
+      "title": "Discuss the preliminary concept",
+      "text": "For enquiries about this illustrative concept, contact ANW Engineering.",
+      "cta": "Contact ANW Engineering"
+    },
+    "conditions": {
+      "eyebrow": "Conditions to progress",
+      "title": "Subject to further definition",
+      "items": [
+        "Export offer and site-specific safety case.",
+        "Site and environmental studies.",
+        "Identified operator and national spent-fuel strategy."
+      ]
+    }
+  },
+  "contact": {
+    "hero": {
+      "eyebrow": "Contact",
+      "title": "Request a proposal",
+      "intro": "Tell us about your project — we reply with a clear next step."
+    },
+    "form": {
+      "name": "Full name",
+      "company": "Company",
+      "role": "Role",
+      "email": "Email",
+      "phone": "Phone",
+      "projectType": "Project type",
+      "projectTypePlaceholder": "Select a project type",
+      "projectTypes": {
+        "work-package": "Engineering work package",
+        "fixed-price": "Fixed-price deliverable",
+        "dedicated-centre": "Dedicated engineering centre",
+        "catalogue": "Catalogue request",
+        "other": "Other"
+      },
+      "message": "Your project",
+      "file": "Attachment (optional)",
+      "fileHint": "PDF, max 10 MB",
+      "consent": "I agree that ANW Engineering may process my data to respond to this request. See the privacy policy.",
+      "submit": "Send request",
+      "successTitle": "Request sent",
+      "successMessage": "Thank you. Your request has been received — we will get back to you shortly.",
+      "errorMessage": "Something went wrong. Please try again or email us directly.",
+      "privacyNote": "Your data is used only to respond to your request.",
+      "validation": {
+        "required": "This field is required.",
+        "email": "Enter a valid email address.",
+        "projectType": "Select a project type.",
+        "message": "Please provide at least 10 characters.",
+        "consent": "Consent is required.",
+        "fileType": "Only PDF files are accepted.",
+        "fileSize": "The PDF must not exceed 10 MB."
+      },
+      "serverErrors": {
+        "tooMany": "Too many requests. Please try again later.",
+        "invalidRequest": "Invalid request. Please try again.",
+        "fileType": "Only PDF files are accepted.",
+        "fileSize": "The PDF must not exceed 10 MB.",
+        "invalidData": "Please check the form fields and try again.",
+        "emailDisabled": "Email delivery is not configured. Please contact ANW Engineering directly.",
+        "emailFailure": "Email delivery failed. Please try again or contact ANW Engineering directly."
+      }
+    },
+    "office": {
+      "eyebrow": "Our office",
+      "title": "Design Office, Rabat",
+      "address": "ANW Engineering, Design Office, Rabat, Morocco",
+      "emailLabel": "Email",
+      "phoneLabel": "Phone",
+      "linkedinLabel": "LinkedIn",
+      "mapLabel": "Rabat, Morocco"
+    },
+    "autoReply": {
+      "subject": "Your message to ANW Engineering",
+      "greeting": "Dear {name},",
+      "body": "Thank you for contacting ANW Engineering. We have received your request and will respond as soon as possible.",
+      "closing": "ANW Engineering — Design Office, Rabat"
+    },
+    "honeypotLabel": "Website"
+  },
+  "legal": {
+    "privacy": {
+      "hero": {
+        "eyebrow": "Legal",
+        "title": "Privacy policy",
+        "intro": "[PLACEHOLDER: legal review and data-controller details required.]"
+      },
+      "sections": [
+        {
+          "heading": "Data we collect",
+          "paragraphs": [
+            "When you submit the contact or proposal-request form, we collect the information you provide: name, company, role, email, phone, project type, message and any attached file.",
+            "[Placeholder — confirm the exact data collected and the legal basis for processing.]"
+          ]
+        },
+        {
+          "heading": "How we use it",
+          "paragraphs": [
+            "Your data is used only to respond to your request and to prepare a proposal where applicable. It is never sold or shared for marketing purposes."
+          ]
+        },
+        {
+          "heading": "Retention and your rights",
+          "paragraphs": [
+            "[Placeholder — retention period and how to exercise your rights (access, rectification, deletion) via [PLACEHOLDER: contact email].]"
+          ]
+        },
+        {
+          "heading": "Cookies and analytics",
+          "paragraphs": [
+            "This site sets no tracking cookies before consent. If privacy-friendly analytics (such as Plausible) are enabled, they run without cross-site tracking. See the cookie notice."
+          ]
+        }
+      ]
+    },
+    "legalNotice": {
+      "hero": {
+        "eyebrow": "Legal",
+        "title": "Legal notice",
+        "intro": "[PLACEHOLDER: registered company details and legal review required.]"
+      },
+      "sections": [
+        {
+          "heading": "Publisher",
+          "paragraphs": [
+            "ANW Engineering — [Placeholder: legal form, registration number, registered office address].",
+            "Domain: anw-engineering.com."
+          ]
+        },
+        {
+          "heading": "Content",
+          "paragraphs": [
+            "The content of this site is provided for information purposes. [Placeholder — terms of use, intellectual property and liability wording to be provided by counsel.]"
+          ]
+        },
+        {
+          "heading": "Contact",
+          "paragraphs": [
+            "For any question about this site, contact us via the contact page or at [PLACEHOLDER: contact email]."
+          ]
+        }
+      ]
+    },
+    "cookies": {
+      "hero": {
+        "eyebrow": "Legal",
+        "title": "Cookie notice",
+        "intro": "[PLACEHOLDER: confirm essential storage and analytics configuration before publication.]"
+      },
+      "sections": [
+        {
+          "heading": "Essential cookies",
+          "paragraphs": [
+            "The site uses only strictly necessary storage (for example, to remember your language choice). No tracking takes place before consent."
+          ]
+        },
+        {
+          "heading": "Analytics",
+          "paragraphs": [
+            "If privacy-friendly analytics are enabled (for example Plausible), they are cookieless or use first-party, anonymised measurement. [Placeholder — confirm the analytics provider and configuration.]"
+          ]
+        }
+      ]
+    }
+  },
+  "notFound": {
+    "title": "This page could not be found.",
+    "text": "The page you are looking for has been moved or does not exist.",
+    "home": "Home"
+  }
+}

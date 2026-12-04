@@ -1,0 +1,185 @@
+import Image from 'next/image'
+import Link from 'next/link'
+import { ArrowRight } from 'lucide-react'
+import { getContent } from '@/lib/content'
+import { localizedPath, type Locale } from '@/lib/i18n'
+import { SectionHeader } from '@/components/SectionHeader'
+import { StatCard } from '@/components/StatCard'
+import { RowList } from '@/components/RowList'
+import { TimelinePreview } from '@/components/Timeline'
+import { Reveal } from '@/components/Reveal'
+
+export default async function HomePage({ params }: { params: Promise<{ lang: Locale }> }) {
+  const { lang } = await params
+  const c = getContent(lang)
+  const h = c.home
+  const contactHref = localizedPath(lang, '/contact')
+
+  return (
+    <>
+      {/* ── Hero: full-bleed dark image, headline bottom-left ─────────── */}
+      <section data-hero="dark" className="relative flex min-h-[100svh] items-end overflow-hidden bg-navy">
+        <Image
+          src="/images/hero.jpg"
+          alt={h.hero.imageAlt}
+          fill
+          priority
+          sizes="100vw"
+          className="hero-img object-cover"
+        />
+        <div className="hero-vignette absolute inset-0" aria-hidden />
+        <div className="relative mx-auto w-full max-w-shell px-6 pb-20 pt-40">
+          <Reveal>
+            <p className="font-mono text-small uppercase text-white/60">{h.hero.eyebrow}</p>
+            <h1 className="mt-6 max-w-[16ch] text-display text-white">{h.hero.title}</h1>
+            <p className="mt-6 max-w-measure text-copy text-white/75">{h.hero.subtitle}</p>
+            <div className="mt-10 flex flex-wrap items-center gap-8">
+              <Link
+                href={contactHref}
+                className="inline-flex h-12 items-center gap-2 rounded-sm bg-white px-8 text-copy font-medium text-navy transition-colors duration-150 hover:bg-white/85"
+              >
+                {h.hero.primaryCta}
+                <ArrowRight size={16} />
+              </Link>
+              <Link
+                href={localizedPath(lang, '/expertise')}
+                className="link-slide inline-flex min-h-[44px] items-center gap-2 text-copy font-medium text-white"
+              >
+                {h.hero.secondaryCta}
+                <ArrowRight size={16} />
+              </Link>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="bg-paper">
+        <div className="mx-auto grid max-w-shell gap-8 px-6 section-pad lg:grid-cols-12">
+          <p className="font-mono text-small uppercase text-secondary lg:col-span-3">{h.intro.eyebrow}</p>
+          <div className="lg:col-span-9">
+            <p className="max-w-measure text-copy text-ink">{h.intro.text}</p>
+            <blockquote className="mt-8 max-w-measure border-l-2 border-royal pl-6 text-h3 leading-snug text-navy">
+              {h.intro.quote}
+            </blockquote>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Stats: one row, hairline above, no boxes ─────────────────── */}
+      <section className="bg-paper">
+        <div className="mx-auto max-w-shell px-6 section-pad">
+          <SectionHeader index="01" eyebrow={h.stats.eyebrow} title={h.stats.title} />
+          <div className="mt-16 grid gap-12 border-t hairline pt-12 sm:grid-cols-3">
+            {h.stats.items.map((item, i) => (
+              <StatCard key={item.label} value={item.value} suffix={'suffix' in item ? item.suffix : undefined} label={item.label} delay={i * 0.08} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Why clients choose ANW: four numbered statements ─────────── */}
+      <section className="bg-mist">
+        <div className="mx-auto max-w-shell px-6 section-pad">
+          <SectionHeader index="02" eyebrow={h.why.eyebrow} title={h.why.title} />
+          <div className="mt-14">
+            <RowList items={h.why.items} />
+          </div>
+        </div>
+      </section>
+
+      {/* ── Expertise: rows + mono tool list ─────────────────────────── */}
+      <section className="bg-paper">
+        <div className="mx-auto max-w-shell px-6 section-pad">
+          <SectionHeader index="03" eyebrow={h.expertise.eyebrow} title={h.expertise.title} />
+          <div className="mt-14">
+            <RowList items={h.expertise.items} />
+          </div>
+          <Reveal className="mt-14 grid gap-6 lg:grid-cols-12">
+            <p className="font-mono text-small uppercase text-secondary lg:col-span-3">{h.expertise.toolsTitle}</p>
+            <p className="font-mono text-copy leading-loose text-navy lg:col-span-9">
+              {h.expertise.tools.join(' / ')}
+            </p>
+          </Reveal>
+          <Reveal className="mt-10">
+            <Link
+              href={localizedPath(lang, '/expertise')}
+              className="link-slide inline-flex min-h-[44px] items-center gap-2 text-copy font-medium text-royal"
+            >
+              {h.expertise.cta}
+              <ArrowRight size={16} />
+            </Link>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ── Lifecycle: dot timeline ──────────────────────────────────── */}
+      <section className="bg-mist">
+        <div className="mx-auto max-w-shell px-6 section-pad">
+          <SectionHeader index="04" eyebrow={h.lifecycle.eyebrow} title={h.lifecycle.title} />
+          <div className="mt-16">
+            <TimelinePreview steps={h.lifecycle.steps} ariaLabel={h.lifecycle.stagesLabel} />
+          </div>
+          <Reveal className="mt-12">
+            <Link
+              href={localizedPath(lang, '/how-we-work')}
+              className="link-slide inline-flex min-h-[44px] items-center gap-2 text-copy font-medium text-royal"
+            >
+              {h.lifecycle.cta}
+              <ArrowRight size={16} />
+            </Link>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ── Engagement models: rows, dedicated centre marked in royal ── */}
+      <section className="bg-paper">
+        <div className="mx-auto max-w-shell px-6 section-pad">
+          <SectionHeader index="05" eyebrow={h.engagement.eyebrow} title={h.engagement.title} />
+          <ol className="mt-14 border-t hairline">
+            {h.engagement.items.map((item, i) => (
+              <Reveal key={item.title} delay={i * 0.05}>
+                <li className="group grid gap-2 border-b hairline py-7 transition-transform duration-150 hover:translate-x-1 sm:grid-cols-12 sm:gap-6 sm:py-8">
+                  <span className="font-mono text-small text-royal sm:col-span-1">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <div className="sm:col-span-7">
+                    <h3 className="text-h3 text-navy">{item.title}</h3>
+                    {'badge' in item && item.badge && (
+                      <p className="mt-2 font-mono text-small uppercase text-royal">{item.badge}</p>
+                    )}
+                  </div>
+                  <p className="text-copy text-secondary sm:col-span-4">{item.text}</p>
+                </li>
+              </Reveal>
+            ))}
+          </ol>
+          <Reveal className="mt-10">
+            <Link
+              href={localizedPath(lang, '/engagement-models')}
+              className="link-slide inline-flex min-h-[44px] items-center gap-2 text-copy font-medium text-royal"
+            >
+              {h.engagement.cta}
+              <ArrowRight size={16} />
+            </Link>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="bg-navy text-white">
+        <div className="mx-auto grid max-w-shell gap-8 px-6 section-pad lg:grid-cols-12 lg:items-end">
+          <h2 className="max-w-[18ch] text-h2 text-white lg:col-span-8">{h.ctaBand.title}</h2>
+          <div className="lg:col-span-4">
+            <p className="max-w-measure text-copy text-white/75">{h.ctaBand.text}</p>
+            <Link
+              href={contactHref}
+              className="mt-8 inline-flex min-h-12 items-center gap-2 rounded-sm bg-white px-6 text-copy font-medium text-navy transition-colors duration-150 hover:bg-white/85"
+            >
+              {h.ctaBand.cta}
+              <ArrowRight size={16} />
+            </Link>
+          </div>
+        </div>
+      </section>
+    </>
+  )
+}

@@ -1,0 +1,913 @@
+{
+  "meta": {
+    "title": "ANW Engineering — Bureau d’études nucléaire et industriel, Rabat",
+    "description": "ANW Engineering est un bureau d’études en ingénierie nucléaire et industrielle, doté d’un bureau de conception dédié à Rabat, au Maroc. Conception, coordination de chantier et réception — documenté, maîtrisé, dans les délais."
+  },
+  "nav": {
+    "skip": "Aller au contenu",
+    "menuLabel": "Ouvrir le menu",
+    "closeLabel": "Fermer le menu",
+    "cta": "Démarrer un projet",
+    "links": [
+      {
+        "label": "Accueil",
+        "href": "/"
+      },
+      {
+        "label": "À propos",
+        "href": "/about"
+      },
+      {
+        "label": "Expertises",
+        "href": "/expertise"
+      },
+      {
+        "label": "Notre méthode",
+        "href": "/how-we-work"
+      },
+      {
+        "label": "Modèles d’engagement",
+        "href": "/engagement-models"
+      },
+      {
+        "label": "Qualité",
+        "href": "/quality"
+      },
+      {
+        "label": "Catalogue",
+        "href": "/catalogue"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact"
+      }
+    ],
+    "mainLabel": "Navigation principale",
+    "mobileLabel": "Navigation mobile",
+    "homeLabel": "Accueil — ANW Engineering",
+    "languageLabel": "Choix de la langue"
+  },
+  "footer": {
+    "mission": "Une ingénierie de niveau nucléaire, déployée depuis un bureau de conception dédié à Rabat, au Maroc.",
+    "sitemapTitle": "Plan du site",
+    "contactTitle": "Contact",
+    "legalTitle": "Mentions légales",
+    "downloadLabel": "Présentation corporate 2026",
+    "downloadNote": "PDF — fichier provisoire, à remplacer dans /public/docs",
+    "rights": "© {year} ANW Engineering. Tous droits réservés.",
+    "address": "Rabat, Maroc — [Emplacement : adresse complète]",
+    "linkedin": "LinkedIn — [Emplacement]"
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "L’ingénierie au service des projets nucléaires et industriels",
+      "title": "Conception, coordination de chantier et réception",
+      "subtitle": "Une culture d’ingénierie de niveau nucléaire, déployée depuis un bureau de conception dédié à Rabat, au Maroc.",
+      "primaryCta": "Démarrer un projet",
+      "secondaryCta": "Découvrir nos expertises",
+      "imageAlt": "Intérieur d’une installation de production d’énergie — image illustrative provisoire, à remplacer avant publication."
+    },
+    "stats": {
+      "eyebrow": "Notre expérience",
+      "title": "Une expérience qui se retrouve dans chaque lot",
+      "items": [
+        {
+          "value": 24,
+          "suffix": " ans",
+          "label": "Expérience du fondateur dans le secteur nucléaire"
+        },
+        {
+          "value": 15,
+          "suffix": " ans",
+          "label": "Gestion de projets sur des installations nucléaires en exploitation en France"
+        },
+        {
+          "value": 1,
+          "label": "Bureau d’études dédié à Rabat, au Maroc, au service de clients internationaux"
+        }
+      ]
+    },
+    "why": {
+      "eyebrow": "Pourquoi ANW",
+      "title": "La vision de l’exploitant, appliquée à chaque livrable",
+      "items": [
+        {
+          "title": "Vision de l’exploitant",
+          "text": "Notre fondateur a géré des projets sur des installations nucléaires en exploitation.",
+          "detail": "Nous concevons en tenant compte de la fiabilité, de la sûreté et de l’exploitabilité des installations."
+        },
+        {
+          "title": "Interlocuteur unique",
+          "text": "Un responsable client et un responsable technique sont désignés pour chaque projet.",
+          "detail": "Ils simplifient les décisions, les interfaces et la responsabilité."
+        },
+        {
+          "title": "Capacité flexible",
+          "text": "Plusieurs disciplines sont réunies au sein de la même équipe.",
+          "detail": "Des ingénieurs expérimentés encadrent des renforts lorsque la charge augmente."
+        },
+        {
+          "title": "Qualité maîtrisée",
+          "text": "Les bons de travail, les enregistrements de livraison et les retours clients sont suivis.",
+          "detail": "Les indicateurs de performance sont pilotés dans le cadre d’un plan qualité."
+        }
+      ]
+    },
+    "expertise": {
+      "eyebrow": "Nos expertises",
+      "title": "De la faisabilité à la réception",
+      "items": [
+        {
+          "title": "Études d’ingénierie",
+          "text": "Faisabilité, conception et dimensionnement détaillé ; plans 2D et modèles 3D ; outillage mécanique."
+        },
+        {
+          "title": "Analyse et fabrication",
+          "text": "Calcul par éléments finis, charpente métallique, équipements sous pression et soudage — conçus pour la robustesse."
+        },
+        {
+          "title": "Normes et sûreté",
+          "text": "CODAP et exigences françaises relatives aux équipements sous pression nucléaires (ESPN) lorsque applicables, gestion des risques et revues de sûreté."
+        }
+      ],
+      "toolsTitle": "Nos outils",
+      "tools": [
+        "CATIA",
+        "SOLIDWORKS",
+        "Creo",
+        "Inventor",
+        "AutoCAD",
+        "Ansys",
+        "Robot Structural Analysis",
+        "Mecaflux"
+      ],
+      "cta": "Découvrir nos expertises"
+    },
+    "lifecycle": {
+      "eyebrow": "Cycle de vie du projet",
+      "title": "Six étapes, un chemin maîtrisé vers la réception",
+      "steps": [
+        {
+          "title": "Faisabilité et conception préliminaire",
+          "text": "Note de faisabilité; Hypothèses; Planning de référence."
+        },
+        {
+          "title": "Conception et dossiers de construction",
+          "text": "Registre des interfaces; Suivi des plans; Suivi des approbations."
+        },
+        {
+          "title": "Préparation du site",
+          "text": "Plannings des lots; Liste de vérification de préparation; Planning d’inspection."
+        },
+        {
+          "title": "Coordination de la construction",
+          "text": "Comptes rendus de réunion; Plannings mis à jour; Registre des actions."
+        },
+        {
+          "title": "Essais et transfert",
+          "text": "Enregistrements d’essais; Résultats d’essais; Dossier tel que construit."
+        },
+        {
+          "title": "Réception par le maître d’ouvrage",
+          "text": "Projets de procès-verbaux de réception; Suivi de clôture."
+        }
+      ],
+      "cta": "Voir notre méthode",
+      "stagesLabel": "Étapes du projet"
+    },
+    "engagement": {
+      "eyebrow": "Modèles d’engagement",
+      "title": "Choisissez notre mode de collaboration",
+      "items": [
+        {
+          "title": "Lots d’ingénierie",
+          "text": "Des équipes sur site ou à distance réalisent une étude définie. Le client et ANW conviennent des données d’entrée, des compétences spécialisées et du périmètre."
+        },
+        {
+          "title": "Livrables à prix forfaitaire",
+          "text": "ANW affecte l’équipe, gère la charge et livre selon un périmètre, un prix et un calendrier convenus."
+        },
+        {
+          "title": "Centre d’ingénierie dédié",
+          "text": "Un responsable client et le bureau d’études de Rabat coordonnent les lots récurrents au moyen de bons de travail partagés, d’un plan qualité et de taux convenus.",
+          "badge": "Recommandé pour les besoins récurrents"
+        }
+      ],
+      "cta": "Comparer les modèles d’engagement"
+    },
+    "ctaBand": {
+      "title": "Concevons ensemble votre prochain projet.",
+      "text": "Des études de conception à la réalisation du projet, avec la rigueur de l’industrie nucléaire.",
+      "cta": "Démarrer un projet"
+    },
+    "intro": {
+      "eyebrow": "De la première étude à la réception formelle",
+      "text": "ANW Engineering a été fondée par Anwar Ouazzani-Chahdi après un parcours consacré à la gestion de projets dans l’industrie nucléaire. Cette expérience façonne notre manière de travailler : des livrables documentés, des interfaces claires, une qualité maîtrisée et un interlocuteur unique, de la première étude à la réception formelle.",
+      "quote": "Nous accompagnons les acteurs du nucléaire et de l’industrie dans la conception de systèmes, les revues de sûreté et la coordination de lots d’ingénierie."
+    }
+  },
+  "about": {
+    "hero": {
+      "eyebrow": "À propos d’ANW Engineering",
+      "title": "Forgé au sein de l’industrie nucléaire",
+      "intro": "ANW Engineering est née d’une conviction simple : les projets nucléaires et industriels réussissent lorsque l’ingénierie est documentée, les interfaces claires et la qualité maîtrisée — de la première étude à la réception formelle."
+    },
+    "story": {
+      "eyebrow": "Notre histoire",
+      "title": "Un parcours au sein de l’industrie, une entreprise bâtie sur sa discipline",
+      "paragraphs": [
+        "ANW Engineering a été fondée par Anwar Ouazzani-Chahdi, fort de 24 ans d’expérience dans le secteur nucléaire.",
+        "Son parcours comprend 15 ans de gestion de projets sur des installations nucléaires en exploitation en France.",
+        "ANW Engineering sert des clients internationaux depuis son bureau d’études dédié à Rabat, au Maroc."
+      ]
+    },
+    "founder": {
+      "eyebrow": "Le fondateur",
+      "name": "Anwar Ouazzani-Chahdi",
+      "role": "Fondateur",
+      "bio": "Anwar Ouazzani-Chahdi est le fondateur d’ANW Engineering. Son expérience comprend 24 ans dans le secteur nucléaire, dont 15 ans de gestion de projets sur des installations nucléaires en exploitation en France. ANW Engineering dispose d’un bureau d’études à Rabat.",
+      "quote": "[PLACEHOLDER : citation du fondateur]",
+      "photoPlaceholder": "[PLACEHOLDER : photo du fondateur]"
+    },
+    "principles": {
+      "eyebrow": "Notre méthode",
+      "title": "Quatre principes, appliqués à chaque lot",
+      "items": [
+        {
+          "title": "Livrables documentés",
+          "text": "Le travail est enregistré depuis la définition du périmètre convenu jusqu’à la livraison."
+        },
+        {
+          "title": "Interfaces claires",
+          "text": "Les responsabilités et les interfaces sont explicitées pour chaque lot."
+        },
+        {
+          "title": "Qualité maîtrisée",
+          "text": "Les bons de travail, les enregistrements de livraison, les retours clients et les indicateurs de performance sont suivis dans un plan qualité."
+        },
+        {
+          "title": "Interlocuteur unique",
+          "text": "Un responsable client et un responsable technique clarifient les décisions et les responsabilités."
+        }
+      ]
+    },
+    "ctaBand": {
+      "title": "Concevons ensemble votre prochain projet.",
+      "text": "Parlez-nous de votre projet. Nous revenons vers vous avec une première étape claire.",
+      "cta": "Démarrer un projet"
+    }
+  },
+  "expertise": {
+    "hero": {
+      "eyebrow": "Nos expertises",
+      "title": "Ingénierie, analyse et normes — sous un même toit",
+      "intro": "Trois expertises complémentaires, déployées depuis notre bureau de conception de Rabat avec la discipline de l’industrie nucléaire."
+    },
+    "sections": [
+      {
+        "title": "Études d’ingénierie",
+        "text": "De la faisabilité au dimensionnement détaillé, nous produisons la documentation qui fait avancer le projet : hypothèses claires, plans et modèles maîtrisés, conformes au terrain.",
+        "points": [
+          "Études de faisabilité",
+          "Conception et dimensionnement détaillé",
+          "Plans 2D",
+          "Modèles 3D",
+          "Outillage mécanique"
+        ]
+      },
+      {
+        "title": "Analyse et fabrication",
+        "text": "Calcul et ingénierie de fabrication, dimensionnés et vérifiés pour les conditions réelles de l’installation — pas seulement pour le cas nominal.",
+        "points": [
+          "Calcul par éléments finis",
+          "Charpente métallique",
+          "Équipements sous pression",
+          "Soudage",
+          "Robustesse de conception"
+        ]
+      },
+      {
+        "title": "Normes et sûreté",
+        "text": "Les conceptions sont vérifiées au regard des codes et exigences applicables, avec une gestion des risques et des revues de sûreté intégrées au processus.",
+        "points": [
+          "CODAP",
+          "Exigences françaises relatives aux équipements sous pression nucléaires (ESPN), lorsque applicables",
+          "Gestion des risques",
+          "Revues de sûreté"
+        ]
+      }
+    ],
+    "tools": {
+      "eyebrow": "Outils et méthodes",
+      "title": "Nos outils de travail",
+      "items": [
+        "CATIA",
+        "SOLIDWORKS",
+        "Creo",
+        "Inventor",
+        "AutoCAD",
+        "Ansys",
+        "Robot Structural Analysis",
+        "Mecaflux"
+      ]
+    },
+    "ctaBand": {
+      "title": "Concevons ensemble votre prochain projet.",
+      "text": "Parlez-nous de votre projet. Nous revenons vers vous avec une première étape claire.",
+      "cta": "Démarrer un projet"
+    }
+  },
+  "howWeWork": {
+    "hero": {
+      "eyebrow": "Cycle de vie du projet",
+      "title": "Notre méthode : six étapes vers la réception",
+      "intro": "Chaque lot suit le même chemin maîtrisé — de la faisabilité à la réception formelle par le maître d’ouvrage. Sélectionnez une étape pour voir ses livrables."
+    },
+    "stages": [
+      {
+        "title": "Faisabilité et conception préliminaire",
+        "text": "Établir la faisabilité, les hypothèses et le planning de référence avant la conception détaillée.",
+        "deliverables": [
+          "Note de faisabilité",
+          "Hypothèses",
+          "Planning de référence"
+        ]
+      },
+      {
+        "title": "Conception et dossiers de construction",
+        "text": "Produire et maîtriser les documents de conception et les interfaces jusqu’à leur revue et leur approbation.",
+        "deliverables": [
+          "Registre des interfaces",
+          "Suivi des plans",
+          "Suivi des approbations"
+        ]
+      },
+      {
+        "title": "Préparation du site",
+        "text": "Préparer les lots, vérifier les prérequis et planifier les inspections avant le démarrage sur site.",
+        "deliverables": [
+          "Plannings des lots",
+          "Liste de vérification de préparation",
+          "Planning d’inspection"
+        ]
+      },
+      {
+        "title": "Coordination de la construction",
+        "text": "Coordonner l’avancement, les décisions et les actions avec l’équipe projet.",
+        "deliverables": [
+          "Comptes rendus de réunion",
+          "Plannings mis à jour",
+          "Registre des actions"
+        ]
+      },
+      {
+        "title": "Essais et transfert",
+        "text": "Enregistrer les résultats d’essais et réunir les documents nécessaires au transfert.",
+        "deliverables": [
+          "Enregistrements d’essais",
+          "Résultats d’essais",
+          "Dossier tel que construit"
+        ]
+      },
+      {
+        "title": "Réception par le maître d’ouvrage",
+        "text": "Accompagner l’examen formel du maître d’ouvrage et la clôture des travaux.",
+        "deliverables": [
+          "Projets de procès-verbaux de réception",
+          "Suivi de clôture"
+        ]
+      }
+    ],
+    "footnote": "Le périmètre est convenu lot par lot avec le maître d’ouvrage et les entreprises ; le maître d’ouvrage réceptionne formellement les travaux.",
+    "ctaBand": {
+      "title": "Concevons ensemble votre prochain projet.",
+      "text": "Parlez-nous de votre projet. Nous revenons vers vous avec une première étape claire.",
+      "cta": "Démarrer un projet"
+    },
+    "labels": {
+      "stages": "Étapes du projet",
+      "stage": "Étape",
+      "deliverables": "Livrables"
+    }
+  },
+  "engagement": {
+    "hero": {
+      "eyebrow": "Modèles d’engagement",
+      "title": "Trois façons de travailler avec nous",
+      "intro": "D’une étude ponctuelle à un centre dédié : choisissez le modèle adapté au rythme de votre projet."
+    },
+    "models": [
+      {
+        "title": "Lots d’ingénierie",
+        "text": "Des équipes sur site ou à distance réalisent une étude définie. Le client et ANW conviennent des données d’entrée, des compétences spécialisées et du périmètre.",
+        "bestFor": "Une étude ou un lot défini",
+        "featured": false
+      },
+      {
+        "title": "Livrables à prix forfaitaire",
+        "text": "ANW affecte l’équipe, gère la charge et livre selon un périmètre, un prix et un calendrier convenus.",
+        "bestFor": "Un livrable au périmètre clairement défini",
+        "featured": false
+      },
+      {
+        "title": "Centre d’ingénierie dédié",
+        "text": "Un responsable client et le bureau d’études de Rabat coordonnent les lots récurrents au moyen de bons de travail partagés, d’un plan qualité et de taux convenus.",
+        "bestFor": "Des besoins d’ingénierie récurrents",
+        "badge": "Recommandé pour les besoins récurrents",
+        "featured": true
+      }
+    ],
+    "note": "Tous les modèles suivent la même discipline qualité : livrables documentés, interfaces claires et libération contrôlée.",
+    "ctaBand": {
+      "title": "Concevons ensemble votre prochain projet.",
+      "text": "Parlez-nous de votre projet. Nous revenons vers vous avec une première étape claire.",
+      "cta": "Démarrer un projet"
+    }
+  },
+  "dedicatedCentre": {
+    "hero": {
+      "eyebrow": "Modèle d’engagement",
+      "title": "Le Centre d’ingénierie dédié",
+      "intro": "Une équipe de conception dédiée à Rabat, conduite par un interlocuteur unique, avec un rythme de gouvernance construit autour de vos besoins."
+    },
+    "flow": {
+      "eyebrow": "Le flux",
+      "title": "De votre besoin à votre approbation",
+      "topNode": {
+        "title": "Comité de pilotage",
+        "text": "Assure le pilotage au-dessus du flux courant des bons de travail."
+      },
+      "nodes": [
+        {
+          "title": "Besoin du client",
+          "text": "Le client définit le besoin et le lot de travail."
+        },
+        {
+          "title": "Responsables du centre",
+          "text": "Les responsables client et technique coordonnent le bon de travail."
+        },
+        {
+          "title": "Équipe de conception, Rabat",
+          "text": "L’équipe de conception réalise les prestations d’ingénierie convenues."
+        },
+        {
+          "title": "Responsables du centre",
+          "text": "Ils coordonnent les vérifications, les enregistrements de livraison et les interfaces."
+        },
+        {
+          "title": "Approbation du client",
+          "text": "Le client examine et approuve les livrables."
+        }
+      ]
+    },
+    "benefits": {
+      "eyebrow": "Pourquoi un centre",
+      "title": "Responsabilité, capacité et continuité",
+      "items": [
+        {
+          "title": "Responsabilité",
+          "text": "Un responsable est désigné pour chaque bon de travail ; la qualité, le calendrier et la charge sont suivis au moyen d’indicateurs convenus."
+        },
+        {
+          "title": "Capacité flexible",
+          "text": "Plusieurs disciplines sont disponibles ; des ingénieurs expérimentés encadrent les renforts temporaires en période de pointe."
+        },
+        {
+          "title": "Continuité",
+          "text": "Les retours d’expérience sont conservés, les compétences de l’équipe progressent et le client garde un interlocuteur unique pour le suivi."
+        }
+      ]
+    },
+    "roadmap": {
+      "eyebrow": "Feuille de route",
+      "title": "Démarrer, puis progresser",
+      "items": [
+        {
+          "period": "Mois 0–2",
+          "title": "Aligner les équipes",
+          "text": "Identifier les activités récurrentes, convenir des méthodes de travail et définir une première liste de livrables."
+        },
+        {
+          "period": "À partir du mois 3",
+          "title": "Revoir et affiner",
+          "text": "Examiner les premiers lots avec le client ; ajuster le périmètre, la charge et la coordination."
+        },
+        {
+          "period": "Montée en charge",
+          "title": "Étendre la capacité",
+          "text": "Développer le catalogue et la capacité de l’équipe à mesure que la charge devient plus prévisible."
+        }
+      ]
+    },
+    "contracting": {
+      "eyebrow": "Contractualisation",
+      "title": "Trois étapes vers un cadre",
+      "items": [
+        {
+          "title": "Convenir du cadre",
+          "text": "Convenir des clauses de confidentialité et du marché-cadre, notamment de la mobilisation des bons de travail sur le budget, la durée et l’option de renouvellement."
+        },
+        {
+          "title": "Définir les taux par activité",
+          "text": "Définir les taux journaliers pour la conception, le contrôle, la vérification, la supervision et la gestion de projet."
+        },
+        {
+          "title": "Chiffrer les livrables récurrents",
+          "text": "Classer les lots par complexité : dossiers de définition, plans d’ensemble, maquettes, dimensionnements et calculs."
+        }
+      ]
+    },
+    "ctaBand": {
+      "title": "Concevons ensemble votre prochain projet.",
+      "text": "Parlez-nous de votre projet. Nous revenons vers vous avec une première étape claire.",
+      "cta": "Démarrer un projet"
+    },
+    "imageAlt": "Bureau d’études en ingénierie — image illustrative provisoire, à remplacer avant publication."
+  },
+  "quality": {
+    "hero": {
+      "eyebrow": "Qualité et gouvernance",
+      "title": "Une qualité maîtrisée, une gouvernance visible",
+      "intro": "La qualité n’est pas un service chez ANW Engineering — c’est la manière dont le travail est commandé, enregistré et libéré."
+    },
+    "process": {
+      "eyebrow": "Processus de bon de travail",
+      "title": "Quatre étapes, sans exception",
+      "steps": [
+        {
+          "title": "Définir le périmètre",
+          "text": "Convenir des données d’entrée, des livrables, des critères d’acceptation, des jalons et du prix, avec les responsables techniques et les objectifs qualité."
+        },
+        {
+          "title": "Approuver le travail",
+          "text": "Le responsable du centre, le responsable contractuel et le représentant technique du client approuvent le bon de travail et confirment le calendrier."
+        },
+        {
+          "title": "Enregistrer la livraison",
+          "text": "Enregistrer la livraison et les retours du client, puis suivre les indicateurs qualité et délai dans le plan qualité."
+        },
+        {
+          "title": "Facturer le travail terminé",
+          "text": "Les bons de travail clôturés dans le mois sont facturés et déduits du bon de commande ouvert."
+        }
+      ]
+    },
+    "ims": {
+      "eyebrow": "Système de management intégré",
+      "title": "Des enregistrements qui rendent la qualité auditable",
+      "items": [
+        {
+          "title": "Enregistrements des bons de travail",
+          "text": "Consigner pour chaque bon de travail le périmètre, les données d’entrée, les jalons, le prix convenu et les livrables attendus."
+        },
+        {
+          "title": "Retours clients",
+          "text": "Évaluer les retours et les actions correctives à la clôture, puis les examiner lors de la réunion projet suivante."
+        },
+        {
+          "title": "Indicateurs de performance",
+          "text": "Le respect des jalons, la qualité des livrables et les coûts par rapport au budget alimentent l’amélioration."
+        }
+      ]
+    },
+    "governance": {
+      "eyebrow": "Rythme de gouvernance",
+      "title": "Des réunions avec un ordre du jour et un responsable",
+      "columns": [
+        "Fréquence",
+        "Ordre du jour",
+        "Participants"
+      ],
+      "rows": [
+        [
+          "Coordination hebdomadaire",
+          "Examiner la charge en cours ; résoudre les blocages de livraison ; approuver les estimations des bons de travail ; confirmer les dates de livraison.",
+          "Représentant technique de l’entreprise principale ; responsable du centre ANW"
+        ],
+        [
+          "Revue mensuelle (RCOM)",
+          "Examiner tous les bons de travail et les indicateurs de satisfaction client ; convenir des actions ; partager les prévisions de charge.",
+          "Responsable de discipline de l’entreprise principale ; responsable technique de discipline ANW ; responsable du centre ANW"
+        ],
+        [
+          "Revue trimestrielle (RCOT)",
+          "Examiner tous les bons de travail et les indicateurs de satisfaction client ; convenir des actions ; partager les prévisions de charge.",
+          "Responsables discipline et opérations de l’entreprise principale ; responsable contractuel ANW"
+        ],
+        [
+          "Comité de pilotage semestriel",
+          "Examiner l’audit qualité et le plan qualité du projet.",
+          "Responsables discipline et opérations de l’entreprise principale ; équipes contractuelle, qualité et commerciale ANW"
+        ]
+      ]
+    },
+    "ctaBand": {
+      "title": "Concevons ensemble votre prochain projet.",
+      "text": "Parlez-nous de votre projet. Nous revenons vers vous avec une première étape claire.",
+      "cta": "Démarrer un projet"
+    }
+  },
+  "catalogue": {
+    "hero": {
+      "eyebrow": "Catalogue de services",
+      "title": "Un catalogue pensé pour être utilisé",
+      "intro": "Les services sont identifiés, classés par complexité et chiffrés — pour commander de l’ingénierie simplement et de manière prévisible."
+    },
+    "steps": {
+      "eyebrow": "Fonctionnement",
+      "title": "Identifier, classer, mettre en œuvre",
+      "items": [
+        {
+          "title": "Identifier les services récurrents",
+          "text": "Recenser les activités que le client prévoit d’externaliser le plus souvent."
+        },
+        {
+          "title": "Classer et chiffrer",
+          "text": "Regrouper les services par complexité — simple, complexe ou très complexe — et définir un prix unitaire pour chaque niveau."
+        },
+        {
+          "title": "Mettre le catalogue en pratique",
+          "text": "Le responsable technique du client demande directement le service ou émet un bon de travail distinct."
+        }
+      ]
+    },
+    "examples": {
+      "eyebrow": "Exemples de lignes",
+      "title": "Ce que contient le catalogue",
+      "columns": [
+        "Catégorie",
+        "Exemples de prestations"
+      ],
+      "rows": [
+        [
+          "Études",
+          "Avant-projet sommaire (APS) ; avant-projet détaillé (APD) ; étude détaillée (ED) ; dossier de définition (DD)."
+        ],
+        [
+          "Calculs et dimensionnement",
+          "Calculs analytiques ; calculs de composants individuels ; post-traitement des résultats ; études de sous-ensembles et études comparatives."
+        ],
+        [
+          "Prestations individuelles",
+          "Plan d’ensemble établi à partir d’une maquette 3D ; maquette d’assemblage CAO établie à partir d’un plan."
+        ]
+      ]
+    },
+    "note": "Prix unitaires par complexité disponibles sur demande.",
+    "cta": "Demander le catalogue",
+    "ctaBand": {
+      "title": "Concevons ensemble votre prochain projet.",
+      "text": "Parlez-nous de votre projet. Nous revenons vers vous avec une première étape claire.",
+      "cta": "Démarrer un projet"
+    }
+  },
+  "htr": {
+    "hero": {
+      "eyebrow": "HTR-PM600 pour le Maroc",
+      "title": "HTR-PM600 pour le Maroc",
+      "intro": "Concept préliminaire, illustratif et à l’étude. Contexte marocain : la demande d’électricité était d’environ 49 TWh en 2025 ; l’objectif national de dessalement dépasse 1,7 milliard de m³ par an à l’horizon 2030."
+    },
+    "disclaimer": "Préliminaire, à titre illustratif, en cours d’étude",
+    "overview": {
+      "eyebrow": "Concept et débouchés potentiels",
+      "title": "Six modules, une turbine-alternateur commune, trois débouchés potentiels",
+      "items": [
+        {
+          "value": "1 500 MWth",
+          "label": "Six modules de 250 MWth alimentant une turbine et un alternateur communs."
+        },
+        {
+          "value": "750 °C / ~566 °C",
+          "label": "Température de sortie du cœur à l’hélium / vapeur principale."
+        },
+        {
+          "value": "Classe 600 MWe",
+          "label": "Unité de référence."
+        }
+      ],
+      "intro": "Six modules de 250 MWth fournissent au total 1 500 MWth à une turbine et un alternateur communs. Les débouchés potentiels sont l’électricité injectée au réseau, le dessalement et l’hydrogène, dimensionnés selon la demande marocaine, le site et les contrats de vente."
+    },
+    "timeline": {
+      "eyebrow": "Références et calendrier prévisionnel",
+      "title": "Études, décisions et objectif de réception",
+      "items": [
+        {
+          "period": "Depuis 2023",
+          "title": "Démonstrateur de Shidaowan",
+          "text": "Le démonstrateur de référence est en exploitation commerciale depuis 2023."
+        },
+        {
+          "period": "Depuis nov. 2026",
+          "title": "HTR-PM600S à Xuwei",
+          "text": "Le projet de référence HTR-PM600S est en construction à Xuwei depuis novembre 2026."
+        },
+        {
+          "period": "Début 2027",
+          "title": "Études et évaluation du site",
+          "text": "Démarrage des études et de l’évaluation du site début 2027. M3 : cadrage ; M9 : conception préliminaire ; M12 : décision de poursuite ou d’arrêt."
+        },
+        {
+          "period": "Fin 2029–fin 2031",
+          "title": "Objectif de réception définitive",
+          "text": "Fin 2029 correspond à un scénario très accéléré ; fin 2031 au scénario de cinq ans. Les deux restent soumis aux autorités compétentes."
+        }
+      ]
+    },
+    "governance": {
+      "eyebrow": "Répartition de la gouvernance",
+      "title": "Rôles et responsabilités",
+      "items": [
+        {
+          "title": "Maître d’ouvrage",
+          "text": "Définit les exigences du projet, contractualise et réceptionne formellement les travaux."
+        },
+        {
+          "title": "Fournisseur et constructeurs",
+          "text": "Documentent la solution et réalisent leurs lots et essais."
+        },
+        {
+          "title": "Futur exploitant",
+          "text": "Prépare l’exploitation, la maintenance et la mise en service."
+        },
+        {
+          "title": "ANW Engineering",
+          "text": "Sur mandat, coordonne les études locales, les interfaces, le calendrier et la documentation."
+        },
+        {
+          "title": "Autorités compétentes",
+          "text": "Examinent les dossiers et rendent leurs décisions dans le cadre de leurs compétences."
+        }
+      ]
+    },
+    "ctaBand": {
+      "title": "Échanger sur le concept préliminaire",
+      "text": "Pour toute question sur ce concept illustratif, contactez ANW Engineering.",
+      "cta": "Contacter ANW Engineering"
+    },
+    "conditions": {
+      "eyebrow": "Conditions de progression",
+      "title": "Sous réserve de précisions complémentaires",
+      "items": [
+        "Offre d’exportation et dossier de sûreté propre au site.",
+        "Études du site et études environnementales.",
+        "Exploitant identifié et stratégie nationale de gestion du combustible usé."
+      ]
+    }
+  },
+  "contact": {
+    "hero": {
+      "eyebrow": "Contact",
+      "title": "Demander une proposition",
+      "intro": "Parlez-nous de votre projet — nous revenons vers vous avec une première étape claire."
+    },
+    "form": {
+      "name": "Nom complet",
+      "company": "Société",
+      "role": "Fonction",
+      "email": "E-mail",
+      "phone": "Téléphone",
+      "projectType": "Type de projet",
+      "projectTypePlaceholder": "Sélectionnez un type de projet",
+      "projectTypes": {
+        "work-package": "Lot d’ingénierie",
+        "fixed-price": "Livrable à prix forfaitaire",
+        "dedicated-centre": "Centre d’ingénierie dédié",
+        "catalogue": "Demande de catalogue",
+        "other": "Autre"
+      },
+      "message": "Votre projet",
+      "file": "Pièce jointe (facultatif)",
+      "fileHint": "PDF, 10 Mo maximum",
+      "consent": "J’accepte qu’ANW Engineering traite mes données pour répondre à cette demande. Voir la politique de confidentialité.",
+      "submit": "Envoyer la demande",
+      "successTitle": "Demande envoyée",
+      "successMessage": "Merci. Votre demande a bien été reçue — nous revenons vers vous prochainement.",
+      "errorMessage": "Un problème est survenu. Veuillez réessayer ou nous écrire directement.",
+      "privacyNote": "Vos données servent uniquement à répondre à votre demande.",
+      "validation": {
+        "required": "Ce champ est obligatoire.",
+        "email": "Saisissez une adresse e-mail valide.",
+        "projectType": "Sélectionnez un type de projet.",
+        "message": "Veuillez saisir au moins 10 caractères.",
+        "consent": "Votre consentement est requis.",
+        "fileType": "Seuls les fichiers PDF sont acceptés.",
+        "fileSize": "Le fichier PDF ne doit pas dépasser 10 Mo."
+      },
+      "serverErrors": {
+        "tooMany": "Trop de demandes. Veuillez réessayer plus tard.",
+        "invalidRequest": "Demande invalide. Veuillez réessayer.",
+        "fileType": "Seuls les fichiers PDF sont acceptés.",
+        "fileSize": "Le fichier PDF ne doit pas dépasser 10 Mo.",
+        "invalidData": "Vérifiez les champs du formulaire puis réessayez.",
+        "emailDisabled": "L’envoi des e-mails n’est pas configuré. Veuillez contacter directement ANW Engineering.",
+        "emailFailure": "L’envoi de l’e-mail a échoué. Veuillez réessayer ou contacter directement ANW Engineering."
+      }
+    },
+    "office": {
+      "eyebrow": "Notre bureau",
+      "title": "Bureau d’études de Rabat",
+      "address": "ANW Engineering, bureau d’études, Rabat, Maroc",
+      "emailLabel": "E-mail",
+      "phoneLabel": "Téléphone",
+      "linkedinLabel": "LinkedIn",
+      "mapLabel": "Rabat, Maroc"
+    },
+    "autoReply": {
+      "subject": "Votre message à ANW Engineering",
+      "greeting": "Bonjour {name},",
+      "body": "Merci d’avoir contacté ANW Engineering. Nous avons bien reçu votre demande et vous répondrons dès que possible.",
+      "closing": "ANW Engineering — bureau d’études de Rabat"
+    },
+    "honeypotLabel": "Site web"
+  },
+  "legal": {
+    "privacy": {
+      "hero": {
+        "eyebrow": "Mentions légales",
+        "title": "Politique de confidentialité",
+        "intro": "[PLACEHOLDER : revue juridique et coordonnées du responsable de traitement à confirmer.]"
+      },
+      "sections": [
+        {
+          "heading": "Données collectées",
+          "paragraphs": [
+            "Lorsque vous soumettez le formulaire de contact ou de demande de proposition, nous collectons les informations que vous fournissez : nom, société, fonction, e-mail, téléphone, type de projet, message et tout fichier joint.",
+            "[Emplacement — confirmer les données exactes collectées et la base juridique du traitement.]"
+          ]
+        },
+        {
+          "heading": "Utilisation",
+          "paragraphs": [
+            "Vos données servent uniquement à répondre à votre demande et, le cas échéant, à préparer une proposition. Elles ne sont ni vendues ni partagées à des fins marketing."
+          ]
+        },
+        {
+          "heading": "Conservation et vos droits",
+          "paragraphs": [
+            "[Emplacement — durée de conservation et modalités d'exercice de vos droits (accès, rectification, suppression) via [PLACEHOLDER: contact email].]"
+          ]
+        },
+        {
+          "heading": "Cookies et mesure d’audience",
+          "paragraphs": [
+            "Ce site ne dépose aucun cookie de suivi avant consentement. Si une mesure d’audience respectueuse de la vie privée (telle que Plausible) est activée, elle fonctionne sans suivi inter-sites. Voir la notice cookies."
+          ]
+        }
+      ]
+    },
+    "legalNotice": {
+      "hero": {
+        "eyebrow": "Mentions légales",
+        "title": "Mentions légales",
+        "intro": "[PLACEHOLDER : informations sur la société immatriculée et revue juridique requises.]"
+      },
+      "sections": [
+        {
+          "heading": "Éditeur",
+          "paragraphs": [
+            "ANW Engineering — [Emplacement : forme juridique, numéro d’immatriculation, adresse du siège].",
+            "Domaine : anw-engineering.com."
+          ]
+        },
+        {
+          "heading": "Contenu",
+          "paragraphs": [
+            "Le contenu de ce site est fourni à titre d’information. [Emplacement — conditions d’utilisation, propriété intellectuelle et responsabilité à fournir par le conseil.]"
+          ]
+        },
+        {
+          "heading": "Contact",
+          "paragraphs": [
+            "Pour toute question relative à ce site, contactez-nous via la page contact ou à [PLACEHOLDER: contact email]."
+          ]
+        }
+      ]
+    },
+    "cookies": {
+      "hero": {
+        "eyebrow": "Mentions légales",
+        "title": "Notice cookies",
+        "intro": "[PLACEHOLDER : confirmer le stockage essentiel et la configuration de mesure d’audience avant publication.]"
+      },
+      "sections": [
+        {
+          "heading": "Cookies essentiels",
+          "paragraphs": [
+            "Le site utilise uniquement un stockage strictement nécessaire (par exemple pour mémoriser votre choix de langue). Aucun suivi n’a lieu avant consentement."
+          ]
+        },
+        {
+          "heading": "Mesure d’audience",
+          "paragraphs": [
+            "Si une mesure d’audience respectueuse de la vie privée est activée (par exemple Plausible), elle est sans cookies ou utilise une mesure de première partie, anonymisée. [Emplacement — confirmer le fournisseur et la configuration.]"
+          ]
+        }
+      ]
+    }
+  },
+  "notFound": {
+    "title": "Cette page est introuvable.",
+    "text": "La page que vous cherchez a été déplacée ou n’existe pas.",
+    "home": "Accueil"
+  }
+}
