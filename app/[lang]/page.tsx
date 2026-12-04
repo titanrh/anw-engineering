@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { getContent } from '@/lib/content'
@@ -16,8 +17,17 @@ export default async function HomePage({ params }: { params: Promise<{ lang: Loc
 
   return (
     <>
-      {/* ── Hero: solid navy field, headline bottom-left ─────────────── */}
+      {/* ── Hero: SMR production hall, navy scrim, headline bottom-left ─ */}
       <section className="relative flex min-h-[100svh] items-end overflow-hidden bg-navy">
+        <Image
+          src="/images/hero-smr.jpg"
+          alt={h.hero.imageAlt}
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+        <div className="hero-scrim absolute inset-0" aria-hidden />
         <div className="relative mx-auto w-full max-w-shell px-6 pb-20 pt-40">
           <Reveal>
             <p className="font-mono text-small uppercase text-white/60">{h.hero.eyebrow}</p>

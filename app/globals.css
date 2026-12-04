@@ -82,6 +82,13 @@ p {
   background-size: 100% 1px;
 }
 
+/* ── Hero scrim: keeps white headline legible over the SMR image ──── */
+.hero-scrim {
+  background:
+    linear-gradient(to right, rgba(10, 31, 75, 0.97) 0%, rgba(10, 31, 75, 0.82) 48%, rgba(10, 31, 75, 0.32) 100%),
+    linear-gradient(to top, rgba(10, 31, 75, 0.9) 0%, rgba(10, 31, 75, 0) 55%);
+}
+
 /* ── Duotone treatment for the (single) image per inner page ──────── */
 .duotone {
   filter: grayscale(1) brightness(0.9) contrast(1.05);
