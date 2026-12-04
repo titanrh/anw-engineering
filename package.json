@@ -2,7 +2,7 @@
   "name": "anw-engineering",
   "version": "1.0.0",
   "private": true,
-  "description": "ANW Engineering — nuclear & industrial engineering consultancy, Rabat. Next.js 14 App Router + TypeScript + Tailwind.",
+  "description": "ANW Engineering — nuclear & industrial engineering consultancy, Rabat. Next.js 15 App Router + TypeScript + Tailwind.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

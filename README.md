@@ -4,7 +4,7 @@ Production-ready corporate website for **ANW Engineering**, a nuclear and
 industrial engineering consultancy with a dedicated design office in Rabat,
 Morocco.
 
-- **Stack:** Node.js 20 LTS · Next.js 14 (App Router) + TypeScript · Tailwind CSS ·
+- **Stack:** Node.js 20 LTS (or newer) · Next.js 15 (App Router) + TypeScript · Tailwind CSS ·
   Framer Motion · lucide-react · zod · Nodemailer
 - **i18n:** English (default) and French, localized routes `/en` and `/fr`,
   language switcher, hreflang tags
@@ -43,13 +43,16 @@ Copy `.env.example` to `.env.local` and fill in:
 | Variable | Purpose |
 |---|---|
 | `NEXT_PUBLIC_SITE_URL` | Canonical domain (default `https://anw-engineering.com`) |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | Public address shown in the footer, contact page and JSON-LD |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` | SMTP for Nodemailer |
-| `CONTACT_TO_EMAIL` | Where form notifications are delivered |
+| `CONTACT_TO_EMAIL` | Private inbox that receives form notifications |
 | `CONTACT_FROM_EMAIL` | Sender address (must be allowed by your SMTP provider) |
 | `RATE_LIMIT_MAX`, `RATE_LIMIT_WINDOW_MS` | Contact-form rate limiting |
 
-If SMTP is not configured, the contact form logs messages to the console
-and still accepts submissions (development fallback).
+If SMTP is not configured, the endpoint does **not** deliver mail. In
+production it returns a `503` "email unavailable" error and accepts no
+submission; in development it returns a success response without sending
+anything. Message contents are never logged.
 
 > **Resend alternative:** to use Resend instead of SMTP, replace the
 > transport in `app/api/contact/route.ts` and set `RESEND_API_KEY`.
@@ -90,15 +93,16 @@ strict global limits.
 ## Feature flags
 
 The HTR-PM600 page is **off by default**. To enable it, set
-`showHtrPage: true` in [`lib/site.ts`](lib/site.ts) — it then appears at
-`/en/htr-pm600` and `/fr/htr-pm600` and is added to the sitemap.
+`NEXT_PUBLIC_FEATURE_HTR=true` in your environment — it then appears at
+`/en/htr-pm600` and `/fr/htr-pm600` and is added to the sitemap. While the
+flag is off, those routes return a localized `404`.
 
 ## Placeholders to replace before launch
 
 See the checklist in the delivery summary: logo (`public/logo.svg`),
 photos (`public/images/`), founder bio/quote (`content/*.json` → `about.founder`),
-contact details (`lib/site.ts` + footer copy), the corporate presentation PDF
-(`public/docs/`), and SMTP credentials (`.env.local`).
+contact details (`lib/site.ts`, `NEXT_PUBLIC_CONTACT_EMAIL` + footer copy), the
+corporate presentation PDF (`public/docs/`), and SMTP credentials (`.env.local`).
 
 ## Project structure
 
@@ -106,7 +110,7 @@ contact details (`lib/site.ts` + footer copy), the corporate presentation PDF
 app/
   [lang]/            localized pages (layout: fonts, metadata, JSON-LD, nav/footer)
   api/contact/       contact/RFQ endpoint (Node runtime)
-  globals.css        design tokens, blueprint grids, motion rules
+  globals.css        design tokens, motion rules
   sitemap.ts  robots.ts  opengraph-image.tsx
 components/          Navbar, Footer, SectionHeader, StatCard, Card, Timeline,
                      FlowDiagram, DataTable, ToolChips, CTABand, ContactForm, …
