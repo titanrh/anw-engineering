@@ -162,7 +162,7 @@ export function Navbar({ content, lang }: { content: Pick<Content, 'nav'>; lang:
                 <X size={26} />
               </button>
             </div>
-            <nav className="flex flex-1 flex-col justify-center px-8" aria-label="Mobile">
+            <nav className="flex flex-1 flex-col justify-center px-8" aria-label={content.nav.mobileLabel}>
               <ul>
                 {links.map((link, i) => (
                   <motion.li

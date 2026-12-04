@@ -21,11 +21,14 @@ export function Counter({ value, suffix = '' }: { value: number; suffix?: string
   }, [inView, value, mv, reduceMotion, suffix])
 
   useEffect(() => {
+    if (!inView || reduceMotion) return
     const unsubscribe = spring.on('change', (v) => {
       if (ref.current) ref.current.textContent = `${Math.round(v)}${suffix}`
     })
     return unsubscribe
-  }, [spring, suffix])
+  }, [inView, reduceMotion, spring, suffix])
 
-  return <span ref={ref}>0{suffix}</span>
+  /* Render the real value on the server (and without JS); animation only
+     replaces it once the figure scrolls into view on the client. */
+  return <span ref={ref}>{value}{suffix}</span>
 }

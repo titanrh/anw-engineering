@@ -82,16 +82,6 @@ p {
   background-size: 100% 1px;
 }
 
-/* ── Hero image treatment: desaturated navy duotone + vignette ────── */
-.hero-img {
-  filter: saturate(0.55) brightness(0.72) contrast(1.05);
-}
-.hero-vignette {
-  background:
-    linear-gradient(to top, rgba(4, 12, 36, 0.88) 0%, rgba(4, 12, 36, 0.45) 45%, rgba(4, 12, 36, 0.25) 100%),
-    linear-gradient(to right, rgba(4, 12, 36, 0.55) 0%, rgba(4, 12, 36, 0) 60%);
-}
-
 /* ── Duotone treatment for the (single) image per inner page ──────── */
 .duotone {
   filter: grayscale(1) brightness(0.9) contrast(1.05);

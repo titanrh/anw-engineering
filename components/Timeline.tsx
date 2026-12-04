@@ -89,7 +89,8 @@ export function TimelineInteractive({
               aria-current={i === active ? 'step' : undefined}
               aria-label={`${i + 1}. ${s.title}`}
               className={cn(
-                'block h-[11px] w-[11px] rounded-full transition-colors duration-150',
+                'relative block h-[11px] w-[11px] rounded-full transition-colors duration-150',
+                'after:absolute after:-inset-3 after:content-[""]',
                 i === active ? 'bg-royal' : 'bg-navy/40 hover:bg-navy'
               )}
             />
