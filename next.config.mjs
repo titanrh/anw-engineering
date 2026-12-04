@@ -1,7 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   // Standalone output for Docker / VPS deployment (see Dockerfile).
-  output: 'standalone',
   reactStrictMode: true,
   poweredByHeader: false,
   images: {
