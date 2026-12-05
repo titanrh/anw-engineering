@@ -2,6 +2,8 @@ import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 import en from '@/content/en.json'
 import fr from '@/content/fr.json'
+import ar from '@/content/ar.json'
+import { isLocale } from '@/lib/i18n'
 import { featureFlags, siteConfig } from '@/lib/site'
 
 function escapeHtml(value: string): string {
@@ -23,10 +25,10 @@ export function middleware(request: NextRequest) {
   if (path === '/') return NextResponse.redirect(new URL('/en', request.url))
 
   const locale = path.split('/')[1]
-  const lang = locale === 'fr' ? 'fr' : 'en'
+  const lang = isLocale(locale) ? locale : 'en'
 
-  if (!featureFlags.showHtrPage && /^\/(en|fr)\/htr-pm600\/?$/.test(path)) {
-    const c = lang === 'fr' ? fr : en
+  if (!featureFlags.showHtrPage && /^\/(en|fr|ar)\/htr-pm600\/?$/.test(path)) {
+    const c = lang === 'fr' ? fr : lang === 'ar' ? ar : en
     const nf = c.notFound
     const title = escapeHtml(nf.title)
     const text = escapeHtml(nf.text)
@@ -45,7 +47,7 @@ export function middleware(request: NextRequest) {
   }
 
   const requestHeaders = new Headers(request.headers)
-  if (locale === 'en' || locale === 'fr') requestHeaders.set('x-anw-locale', locale)
+  if (isLocale(locale)) requestHeaders.set('x-anw-locale', locale)
   return NextResponse.next({ request: { headers: requestHeaders } })
 }
 

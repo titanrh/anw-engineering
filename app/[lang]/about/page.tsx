@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import { getContent } from '@/lib/content'
 import type { Locale } from '@/lib/i18n'
 import { PageHero } from '@/components/PageHero'
@@ -37,17 +38,20 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: Lo
             <SectionHeader index="03" eyebrow={a.founder.eyebrow} title={a.founder.name} />
             <p className="mt-4 font-mono text-small uppercase text-secondary">{a.founder.role}</p>
             <figure className="mt-8 max-w-xs">
-              <div className="flex aspect-[4/5] items-end border hairline bg-paper p-5">
-                <p className="font-mono text-small uppercase text-secondary">{a.founder.photoPlaceholder}</p>
+              <div className="relative aspect-[4/5] overflow-hidden border hairline bg-paper">
+                <Image
+                  src="/images/founder.jpg"
+                  alt={a.founder.photoAlt}
+                  fill
+                  sizes="320px"
+                  className="object-cover object-top"
+                />
               </div>
             </figure>
           </div>
           <div className="lg:col-span-8">
             <Reveal>
-              <p className="max-w-measure text-copy text-ink">{a.founder.bio}</p>
-            </Reveal>
-            <Reveal delay={0.08}>
-              <blockquote className="mt-10 border-l-2 border-royal pl-6">
+              <blockquote className="border-s-2 border-royal ps-6">
                 <p className="max-w-measure text-h3 font-normal leading-snug text-navy">{a.founder.quote}</p>
               </blockquote>
             </Reveal>

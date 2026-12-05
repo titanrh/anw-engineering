@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { notFound } from 'next/navigation'
-import { isLocale, locales, type Locale } from '@/lib/i18n'
+import { dirFor, isLocale, locales, type Locale } from '@/lib/i18n'
 import { getContent } from '@/lib/content'
 import { isConfiguredEmail, isSecureExternalUrl, siteConfig } from '@/lib/site'
 import { Navbar } from '@/components/Navbar'
@@ -12,6 +12,7 @@ import '../globals.css'
    --font-sans / --font-mono tokens in globals.css. */
 import '@fontsource-variable/inter-tight'
 import '@fontsource-variable/jetbrains-mono'
+import '@fontsource-variable/noto-sans-arabic'
 
 export const viewport: Viewport = {
   themeColor: '#0A1F4B',
@@ -43,6 +44,7 @@ export async function generateMetadata({
       languages: {
         en: `${siteConfig.url}/en`,
         fr: `${siteConfig.url}/fr`,
+        ar: `${siteConfig.url}/ar`,
       },
     },
     icons: {
@@ -96,8 +98,11 @@ export default async function LangLayout({
         name: siteConfig.name,
         url: siteConfig.url,
         ...(isConfiguredEmail(siteConfig.publicEmail) ? { email: siteConfig.publicEmail } : {}),
+        telephone: [siteConfig.phones.morocco, siteConfig.phones.france],
         address: {
           '@type': 'PostalAddress',
+          streetAddress: siteConfig.address.street,
+          postalCode: siteConfig.address.postalCode,
           addressLocality: 'Rabat',
           addressCountry: 'MA',
         },
@@ -106,10 +111,25 @@ export default async function LangLayout({
       {
         '@type': 'LocalBusiness',
         name: `${siteConfig.name} — Rabat design office`,
+        telephone: siteConfig.phones.morocco,
         address: {
           '@type': 'PostalAddress',
+          streetAddress: siteConfig.address.street,
+          postalCode: siteConfig.address.postalCode,
           addressLocality: 'Rabat',
           addressCountry: 'MA',
+        },
+      },
+      {
+        '@type': 'LocalBusiness',
+        name: `${siteConfig.name} — Paris office`,
+        telephone: siteConfig.phones.france,
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: siteConfig.parisAddress.street,
+          postalCode: siteConfig.parisAddress.postalCode,
+          addressLocality: 'Paris',
+          addressCountry: 'FR',
         },
       },
     ],
@@ -121,12 +141,12 @@ export default async function LangLayout({
     .replace(/\u2029/g, '\\u2029')
 
   return (
-    <html lang={lang}>
+    <html lang={lang} dir={dirFor(lang)}>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString }} />
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-sm focus:bg-navy focus:px-4 focus:py-2 focus:font-medium focus:text-white"
+          className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-[60] focus:rounded-sm focus:bg-navy focus:px-4 focus:py-2 focus:font-medium focus:text-white"
         >
           {content.nav.skip}
         </a>

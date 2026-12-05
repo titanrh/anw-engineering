@@ -10,6 +10,7 @@ import { NextResponse } from 'next/server'
 import nodemailer from 'nodemailer'
 import { contactSchema } from '@/lib/validation'
 import { getContent } from '@/lib/content'
+import { isLocale } from '@/lib/i18n'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -103,7 +104,8 @@ function getTransport() {
 }
 
 export async function POST(request: Request) {
-  const requestedLocale = request.headers.get('x-site-locale') === 'fr' ? 'fr' : 'en'
+  const headerLocale = request.headers.get('x-site-locale')
+  const requestedLocale = headerLocale && isLocale(headerLocale) ? headerLocale : 'en'
   const errors = getContent(requestedLocale).contact.form.serverErrors
 
   const rawIp = request.headers.get('x-real-ip') ?? request.headers.get('x-forwarded-for')?.split(',')[0] ?? 'unknown'
@@ -129,7 +131,8 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: errors.invalidRequest }, { status: 400 })
   }
 
-  const lang = form.get('lang') === 'fr' ? 'fr' : requestedLocale
+  const formLang = form.get('lang')
+  const lang = typeof formLang === 'string' && isLocale(formLang) ? formLang : requestedLocale
   const contactContent = getContent(lang).contact
   const localizedErrors = contactContent.form.serverErrors
   const autoReply = contactContent.autoReply

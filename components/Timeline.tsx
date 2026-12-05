@@ -28,7 +28,7 @@ export function TimelinePreview({ steps, ariaLabel }: { steps: TimelineStep[]; a
       <div className="absolute inset-x-0 top-[5px] hidden h-px bg-navy/15 lg:block" aria-hidden />
       <motion.div
         style={{ scaleX: reduceMotion ? 1 : scaleX }}
-        className="absolute inset-x-0 top-[5px] hidden h-px origin-left bg-royal lg:block"
+        className="absolute inset-x-0 top-[5px] hidden h-px origin-left bg-royal rtl:origin-right lg:block"
         aria-hidden
       />
       <ol className="hidden grid-cols-6 gap-6 lg:grid" aria-label={ariaLabel}>
@@ -44,12 +44,12 @@ export function TimelinePreview({ steps, ariaLabel }: { steps: TimelineStep[]; a
       </ol>
 
       {/* Mobile: vertical hairline + dots */}
-      <ol className="relative space-y-8 border-l hairline pl-8 lg:hidden" aria-label={ariaLabel}>
+      <ol className="relative space-y-8 border-s hairline ps-8 lg:hidden" aria-label={ariaLabel}>
         {steps.map((step, i) => (
           <Reveal key={step.title} delay={i * 0.05}>
             <li className="relative">
               <span
-                className="absolute -left-[37px] top-1.5 h-[11px] w-[11px] rounded-full bg-navy"
+                className="absolute -start-[37px] top-1.5 h-[11px] w-[11px] rounded-full bg-navy"
                 aria-hidden
               />
               <p className="font-mono text-small text-royal">{String(i + 1).padStart(2, '0')}</p>

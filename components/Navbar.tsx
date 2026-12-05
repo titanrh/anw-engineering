@@ -89,7 +89,7 @@ export function Navbar({ content, lang }: { content: Pick<Content, 'nav'>; lang:
       )}
     >
       <nav
-        className="mx-auto flex h-16 max-w-shell items-center justify-between gap-8 px-6"
+        className="mx-auto flex h-16 max-w-shell items-center justify-between gap-2 px-6 min-[1240px]:gap-8"
         aria-label={content.nav.mainLabel}
       >
         <Link href={localizedPath(lang, '/')} aria-label={content.nav.homeLabel} className="shrink-0 whitespace-nowrap">
@@ -107,7 +107,7 @@ export function Navbar({ content, lang }: { content: Pick<Content, 'nav'>; lang:
         </ul>
 
         <div className="hidden shrink-0 items-center gap-6 min-[1240px]:flex">
-          <div className={cn('ml-6 border-l pl-6', transparent ? 'border-white/30' : 'border-navy/15')}>
+          <div className={cn('ms-6 border-s ps-6', transparent ? 'border-white/30' : 'border-navy/15')}>
             <LanguageSwitcher dark={transparent} label={content.nav.languageLabel} />
           </div>
           <Link
@@ -118,20 +118,23 @@ export function Navbar({ content, lang }: { content: Pick<Content, 'nav'>; lang:
             )}
           >
             {content.nav.cta}
-            <ArrowRight size={16} />
+            <ArrowRight size={16} className="rtl:-scale-x-100" />
           </Link>
         </div>
 
-        <button
-          ref={menuRef}
-          type="button"
-          onClick={() => setOpen(true)}
-          aria-label={content.nav.menuLabel}
-          aria-expanded={open}
-          className={cn('flex h-11 w-11 shrink-0 items-center justify-center min-[1240px]:hidden', transparent ? 'text-white' : 'text-navy')}
-        >
-          <Menu size={24} />
-        </button>
+        <div className="flex shrink-0 items-center gap-1 min-[1240px]:hidden">
+          <LanguageSwitcher dark={transparent} label={content.nav.languageLabel} variant="compact" />
+          <button
+            ref={menuRef}
+            type="button"
+            onClick={() => setOpen(true)}
+            aria-label={content.nav.menuLabel}
+            aria-expanded={open}
+            className={cn('flex h-11 w-11 shrink-0 items-center justify-center', transparent ? 'text-white' : 'text-navy')}
+          >
+            <Menu size={24} />
+          </button>
+        </div>
       </nav>
 
       <AnimatePresence>
@@ -188,7 +191,7 @@ export function Navbar({ content, lang }: { content: Pick<Content, 'nav'>; lang:
                   className="inline-flex h-12 items-center gap-2 rounded-sm bg-white px-6 font-medium text-navy"
                 >
                   {content.nav.cta}
-                  <ArrowRight size={16} />
+                  <ArrowRight size={16} className="rtl:-scale-x-100" />
                 </Link>
               </div>
             </nav>

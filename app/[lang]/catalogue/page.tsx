@@ -42,13 +42,13 @@ export default async function CataloguePage({ params }: { params: Promise<{ lang
             <DataTable columns={cat.examples.columns} rows={cat.examples.rows} caption={cat.examples.title} />
           </div>
           <Reveal className="mt-12 flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
-            <p className="max-w-measure border-l-2 border-royal pl-6 text-copy text-secondary">{cat.note}</p>
+            <p className="max-w-measure border-s-2 border-royal ps-6 text-copy text-secondary">{cat.note}</p>
             <Link
               href={`${localizedPath(lang, '/contact')}?type=catalogue`}
               className="inline-flex h-12 shrink-0 items-center gap-2 rounded-sm bg-navy px-8 text-copy font-medium text-white transition-colors duration-150 hover:bg-royal"
             >
               {cat.cta}
-              <ArrowRight size={16} />
+              <ArrowRight size={16} className="rtl:-scale-x-100" />
             </Link>
           </Reveal>
         </div>

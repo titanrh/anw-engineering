@@ -39,14 +39,14 @@ export default async function HomePage({ params }: { params: Promise<{ lang: Loc
                 className="inline-flex h-12 items-center gap-2 rounded-sm bg-white px-8 text-copy font-medium text-navy transition-colors duration-150 hover:bg-white/85"
               >
                 {h.hero.primaryCta}
-                <ArrowRight size={16} />
+                <ArrowRight size={16} className="rtl:-scale-x-100" />
               </Link>
               <Link
                 href={localizedPath(lang, '/expertise')}
                 className="link-slide inline-flex min-h-[44px] items-center gap-2 text-copy font-medium text-white"
               >
                 {h.hero.secondaryCta}
-                <ArrowRight size={16} />
+                <ArrowRight size={16} className="rtl:-scale-x-100" />
               </Link>
             </div>
           </Reveal>
@@ -58,7 +58,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: Loc
           <p className="font-mono text-small uppercase text-secondary lg:col-span-3">{h.intro.eyebrow}</p>
           <div className="lg:col-span-9">
             <p className="max-w-measure text-copy text-ink">{h.intro.text}</p>
-            <blockquote className="mt-8 max-w-measure border-l-2 border-royal pl-6 text-h3 leading-snug text-navy">
+            <blockquote className="mt-8 max-w-measure border-s-2 border-royal ps-6 text-h3 leading-snug text-navy">
               {h.intro.quote}
             </blockquote>
           </div>
@@ -106,7 +106,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: Loc
               className="link-slide inline-flex min-h-[44px] items-center gap-2 text-copy font-medium text-royal"
             >
               {h.expertise.cta}
-              <ArrowRight size={16} />
+              <ArrowRight size={16} className="rtl:-scale-x-100" />
             </Link>
           </Reveal>
         </div>
@@ -125,7 +125,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: Loc
               className="link-slide inline-flex min-h-[44px] items-center gap-2 text-copy font-medium text-royal"
             >
               {h.lifecycle.cta}
-              <ArrowRight size={16} />
+              <ArrowRight size={16} className="rtl:-scale-x-100" />
             </Link>
           </Reveal>
         </div>
@@ -138,7 +138,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: Loc
           <ol className="mt-14 border-t hairline">
             {h.engagement.items.map((item, i) => (
               <Reveal key={item.title} delay={i * 0.05}>
-                <li className="group grid gap-2 border-b hairline py-7 transition-transform duration-150 hover:translate-x-1 sm:grid-cols-12 sm:gap-6 sm:py-8">
+                <li className="group grid gap-2 border-b hairline py-7 transition-transform duration-150 hover:translate-x-1 rtl:hover:-translate-x-1 sm:grid-cols-12 sm:gap-6 sm:py-8">
                   <span className="font-mono text-small text-royal sm:col-span-1">
                     {String(i + 1).padStart(2, '0')}
                   </span>
@@ -159,7 +159,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: Loc
               className="link-slide inline-flex min-h-[44px] items-center gap-2 text-copy font-medium text-royal"
             >
               {h.engagement.cta}
-              <ArrowRight size={16} />
+              <ArrowRight size={16} className="rtl:-scale-x-100" />
             </Link>
           </Reveal>
         </div>
@@ -175,7 +175,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: Loc
               className="mt-8 inline-flex min-h-12 items-center gap-2 rounded-sm bg-white px-6 text-copy font-medium text-navy transition-colors duration-150 hover:bg-white/85"
             >
               {h.ctaBand.cta}
-              <ArrowRight size={16} />
+              <ArrowRight size={16} className="rtl:-scale-x-100" />
             </Link>
           </div>
         </div>

@@ -29,7 +29,7 @@ export default async function HtrPage({ params }: { params: Promise<{ lang: Loca
       <section className="bg-paper">
         <div className="mx-auto max-w-shell px-6 section-pad">
           <Reveal>
-            <p className="max-w-measure border-l-2 border-royal pl-6 font-mono text-small uppercase text-navy">
+            <p className="max-w-measure border-s-2 border-royal ps-6 font-mono text-small uppercase text-navy">
               {h.disclaimer}
             </p>
           </Reveal>
@@ -103,7 +103,7 @@ export default async function HtrPage({ params }: { params: Promise<{ lang: Loca
               className="inline-flex h-12 items-center gap-2 rounded-sm bg-navy px-8 text-copy font-medium text-white transition-colors duration-150 hover:bg-royal"
             >
               {h.ctaBand.cta}
-              <ArrowRight size={16} />
+              <ArrowRight size={16} className="rtl:-scale-x-100" />
             </Link>
           </Reveal>
         </div>

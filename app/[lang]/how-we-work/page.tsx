@@ -17,7 +17,7 @@ export default async function HowWeWorkPage({ params }: { params: Promise<{ lang
         <div className="mx-auto max-w-shell px-6 section-pad">
           <TimelineInteractive steps={w.stages} labels={w.labels} />
           <Reveal className="mt-16 max-w-measure">
-            <p className="border-l-2 border-royal pl-6 text-copy text-secondary">{w.footnote}</p>
+            <p className="border-s-2 border-royal ps-6 text-copy text-secondary">{w.footnote}</p>
           </Reveal>
         </div>
       </section>

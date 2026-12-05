@@ -16,7 +16,7 @@ export function DataTable({
   return (
     <Reveal>
       <div className="hidden overflow-x-auto md:block">
-        <table className="w-full border-collapse text-left">
+        <table className="w-full border-collapse text-start">
           {caption && <caption className="sr-only">{caption}</caption>}
           <thead>
             <tr className="border-b border-navy/25">
@@ -24,7 +24,7 @@ export function DataTable({
                 <th
                   key={col}
                   scope="col"
-                  className="sticky top-0 bg-paper px-4 py-3 font-mono text-small uppercase text-secondary first:pl-0"
+                  className="sticky top-0 bg-paper px-4 py-3 font-mono text-small uppercase text-secondary first:ps-0"
                 >
                   {col}
                 </th>
@@ -39,7 +39,7 @@ export function DataTable({
                     key={j}
                     className={
                       j === 0
-                        ? 'px-4 py-5 align-top font-medium text-navy first:pl-0'
+                        ? 'px-4 py-5 align-top font-medium text-navy first:ps-0'
                         : 'px-4 py-5 align-top leading-relaxed text-copy'
                     }
                   >

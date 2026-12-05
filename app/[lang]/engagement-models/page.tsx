@@ -22,8 +22,8 @@ export default async function EngagementModelsPage({ params }: { params: Promise
               <Reveal key={model.title} delay={i * 0.05}>
                 <li
                   className={cn(
-                    'group grid gap-3 border-b hairline py-10 transition-transform duration-150 hover:translate-x-1 sm:grid-cols-12 sm:gap-6',
-                    model.featured && 'border-l-2 border-l-royal pl-6 sm:pl-8'
+                    'group grid gap-3 border-b hairline py-10 transition-transform duration-150 hover:translate-x-1 rtl:hover:-translate-x-1 sm:grid-cols-12 sm:gap-6',
+                    model.featured && 'border-s-2 border-s-royal ps-6 sm:ps-8'
                   )}
                 >
                   <span className="font-mono text-small text-royal sm:col-span-1">
@@ -44,7 +44,7 @@ export default async function EngagementModelsPage({ params }: { params: Promise
                         className="link-slide mt-5 inline-flex min-h-[44px] items-center gap-2 text-copy font-medium text-royal"
                       >
                         {model.title}
-                        <ArrowRight size={16} />
+                        <ArrowRight size={16} className="rtl:-scale-x-100" />
                       </Link>
                     )}
                   </div>
@@ -54,7 +54,7 @@ export default async function EngagementModelsPage({ params }: { params: Promise
           </ol>
 
           <Reveal className="mt-12 max-w-measure">
-            <p className="border-l-2 border-royal pl-6 text-copy text-secondary">{m.note}</p>
+            <p className="border-s-2 border-royal ps-6 text-copy text-secondary">{m.note}</p>
           </Reveal>
         </div>
       </section>

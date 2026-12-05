@@ -12,14 +12,27 @@ export const siteConfig = {
    * Publicly rendered contact address. Kept separate from CONTACT_TO_EMAIL so
    * the private notification recipient is never exposed in the UI or JSON-LD.
    */
-  publicEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || '[PLACEHOLDER: contact email]',
-  phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || '[PLACEHOLDER: phone]',
+  publicEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'contact@anwengineering.com',
+  phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || '+212 6 49 52 63 37',
+  phones: {
+    france: process.env.NEXT_PUBLIC_CONTACT_PHONE_FR || '+33 7 45 37 56 29',
+    morocco: process.env.NEXT_PUBLIC_CONTACT_PHONE || '+212 6 49 52 63 37',
+  },
   address: {
-    street: process.env.NEXT_PUBLIC_OFFICE_ADDRESS || '[PLACEHOLDER: office address]',
+    street: process.env.NEXT_PUBLIC_OFFICE_ADDRESS || 'Technopark Rabat, 10 Rue Ghandi',
+    postalCode: '10000',
     city: 'Rabat',
     country: 'Morocco',
   },
-  linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL || '[PLACEHOLDER: LinkedIn URL]',
+  parisAddress: {
+    street: '202 rue de la Convention',
+    postalCode: '75015',
+    city: 'Paris',
+    country: 'France',
+  },
+  linkedin:
+    process.env.NEXT_PUBLIC_LINKEDIN_URL ||
+    'https://www.linkedin.com/in/anwar-ouazzani-chahdi-32b788a6/',
   pdf: '/docs/corporate-presentation-2026.pdf',
 }
 
@@ -33,6 +46,10 @@ export function isSecureExternalUrl(value: string): boolean {
   } catch {
     return false
   }
+}
+
+export function toTelHref(phone: string): string {
+  return `tel:${phone.replace(/[^\d+]/g, '')}`
 }
 
 /**

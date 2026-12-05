@@ -10,6 +10,31 @@
   --royal: #1a3a8a;
 }
 
+/* ── Arabic: one family for body and mono labels; no tracking ──────── */
+html[lang='ar'] {
+  --font-sans: 'Noto Sans Arabic Variable', 'Inter Tight Variable', system-ui, sans-serif;
+  --font-mono: 'Noto Sans Arabic Variable', ui-monospace, monospace;
+}
+
+html[lang='ar'] body {
+  line-height: 1.75;
+}
+
+html[lang='ar'] h1,
+html[lang='ar'] h2,
+html[lang='ar'] h3 {
+  letter-spacing: normal;
+  line-height: 1.3;
+}
+
+/* Arabic is cursive: letter-spacing breaks joins, uppercase is meaningless. */
+html[lang='ar'] .font-mono,
+html[lang='ar'] .text-small,
+html[lang='ar'] .uppercase {
+  letter-spacing: normal;
+  text-transform: none;
+}
+
 /* ── Base ─────────────────────────────────────────────────────────── */
 html {
   scroll-behavior: smooth;
@@ -82,10 +107,22 @@ p {
   background-size: 100% 1px;
 }
 
+/* RTL: the underline slides in from the right. */
+[dir='rtl'] .link-slide {
+  background-position: 100% 100%;
+}
+
 /* ── Hero scrim: keeps white headline legible over the SMR image ──── */
 .hero-scrim {
   background:
     linear-gradient(to right, rgba(10, 31, 75, 0.97) 0%, rgba(10, 31, 75, 0.82) 48%, rgba(10, 31, 75, 0.32) 100%),
+    linear-gradient(to top, rgba(10, 31, 75, 0.9) 0%, rgba(10, 31, 75, 0) 55%);
+}
+
+/* RTL: the headline sits on the right, so the scrim darkens from there. */
+[dir='rtl'] .hero-scrim {
+  background:
+    linear-gradient(to left, rgba(10, 31, 75, 0.97) 0%, rgba(10, 31, 75, 0.82) 48%, rgba(10, 31, 75, 0.32) 100%),
     linear-gradient(to top, rgba(10, 31, 75, 0.9) 0%, rgba(10, 31, 75, 0) 55%);
 }
 

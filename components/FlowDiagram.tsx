@@ -37,10 +37,10 @@ export function FlowDiagram({
               <p className="mt-2 text-copy leading-relaxed text-secondary">{node.text}</p>
               {i < nodes.length - 1 && (
                 <span
-                  className="absolute left-1/2 top-full z-10 -translate-x-1/2 lg:left-full lg:top-1/2 lg:-translate-y-1/2 lg:translate-x-0"
+                  className="absolute left-1/2 top-full z-10 -translate-x-1/2 lg:left-full lg:top-1/2 lg:-translate-y-1/2 lg:translate-x-0 rtl:lg:left-auto rtl:lg:right-full"
                   aria-hidden
                 >
-                  <svg width="18" height="18" viewBox="0 0 18 18" className="rotate-90 lg:rotate-0">
+                  <svg width="18" height="18" viewBox="0 0 18 18" className="rotate-90 lg:rotate-0 rtl:lg:rotate-180">
                     <path d="M1 9h14M11 4l5 5-5 5" fill="none" stroke="#1A3A8A" strokeWidth="1" />
                   </svg>
                 </span>

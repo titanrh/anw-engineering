@@ -248,7 +248,7 @@ export function ContactForm({ content, lang }: { content: ContactFormContent; la
         disabled={status === 'loading'}
         className="inline-flex h-12 items-center gap-2 rounded-sm bg-navy px-8 text-copy font-medium text-white transition-colors duration-150 hover:bg-royal disabled:opacity-60"
       >
-        {status === 'loading' ? <Loader2 size={18} className="animate-spin" /> : <ArrowRight size={18} />}
+        {status === 'loading' ? <Loader2 size={18} className="animate-spin" /> : <ArrowRight size={18} className="rtl:-scale-x-100" />}
         {c.submit}
       </button>
       <p className="text-small text-secondary">{c.privacyNote}</p>

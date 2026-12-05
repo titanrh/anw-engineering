@@ -29,6 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         languages: {
           en: `${siteConfig.url}/en${route}`,
           fr: `${siteConfig.url}/fr${route}`,
+          ar: `${siteConfig.url}/ar${route}`,
         },
       },
     }))

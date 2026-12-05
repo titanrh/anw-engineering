@@ -55,8 +55,15 @@
     "downloadLabel": "Présentation corporate 2026",
     "downloadNote": "PDF — fichier provisoire, à remplacer dans /public/docs",
     "rights": "© {year} ANW Engineering. Tous droits réservés.",
-    "address": "Rabat, Maroc — [Emplacement : adresse complète]",
-    "linkedin": "LinkedIn — [Emplacement]"
+    "addresses": [
+      "Technopark Rabat, 10 Rue Ghandi, Rabat 10000, Maroc",
+      "202 rue de la Convention, Paris 75015, France"
+    ],
+    "phoneLabels": {
+      "france": "France",
+      "morocco": "Maroc"
+    },
+    "linkedin": "LinkedIn — Anwar Ouazzani-Chahdi"
   },
   "home": {
     "hero": {
@@ -225,9 +232,8 @@
       "eyebrow": "Le fondateur",
       "name": "Anwar Ouazzani-Chahdi",
       "role": "Fondateur",
-      "bio": "Anwar Ouazzani-Chahdi est le fondateur d’ANW Engineering. Son expérience comprend 24 ans dans le secteur nucléaire, dont 15 ans de gestion de projets sur des installations nucléaires en exploitation en France. ANW Engineering dispose d’un bureau d’études à Rabat.",
       "quote": "[PLACEHOLDER : citation du fondateur]",
-      "photoPlaceholder": "[PLACEHOLDER : photo du fondateur]"
+      "photoAlt": "Anwar Ouazzani-Chahdi, fondateur d’ANW Engineering"
     },
     "principles": {
       "eyebrow": "Notre méthode",
@@ -804,12 +810,26 @@
       }
     },
     "office": {
-      "eyebrow": "Notre bureau",
-      "title": "Bureau d’études de Rabat",
-      "address": "ANW Engineering, bureau d’études, Rabat, Maroc",
+      "eyebrow": "Nos bureaux",
+      "title": "Bureaux",
+      "addresses": [
+        {
+          "label": "Rabat",
+          "value": "Technopark Rabat, 10 Rue Ghandi, Rabat 10000, Maroc"
+        },
+        {
+          "label": "Paris",
+          "value": "202 rue de la Convention, Paris 75015, France"
+        }
+      ],
       "emailLabel": "E-mail",
       "phoneLabel": "Téléphone",
+      "phoneLabels": {
+        "france": "France",
+        "morocco": "Maroc"
+      },
       "linkedinLabel": "LinkedIn",
+      "linkedinText": "Anwar Ouazzani-Chahdi",
       "mapLabel": "Rabat, Maroc"
     },
     "autoReply": {
@@ -844,7 +864,7 @@
         {
           "heading": "Conservation et vos droits",
           "paragraphs": [
-            "[Emplacement — durée de conservation et modalités d'exercice de vos droits (accès, rectification, suppression) via [PLACEHOLDER: contact email].]"
+            "[Emplacement — durée de conservation et modalités d'exercice de vos droits (accès, rectification, suppression) via contact@anwengineering.com.]"
           ]
         },
         {
@@ -878,7 +898,7 @@
         {
           "heading": "Contact",
           "paragraphs": [
-            "Pour toute question relative à ce site, contactez-nous via la page contact ou à [PLACEHOLDER: contact email]."
+            "Pour toute question relative à ce site, contactez-nous via la page contact ou à contact@anwengineering.com."
           ]
         }
       ]

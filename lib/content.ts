@@ -5,11 +5,12 @@
  */
 import en from '@/content/en.json'
 import fr from '@/content/fr.json'
+import ar from '@/content/ar.json'
 import type { Locale } from './i18n'
 
 export type Content = typeof en
 
-const dictionaries = { en, fr } as const
+const dictionaries = { en, fr, ar } as const
 const warnedMissingKeys = new Set<string>()
 const serializationProbeKeys = new Set(['toJSON', 'then', '$$typeof', '@@iterator', '_debugInfo'])
 const optionalContentKeys = new Set(['detail', 'badge'])

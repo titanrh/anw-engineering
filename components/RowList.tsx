@@ -17,7 +17,7 @@ export function RowList({ items, startIndex = 1 }: { items: RowItem[]; startInde
     <ol className="border-t hairline">
       {items.map((item, i) => (
         <Reveal key={item.title} delay={i * 0.05}>
-          <li className="group grid gap-2 border-b hairline py-7 transition-transform duration-150 hover:translate-x-1 sm:grid-cols-12 sm:gap-6 sm:py-8">
+          <li className="group grid gap-2 border-b hairline py-7 transition-transform duration-150 hover:translate-x-1 rtl:hover:-translate-x-1 sm:grid-cols-12 sm:gap-6 sm:py-8">
             <span className="font-mono text-small text-royal sm:col-span-1">
               {String(startIndex + i).padStart(2, '0')}
             </span>

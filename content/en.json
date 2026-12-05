@@ -55,8 +55,15 @@
     "downloadLabel": "Corporate Presentation 2026",
     "downloadNote": "PDF — placeholder file, replace in /public/docs",
     "rights": "© {year} ANW Engineering. All rights reserved.",
-    "address": "Rabat, Morocco — [Placeholder: full address]",
-    "linkedin": "LinkedIn — [Placeholder]"
+    "addresses": [
+      "Technopark Rabat, 10 Rue Ghandi, Rabat 10000, Morocco",
+      "202 rue de la Convention, Paris 75015, France"
+    ],
+    "phoneLabels": {
+      "france": "France",
+      "morocco": "Morocco"
+    },
+    "linkedin": "LinkedIn — Anwar Ouazzani-Chahdi"
   },
   "home": {
     "hero": {
@@ -225,9 +232,8 @@
       "eyebrow": "The founder",
       "name": "Anwar Ouazzani-Chahdi",
       "role": "Founder",
-      "bio": "Anwar Ouazzani-Chahdi is the founder of ANW Engineering. His experience includes 24 years in the nuclear sector and 15 years of project management at operating nuclear facilities in France. ANW Engineering operates a design office in Rabat.",
       "quote": "[PLACEHOLDER: founder quote]",
-      "photoPlaceholder": "[PLACEHOLDER: founder photo]"
+      "photoAlt": "Anwar Ouazzani-Chahdi, founder of ANW Engineering"
     },
     "principles": {
       "eyebrow": "How we work",
@@ -804,12 +810,26 @@
       }
     },
     "office": {
-      "eyebrow": "Our office",
-      "title": "Design Office, Rabat",
-      "address": "ANW Engineering, Design Office, Rabat, Morocco",
+      "eyebrow": "Our offices",
+      "title": "Offices",
+      "addresses": [
+        {
+          "label": "Rabat",
+          "value": "Technopark Rabat, 10 Rue Ghandi, Rabat 10000, Morocco"
+        },
+        {
+          "label": "Paris",
+          "value": "202 rue de la Convention, Paris 75015, France"
+        }
+      ],
       "emailLabel": "Email",
       "phoneLabel": "Phone",
+      "phoneLabels": {
+        "france": "France",
+        "morocco": "Morocco"
+      },
       "linkedinLabel": "LinkedIn",
+      "linkedinText": "Anwar Ouazzani-Chahdi",
       "mapLabel": "Rabat, Morocco"
     },
     "autoReply": {
@@ -844,7 +864,7 @@
         {
           "heading": "Retention and your rights",
           "paragraphs": [
-            "[Placeholder — retention period and how to exercise your rights (access, rectification, deletion) via [PLACEHOLDER: contact email].]"
+            "[Placeholder — retention period and how to exercise your rights (access, rectification, deletion) via contact@anwengineering.com.]"
           ]
         },
         {
@@ -878,7 +898,7 @@
         {
           "heading": "Contact",
           "paragraphs": [
-            "For any question about this site, contact us via the contact page or at [PLACEHOLDER: contact email]."
+            "For any question about this site, contact us via the contact page or at contact@anwengineering.com."
           ]
         }
       ]

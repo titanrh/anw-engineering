@@ -3,7 +3,7 @@ import { ArrowRight, Download } from 'lucide-react'
 import { Logo } from './Logo'
 import { LanguageSwitcher } from './LanguageSwitcher'
 import { localizedPath, type Locale } from '@/lib/i18n'
-import { isConfiguredEmail, isSecureExternalUrl, siteConfig } from '@/lib/site'
+import { isConfiguredEmail, isSecureExternalUrl, siteConfig, toTelHref } from '@/lib/site'
 import type { Content } from '@/lib/content'
 
 /**
@@ -40,7 +40,7 @@ export function Footer({ content, lang }: { content: FooterContent; lang: Locale
               className="inline-flex h-12 items-center gap-2 rounded-sm bg-white px-6 text-copy font-medium text-navy transition-colors duration-150 hover:bg-white/85"
             >
               {statement.cta}
-              <ArrowRight size={16} />
+              <ArrowRight size={16} className="rtl:-scale-x-100" />
             </Link>
           </div>
         </div>
@@ -76,17 +76,34 @@ export function Footer({ content, lang }: { content: FooterContent; lang: Locale
           <div>
             <h3 className={headingCls}>{f.contactTitle}</h3>
             <address className="mt-5 space-y-3 text-copy not-italic leading-relaxed text-white/70">
-              <p>{f.address}</p>
+              <div className="space-y-1.5">
+                {f.addresses.map((address) => (
+                  <p key={address}>{address}</p>
+                ))}
+              </div>
               <p>
                 {isConfiguredEmail(siteConfig.publicEmail) ? (
-                  <a className={linkCls} href={`mailto:${siteConfig.publicEmail}`}>
+                  <a className={linkCls} href={`mailto:${siteConfig.publicEmail}`} dir="ltr">
                     {siteConfig.publicEmail}
                   </a>
                 ) : (
                   siteConfig.publicEmail
                 )}
               </p>
-              <p>{siteConfig.phone}</p>
+              <div className="space-y-1">
+                <p>
+                  {f.phoneLabels.france}:{' '}
+                  <a className={linkCls} href={toTelHref(siteConfig.phones.france)} dir="ltr">
+                    {siteConfig.phones.france}
+                  </a>
+                </p>
+                <p>
+                  {f.phoneLabels.morocco}:{' '}
+                  <a className={linkCls} href={toTelHref(siteConfig.phones.morocco)} dir="ltr">
+                    {siteConfig.phones.morocco}
+                  </a>
+                </p>
+              </div>
               <p>
                 {isSecureExternalUrl(siteConfig.linkedin) ? (
                   <a className={linkCls} href={siteConfig.linkedin} target="_blank" rel="noreferrer">

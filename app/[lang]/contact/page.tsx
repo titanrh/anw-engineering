@@ -1,7 +1,7 @@
 import { Suspense } from 'react'
 import { getContent } from '@/lib/content'
 import type { Locale } from '@/lib/i18n'
-import { isConfiguredEmail, isSecureExternalUrl, siteConfig } from '@/lib/site'
+import { isConfiguredEmail, isSecureExternalUrl, siteConfig, toTelHref } from '@/lib/site'
 import { PageHero } from '@/components/PageHero'
 import { SectionHeader } from '@/components/SectionHeader'
 import { ContactForm } from '@/components/ContactForm'
@@ -13,11 +13,23 @@ export default async function ContactPage({ params }: { params: Promise<{ lang: 
   const c = getContent(lang)
   const o = c.contact.office
 
-  const rows = [
-    { label: o.title, value: o.address },
+  const phoneItems = [
+    { label: o.phoneLabels.france, number: siteConfig.phones.france },
+    { label: o.phoneLabels.morocco, number: siteConfig.phones.morocco },
+  ]
+
+  type OfficeRow = {
+    label: string
+    value?: string
+    href?: string
+    phones?: { label: string; number: string }[]
+  }
+
+  const rows: OfficeRow[] = [
+    ...o.addresses.map((addr) => ({ label: addr.label, value: addr.value })),
     { label: o.emailLabel, value: siteConfig.publicEmail, href: isConfiguredEmail(siteConfig.publicEmail) ? `mailto:${siteConfig.publicEmail}` : undefined },
-    { label: o.phoneLabel, value: siteConfig.phone },
-    { label: o.linkedinLabel, value: siteConfig.linkedin, href: isSecureExternalUrl(siteConfig.linkedin) ? siteConfig.linkedin : undefined },
+    { label: o.phoneLabel, phones: phoneItems },
+    { label: o.linkedinLabel, value: o.linkedinText, href: isSecureExternalUrl(siteConfig.linkedin) ? siteConfig.linkedin : undefined },
   ]
 
   return (
@@ -45,10 +57,22 @@ export default async function ContactPage({ params }: { params: Promise<{ lang: 
                   <div key={row.label} className="grid grid-cols-[110px_1fr] gap-4 border-b hairline py-5">
                     <dt className="font-mono text-small uppercase text-secondary">{row.label}</dt>
                     <dd className="text-copy text-navy">
-                      {row.href ? (
+                      {row.phones ? (
+                        <div className="space-y-1">
+                          {row.phones.map((p) => (
+                            <p key={p.label}>
+                              {p.label}:{' '}
+                              <a href={toTelHref(p.number)} dir="ltr" className="link-slide font-medium text-royal">
+                                {p.number}
+                              </a>
+                            </p>
+                          ))}
+                        </div>
+                      ) : row.href ? (
                         <a
                           href={row.href}
                           {...(row.href.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})}
+                          {...(row.href.startsWith('mailto:') ? { dir: 'ltr' } : {})}
                           className="link-slide font-medium text-royal"
                         >
                           {row.value}
