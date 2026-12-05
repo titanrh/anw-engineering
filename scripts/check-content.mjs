@@ -6,6 +6,16 @@ const fr = read('fr')
 const ar = read('ar')
 const errors = []
 
+/**
+ * Explicit parity exception: EN and FR include `about.founder.quote.ar` and
+ * `about.founder.quote.attributionAr` for the secondary Arabic quote block,
+ * whereas `ar.json` omits them so `/ar/about` renders the Arabic quote once.
+ */
+const arOmittedSecondaryQuoteKeys = new Set([
+  'about.founder.quote.ar',
+  'about.founder.quote.attributionAr',
+])
+
 function isRecord(value) {
   return value !== null && typeof value === 'object' && !Array.isArray(value)
 }
@@ -34,6 +44,9 @@ function compare(enValue, translated, locale, path = '') {
       const childPath = path ? `${path}.${key}` : key
       const hasEn = Object.hasOwn(enValue, key)
       const hasTranslated = Object.hasOwn(translated, key)
+      if (locale === 'ar' && arOmittedSecondaryQuoteKeys.has(childPath) && hasEn && !hasTranslated) {
+        continue
+      }
       if (!hasEn || !hasTranslated) {
         errors.push(`${locale}:${childPath} key exists in ${hasEn ? 'EN only' : `${locale.toUpperCase()} only`}`)
         continue

@@ -1,10 +1,32 @@
 import Image from 'next/image'
+import localFont from 'next/font/local'
 import { getContent } from '@/lib/content'
 import type { Locale } from '@/lib/i18n'
 import { PageHero } from '@/components/PageHero'
 import { SectionHeader } from '@/components/SectionHeader'
 import { RowList } from '@/components/RowList'
 import { Reveal } from '@/components/Reveal'
+
+const arabicQuoteFont = localFont({
+  src: '../../../node_modules/@fontsource-variable/noto-sans-arabic/files/noto-sans-arabic-arabic-wght-normal.woff2',
+  display: 'swap',
+  weight: '100 900',
+  fallback: ['Tahoma', 'Arial', 'sans-serif'],
+})
+
+const LATIN_FOUNDER_NAME = 'Anwar Ouazzani-Chahdi'
+
+function renderArabicAttribution(attribution: string) {
+  const index = attribution.indexOf(LATIN_FOUNDER_NAME)
+  if (index === -1) return attribution
+  return (
+    <>
+      {attribution.slice(0, index)}
+      <bdi>{LATIN_FOUNDER_NAME}</bdi>
+      {attribution.slice(index + LATIN_FOUNDER_NAME.length)}
+    </>
+  )
+}
 
 export default async function AboutPage({ params }: { params: Promise<{ lang: Locale }> }) {
   const { lang } = await params
@@ -51,9 +73,28 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: Lo
           </div>
           <div className="lg:col-span-8">
             <Reveal>
-              <blockquote className="border-s-2 border-royal ps-6">
-                <p className="max-w-measure text-h3 font-normal leading-snug text-navy">{a.founder.quote}</p>
-              </blockquote>
+              <div className="max-w-measure border-s-2 border-royal ps-6 text-h3">
+                <blockquote>
+                  <p className="font-normal leading-snug text-navy">{a.founder.quote.text}</p>
+                  <footer className="mt-4 text-sm font-normal leading-relaxed tracking-normal text-secondary">
+                    {lang === 'ar'
+                      ? renderArabicAttribution(a.founder.quote.attribution)
+                      : a.founder.quote.attribution}
+                  </footer>
+                </blockquote>
+                {lang !== 'ar' && (
+                  <p
+                    lang="ar"
+                    dir="rtl"
+                    className={`${arabicQuoteFont.className} mt-6 border-t hairline pt-5 text-right text-base font-normal leading-[1.9] tracking-normal text-secondary`}
+                  >
+                    {a.founder.quote.ar}
+                    <span className="mt-2 block text-sm leading-[1.9]">
+                      {renderArabicAttribution(a.founder.quote.attributionAr)}
+                    </span>
+                  </p>
+                )}
+              </div>
             </Reveal>
           </div>
         </div>

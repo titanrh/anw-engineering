@@ -232,7 +232,13 @@
       "eyebrow": "The founder",
       "name": "Anwar Ouazzani-Chahdi",
       "role": "Founder",
-      "quote": "[PLACEHOLDER: founder quote]",
+      "_comment": "DRAFT: founder approval and native Arabic review required before launch.",
+      "quote": {
+        "text": "Our work is not finished when we deliver it. It is finished when our client is satisfied. That is why every work order closes with client feedback, and why one person stays accountable from the first study to the formal handover.",
+        "attribution": "Anwar Ouazzani-Chahdi, Founder, ANW Engineering",
+        "ar": "«لا ينتهي عملنا عند التسليم، بل حين يكون عميلنا راضياً. ولهذا يُختتم كل أمر عمل بملاحظات العميل، ويظل لدينا محاور واحد مسؤول من الدراسة الأولى حتى التسليم الرسمي.»",
+        "attributionAr": "Anwar Ouazzani-Chahdi، المؤسس، ANW Engineering"
+      },
       "photoAlt": "Anwar Ouazzani-Chahdi, founder of ANW Engineering"
     },
     "principles": {
