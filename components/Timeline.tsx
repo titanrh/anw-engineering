@@ -9,6 +9,10 @@ export type TimelineStep = {
   title: string
   text: string
   deliverables?: string[]
+  role?: string
+  deliverablesLabel?: string
+  deliverablesList?: string
+  note?: string
 }
 
 /**
@@ -109,6 +113,14 @@ export function TimelineInteractive({
           </p>
           <h2 className="mt-3 text-h3 text-navy">{step.title}</h2>
           <p className="mt-4 max-w-measure text-copy text-secondary">{step.text}</p>
+          {step.role && <p className="mt-4 max-w-measure text-copy text-ink">{step.role}</p>}
+          {step.deliverablesLabel && step.deliverablesList && (
+            <p className="mt-4 max-w-measure text-copy text-ink">
+              <strong className="font-semibold text-navy">{step.deliverablesLabel}</strong>{' '}
+              {step.deliverablesList}
+            </p>
+          )}
+          {step.note && <p className="mt-3 max-w-measure text-copy text-secondary">{step.note}</p>}
         </div>
         {step.deliverables && step.deliverables.length > 0 && (
           <div className="lg:col-span-5">

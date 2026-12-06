@@ -337,7 +337,7 @@
     },
     "stages": [
       {
-        "title": "Faisabilité et conception préliminaire",
+        "title": "Faisabilité et avant-projet",
         "text": "Établir la faisabilité, les hypothèses et le planning de référence avant la conception détaillée.",
         "deliverables": [
           "Note de faisabilité",
@@ -346,7 +346,7 @@
         ]
       },
       {
-        "title": "Conception et dossiers de construction",
+        "title": "Conception détaillée",
         "text": "Produire et maîtriser les documents de conception et les interfaces jusqu’à leur revue et leur approbation.",
         "deliverables": [
           "Registre des interfaces",
@@ -355,7 +355,7 @@
         ]
       },
       {
-        "title": "Préparation du site",
+        "title": "Préparation des travaux",
         "text": "Préparer les lots, vérifier les prérequis et planifier les inspections avant le démarrage sur site.",
         "deliverables": [
           "Plannings des lots",
@@ -364,7 +364,7 @@
         ]
       },
       {
-        "title": "Coordination de la construction",
+        "title": "Suivi des travaux",
         "text": "Coordonner l’avancement, les décisions et les actions avec l’équipe projet.",
         "deliverables": [
           "Comptes rendus de réunion",
@@ -373,7 +373,7 @@
         ]
       },
       {
-        "title": "Essais et transfert",
+        "title": "Essais et remise documentaire",
         "text": "Enregistrer les résultats d’essais et réunir les documents nécessaires au transfert.",
         "deliverables": [
           "Enregistrements d’essais",
@@ -382,7 +382,7 @@
         ]
       },
       {
-        "title": "Réception par le maître d’ouvrage",
+        "title": "Appui à la réception",
         "text": "Accompagner l’examen formel du maître d’ouvrage et la clôture des travaux.",
         "deliverables": [
           "Projets de procès-verbaux de réception",

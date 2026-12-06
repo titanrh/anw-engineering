@@ -1,8 +1,12 @@
 import type { Metadata } from 'next'
+import { Fragment } from 'react'
 import { Check } from 'lucide-react'
 import { getContent } from '@/lib/content'
+import { FR_EXTERNAL_URLS } from '@/content/fr-news'
+import { frNuclearContent } from '@/content/fr-nuclear'
 import type { Locale } from '@/lib/i18n'
 import { localizedPageMetadata } from '@/lib/metadata'
+import { ExternalLink } from '@/components/ExternalLink'
 import { PageHero } from '@/components/PageHero'
 import { SectionHeader } from '@/components/SectionHeader'
 import { Reveal } from '@/components/Reveal'
@@ -16,37 +20,92 @@ export default async function ExpertisePage({ params }: { params: Promise<{ lang
   const { lang } = await params
   const c = getContent(lang)
   const e = c.expertise
+  const isFr = lang === 'fr'
+  const frEntries = isFr ? frNuclearContent.expertiseEntries : []
+  const existingOffset = frEntries.length
 
   return (
     <>
       <PageHero index="01" eyebrow={e.hero.eyebrow} title={e.hero.title} intro={e.hero.intro} />
 
-      {/* ── Three expertise areas: alternating editorial splits ──────── */}
+      {/* ── Expertise areas ──────────────────────────────────────────── */}
       <section className="bg-paper">
         <div className="mx-auto max-w-shell px-6 section-pad">
-          {e.sections.map((section, i) => (
-            <Reveal key={section.title}>
-              <article
-                className={`grid gap-10 border-t hairline py-14 first:border-t-0 first:pt-0 lg:grid-cols-12 ${
-                  i % 2 ? 'lg:[&>*:first-child]:order-2' : ''
-                }`}
-              >
-                <div className="lg:col-span-6">
-                  <p className="font-mono text-small text-royal">{String(i + 1).padStart(2, '0')}</p>
-                  <h2 className="mt-4 text-h2 text-navy">{section.title}</h2>
-                  <p className="mt-5 max-w-measure text-copy text-secondary">{section.text}</p>
-                </div>
-                <ul className="space-y-4 self-center lg:col-span-5 lg:col-start-8">
-                  {section.points.map((point) => (
-                    <li key={point} className="flex items-baseline gap-3 text-copy text-ink">
-                      <Check size={16} className="shrink-0 translate-y-[2px] text-royal" aria-hidden />
-                      {point}
-                    </li>
-                  ))}
-                </ul>
+          {frEntries.map((entry, i) => (
+            <Reveal key={entry.title}>
+              <article className="border-t hairline py-14 first:border-t-0 first:pt-0">
+                <p className="font-mono text-small text-royal">{String(i + 1).padStart(2, '0')}</p>
+                <h2 className="mt-4 text-h2 text-navy">{entry.title}</h2>
+                <p className="mt-5 max-w-measure text-copy text-ink">{entry.paragraph}</p>
+                <p className="mt-4 max-w-measure text-copy text-secondary">
+                  <strong className="font-semibold text-navy">{entry.deliverablesLabel}</strong>{' '}
+                  {entry.deliverablesText}
+                </p>
+                {entry.criticalityLabel && entry.criticalityText && (
+                  <p className="mt-4 max-w-measure text-copy text-ink">
+                    <strong className="font-semibold text-navy">{entry.criticalityLabel}</strong>{' '}
+                    {entry.criticalityText}
+                  </p>
+                )}
+                {entry.safetyLinksLabel && entry.safetyLinks && (
+                  <p className="mt-4 max-w-measure text-copy text-ink">
+                    <strong className="font-semibold text-navy">{entry.safetyLinksLabel}</strong>{' '}
+                    <ExternalLink href={FR_EXTERNAL_URLS[entry.safetyLinks[0].urlKey]} lang={entry.safetyLinks[0].lang}>
+                      {entry.safetyLinks[0].label}
+                    </ExternalLink>{' '}
+                    et{' '}
+                    <ExternalLink href={FR_EXTERNAL_URLS[entry.safetyLinks[1].urlKey]} lang={entry.safetyLinks[1].lang}>
+                      {entry.safetyLinks[1].label}
+                    </ExternalLink>
+                  </p>
+                )}
+                {entry.callout && (
+                  <aside className="mt-6 max-w-measure border hairline border-s-2 border-s-royal bg-mist p-6 sm:p-8">
+                    <h3 className="text-h3 text-navy">{entry.callout.title}</h3>
+                    <p className="mt-3 text-copy text-ink">{entry.callout.text}</p>
+                    <p className="mt-4 text-copy text-ink">
+                      <strong className="font-semibold text-navy">{entry.callout.linksLabel}</strong>{' '}
+                      {entry.callout.links.map((link, linkIdx) => (
+                        <Fragment key={link.label}>
+                          {linkIdx > 0 && (linkIdx === entry.callout!.links.length - 1 ? ' et ' : ', ')}
+                          <ExternalLink href={FR_EXTERNAL_URLS[link.urlKey]} lang={link.lang}>
+                            {link.label}
+                          </ExternalLink>
+                        </Fragment>
+                      ))}
+                    </p>
+                  </aside>
+                )}
               </article>
             </Reveal>
           ))}
+
+          {e.sections.map((section, i) => {
+            const indexNumber = existingOffset + i
+            return (
+              <Reveal key={section.title}>
+                <article
+                  className={`grid gap-10 border-t hairline py-14 first:border-t-0 first:pt-0 lg:grid-cols-12 ${
+                    indexNumber % 2 ? 'lg:[&>*:first-child]:order-2' : ''
+                  }`}
+                >
+                  <div className="lg:col-span-6">
+                    <p className="font-mono text-small text-royal">{String(indexNumber + 1).padStart(2, '0')}</p>
+                    <h2 className="mt-4 text-h2 text-navy">{section.title}</h2>
+                    <p className="mt-5 max-w-measure text-copy text-secondary">{section.text}</p>
+                  </div>
+                  <ul className="space-y-4 self-center lg:col-span-5 lg:col-start-8">
+                    {section.points.map((point) => (
+                      <li key={point} className="flex items-baseline gap-3 text-copy text-ink">
+                        <Check size={16} className="shrink-0 translate-y-[2px] text-royal" aria-hidden />
+                        {point}
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              </Reveal>
+            )
+          })}
         </div>
       </section>
 

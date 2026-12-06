@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { getContent } from '@/lib/content'
+import { frNuclearContent } from '@/content/fr-nuclear'
 import type { Locale } from '@/lib/i18n'
 import { localizedPageMetadata } from '@/lib/metadata'
 import { PageHero } from '@/components/PageHero'
@@ -17,10 +18,27 @@ export default async function QualityPage({ params }: { params: Promise<{ lang: 
   const { lang } = await params
   const c = getContent(lang)
   const q = c.quality
+  const isFr = lang === 'fr'
 
   return (
     <>
       <PageHero index="01" eyebrow={q.hero.eyebrow} title={q.hero.title} intro={q.hero.intro} />
+
+      {isFr && (
+        <section className="border-b hairline bg-mist">
+          <div className="mx-auto grid max-w-shell gap-8 px-6 section-pad lg:grid-cols-12">
+            <h2 className="text-h2 text-navy lg:col-span-5">{frNuclearContent.qualityNuclear.title}</h2>
+            <div className="space-y-5 lg:col-span-7">
+              <p className="max-w-measure text-copy text-ink">{frNuclearContent.qualityNuclear.p1}</p>
+              <p className="max-w-measure text-copy text-ink">{frNuclearContent.qualityNuclear.p2}</p>
+              <p className="max-w-measure text-copy text-secondary">
+                <strong className="font-semibold text-navy">{frNuclearContent.qualityNuclear.p3Label}</strong>{' '}
+                {frNuclearContent.qualityNuclear.p3Body}
+              </p>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* ── Work order process: four numbered steps ──────────────────── */}
       <section className="bg-paper">
