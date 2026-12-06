@@ -7,7 +7,6 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { ArrowRight, Menu, X } from 'lucide-react'
 import { Logo } from './Logo'
 import { LanguageSwitcher } from './LanguageSwitcher'
-import { frNuclearContent } from '@/content/fr-nuclear'
 import { localizedPath, type Locale } from '@/lib/i18n'
 import { cn } from '@/lib/utils'
 import type { Content } from '@/lib/content'
@@ -75,17 +74,7 @@ export function Navbar({ content, lang }: { content: Pick<Content, 'nav'>; lang:
 
   const transparent = pathname === localizedPath(lang, '/') && !scrolled
   /* Home ("/") is served by the logo — keep the bar to content links. */
-  const baseLinks = content.nav.links.filter((l) => l.href !== '/')
-  const links = (() => {
-    if (lang !== 'fr') return baseLinks
-    const contactIdx = baseLinks.findIndex((l) => l.href === '/contact')
-    if (contactIdx === -1) return [...baseLinks, frNuclearContent.navNewsLink]
-    return [
-      ...baseLinks.slice(0, contactIdx),
-      frNuclearContent.navNewsLink,
-      ...baseLinks.slice(contactIdx),
-    ]
-  })()
+  const links = content.nav.links.filter((l) => l.href !== '/')
 
   const linkCls = cn(
     'link-slide flex min-h-[44px] items-center whitespace-nowrap text-[15px] font-medium transition-colors duration-150',
