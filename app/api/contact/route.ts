@@ -13,7 +13,7 @@ import { NextResponse } from 'next/server'
 import { contactSchema, submissionMetaSchema, type SubmissionMeta } from '@/lib/validation'
 import { getContent } from '@/lib/content'
 import { isLocale } from '@/lib/i18n'
-import { formatFrom, getMailConfig, getTransport } from '@/lib/mail/transport'
+import { formatFrom, getMailConfig, getTransport, isSafeMailbox } from '@/lib/mail/transport'
 import {
   persistContactSubmission,
   recordAutoReply,
@@ -271,6 +271,11 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true, dev: true })
   }
 
+  const visitorEmail = isSafeMailbox(d.email) ? d.email : null
+  if (!visitorEmail) {
+    return NextResponse.json({ ok: false, error: localizedErrors.invalidData }, { status: 400 })
+  }
+
   const body = buildNotificationBody(d, lang, meta)
   const autoReplySubject = cleanHeaderValue(autoReply.subject, 200) ?? 'Your message to ANW Engineering'
   const autoReplyText = `${autoReply.greeting.replace('{name}', d.name)}\n\n${autoReply.body}\n\n${autoReply.closing}`
@@ -284,7 +289,7 @@ export async function POST(request: Request) {
       await transport.sendMail({
         from: formatFrom(mailConfig),
         to: mailConfig.notifyTo,
-        replyTo: d.email,
+        replyTo: visitorEmail,
         subject: '[Website] New contact request',
         text: body,
         attachments:
@@ -303,7 +308,7 @@ export async function POST(request: Request) {
   try {
     await transport.sendMail({
       from: formatFrom(mailConfig),
-      to: d.email,
+      to: visitorEmail,
       replyTo: mailConfig.from,
       subject: autoReplySubject,
       text: autoReplyText,

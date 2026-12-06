@@ -18,7 +18,7 @@ const ERRORS: Record<string, string> = {
 }
 
 const DONE: Record<string, string> = {
-  password: 'Password changed. Other sessions remain active until you revoke them.',
+  password: 'Password changed. All other active sessions have been signed out.',
   sessions: 'Other sessions have been revoked.',
   'totp-disabled': 'Two-factor authentication has been disabled and recovery codes removed.',
 }
@@ -55,7 +55,7 @@ export default async function SecurityPage({
         <Card>
           <SectionTitle>Change password</SectionTitle>
           <p className="mt-2 text-sm text-secondary">
-            Use at least 12 characters. Changing the password does not sign other sessions out automatically.
+            Use at least 12 characters. Changing the password signs out all other active sessions automatically.
           </p>
           <form method="post" action="/api/admin/security" className="mt-4 space-y-4">
             <input type="hidden" name="_csrf" value={session.csrfSecret} />

@@ -43,7 +43,7 @@ export default async function UsersPage({
         description="Owner and agent accounts. Owners can manage users, exports, retention and deletion."
       />
 
-      {params.error ? <Notice tone="error">{decodeURIComponent(params.error)}</Notice> : null}
+      {params.error ? <Notice tone="error">{params.error}</Notice> : null}
       {params.done ? <Notice tone="success">{DONE[params.done] ?? 'Saved.'}</Notice> : null}
 
       <Card>

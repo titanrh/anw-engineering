@@ -7,6 +7,8 @@ const nextConfig = {
   serverExternalPackages: ['better-sqlite3'],
   images: {
     formats: ['image/avif', 'image/webp'],
+    dangerouslyAllowSVG: false,
+    remotePatterns: [],
   },
   experimental: {
     middlewareClientMaxBodySize: 12 * 1024 * 1024,
@@ -35,7 +37,7 @@ const nextConfig = {
           {
             key: 'Content-Security-Policy',
             value:
-              "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
+              "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
           },
           {
             key: 'Strict-Transport-Security',

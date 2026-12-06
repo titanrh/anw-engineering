@@ -84,7 +84,11 @@ function adminResponse(request: NextRequest, api: boolean): NextResponse {
  */
 export function middleware(request: NextRequest) {
   const path = request.nextUrl.pathname
-  if (path === '/') return NextResponse.redirect(new URL('/en', request.url))
+  if (path === '/') {
+    const url = request.nextUrl.clone()
+    url.pathname = '/en'
+    return NextResponse.redirect(url)
+  }
 
   const isAdmin = path === '/admin' || path.startsWith('/admin/')
   const isAdminApi = path === '/api/admin' || path.startsWith('/api/admin/')

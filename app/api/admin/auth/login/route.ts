@@ -53,7 +53,7 @@ export async function POST(request: Request): Promise<NextResponse> {
     response.cookies.set(PENDING_2FA_COOKIE, signPurposeToken('pending-2fa', user.id, PENDING_2FA_MS), {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
-      sameSite: 'lax',
+      sameSite: 'strict',
       path: '/',
       maxAge: Math.floor(PENDING_2FA_MS / 1000),
     })

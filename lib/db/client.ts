@@ -31,7 +31,7 @@ export function resolveDatabasePath(url = process.env.DATABASE_URL): string {
 
 function createDatabase(): AdminDatabase {
   const path = resolveDatabasePath()
-  if (path !== ':memory:') mkdirSync(dirname(path), { recursive: true })
+  if (path !== ':memory:') mkdirSync(dirname(path), { recursive: true, mode: 0o700 })
 
   const sqlite = new Database(path)
   sqlite.pragma('foreign_keys = ON')

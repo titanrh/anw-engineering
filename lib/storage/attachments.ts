@@ -69,7 +69,7 @@ export function savePrivateAttachment(input: {
   const root = attachmentRoot()
   const month = new Date().toISOString().slice(0, 7)
   const dir = resolve(root, month)
-  mkdirSync(dir, { recursive: true })
+  mkdirSync(dir, { recursive: true, mode: 0o700 })
 
   const contentType = (input.contentType || '').split(';')[0].trim().toLowerCase()
   const extension = EXTENSION_BY_TYPE[contentType]
@@ -77,7 +77,7 @@ export function savePrivateAttachment(input: {
 
   const storagePath = `${month}/${randomUUID()}${extension}`
   const absolutePath = resolve(root, storagePath)
-  writeFileSync(absolutePath, input.data, { flag: 'wx' })
+  writeFileSync(absolutePath, input.data, { flag: 'wx', mode: 0o600 })
 
   const displayStem = safeFilename(input.filename).replace(/\.[^.]*$/, '').slice(0, 112) || 'attachment'
   return {

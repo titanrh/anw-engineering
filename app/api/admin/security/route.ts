@@ -181,7 +181,15 @@ export async function POST(request: Request): Promise<NextResponse> {
         const message = error instanceof Error ? error.message : 'Password rejected.'
         return seeOther(request, `/admin/security?error=${encodeURIComponent(message)}`)
       }
-      audit({ actorId: user.id, action: 'auth.password.changed', entityType: 'user', entityId: user.id, ipHash })
+      const revokedOtherSessions = revokeOtherSessions(user.id, session.sessionId)
+      audit({
+        actorId: user.id,
+        action: 'auth.password.changed',
+        entityType: 'user',
+        entityId: user.id,
+        metadata: { revokedOtherSessions },
+        ipHash,
+      })
       return seeOther(request, '/admin/security?done=password')
     }
 
