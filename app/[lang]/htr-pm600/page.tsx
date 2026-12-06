@@ -1,12 +1,20 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { notFound } from 'next/navigation'
 import { getContent } from '@/lib/content'
 import { localizedPath, type Locale } from '@/lib/i18n'
+import { localizedPageMetadata } from '@/lib/metadata'
 import { featureFlags } from '@/lib/site'
 import { PageHero } from '@/components/PageHero'
 import { SectionHeader } from '@/components/SectionHeader'
 import { Reveal } from '@/components/Reveal'
+
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  if (!featureFlags.showHtrPage) return { robots: { index: false, follow: false } }
+  const { lang } = await params
+  return localizedPageMetadata(lang, '/htr-pm600', (c) => ({ title: c.htr.hero.title, description: c.htr.hero.intro }))
+}
 
 /**
  * Featured initiative: HTR-PM600 for Morocco.

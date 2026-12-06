@@ -1,11 +1,18 @@
+import type { Metadata } from 'next'
 import Image from 'next/image'
 import { getContent } from '@/lib/content'
 import type { Locale } from '@/lib/i18n'
+import { localizedPageMetadata } from '@/lib/metadata'
 import { PageHero } from '@/components/PageHero'
 import { SectionHeader } from '@/components/SectionHeader'
 import { FlowDiagram } from '@/components/FlowDiagram'
 import { RowList } from '@/components/RowList'
 import { Reveal } from '@/components/Reveal'
+
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  const { lang } = await params
+  return localizedPageMetadata(lang, '/engagement-models/dedicated-centre', (c) => ({ title: c.dedicatedCentre.hero.title, description: c.dedicatedCentre.hero.intro }))
+}
 
 export default async function DedicatedCentrePage({ params }: { params: Promise<{ lang: Locale }> }) {
   const { lang } = await params

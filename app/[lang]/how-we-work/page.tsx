@@ -1,8 +1,15 @@
+import type { Metadata } from 'next'
 import { getContent } from '@/lib/content'
 import type { Locale } from '@/lib/i18n'
+import { localizedPageMetadata } from '@/lib/metadata'
 import { PageHero } from '@/components/PageHero'
 import { TimelineInteractive } from '@/components/Timeline'
 import { Reveal } from '@/components/Reveal'
+
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  const { lang } = await params
+  return localizedPageMetadata(lang, '/how-we-work', (c) => ({ title: c.howWeWork.hero.title, description: c.howWeWork.hero.intro }))
+}
 
 export default async function HowWeWorkPage({ params }: { params: Promise<{ lang: Locale }> }) {
   const { lang } = await params

@@ -1,10 +1,17 @@
+import type { Metadata } from 'next'
 import { getContent } from '@/lib/content'
 import type { Locale } from '@/lib/i18n'
+import { localizedPageMetadata } from '@/lib/metadata'
 import { PageHero } from '@/components/PageHero'
 import { SectionHeader } from '@/components/SectionHeader'
 import { RowList } from '@/components/RowList'
 import { DataTable } from '@/components/DataTable'
 import { Reveal } from '@/components/Reveal'
+
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  const { lang } = await params
+  return localizedPageMetadata(lang, '/quality', (c) => ({ title: c.quality.hero.title, description: c.quality.hero.intro }))
+}
 
 export default async function QualityPage({ params }: { params: Promise<{ lang: Locale }> }) {
   const { lang } = await params

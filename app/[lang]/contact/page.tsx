@@ -1,12 +1,18 @@
-import { Suspense } from 'react'
+import type { Metadata } from 'next'
 import { getContent } from '@/lib/content'
 import type { Locale } from '@/lib/i18n'
+import { localizedPageMetadata } from '@/lib/metadata'
 import { isConfiguredEmail, isSecureExternalUrl, siteConfig, toTelHref } from '@/lib/site'
 import { PageHero } from '@/components/PageHero'
 import { SectionHeader } from '@/components/SectionHeader'
 import { ContactForm } from '@/components/ContactForm'
 import { MapPlaceholder } from '@/components/MapPlaceholder'
 import { Reveal } from '@/components/Reveal'
+
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  const { lang } = await params
+  return localizedPageMetadata(lang, '/contact', (c) => ({ title: c.contact.hero.title, description: c.contact.hero.intro }))
+}
 
 export default async function ContactPage({ params }: { params: Promise<{ lang: Locale }> }) {
   const { lang } = await params
@@ -38,15 +44,13 @@ export default async function ContactPage({ params }: { params: Promise<{ lang: 
 
       <section className="bg-paper">
         <div className="mx-auto grid max-w-shell gap-16 px-6 section-pad lg:grid-cols-12">
-          {/* ── Form (Suspense: uses useSearchParams for ?type= preselect) ── */}
-          <Reveal className="lg:col-span-7">
-            <Suspense fallback={null}>
-              <ContactForm content={{ form: c.contact.form, honeypotLabel: c.contact.honeypotLabel }} lang={lang} />
-            </Suspense>
+          {/* ── Form ─────────────────────────────────────────────────── */}
+          <Reveal className="min-w-0 lg:col-span-7">
+            <ContactForm content={{ form: c.contact.form, honeypotLabel: c.contact.honeypotLabel }} lang={lang} />
           </Reveal>
 
           {/* ── Rabat design office ──────────────────────────────────── */}
-          <aside className="lg:col-span-5">
+          <aside className="min-w-0 lg:col-span-5">
             <SectionHeader index="02" eyebrow={o.eyebrow} title={o.title} />
             <Reveal delay={0.08} className="mt-10">
               <MapPlaceholder label={o.mapLabel} />
@@ -54,9 +58,9 @@ export default async function ContactPage({ params }: { params: Promise<{ lang: 
             <Reveal delay={0.12}>
               <dl className="mt-10 border-t hairline">
                 {rows.map((row) => (
-                  <div key={row.label} className="grid grid-cols-[110px_1fr] gap-4 border-b hairline py-5">
+                  <div key={row.label} className="grid grid-cols-[96px_minmax(0,1fr)] gap-4 border-b hairline py-5 sm:grid-cols-[110px_minmax(0,1fr)]">
                     <dt className="font-mono text-small uppercase text-secondary">{row.label}</dt>
-                    <dd className="text-copy text-navy">
+                    <dd className="min-w-0 break-words text-copy text-navy">
                       {row.phones ? (
                         <div className="space-y-1">
                           {row.phones.map((p) => (

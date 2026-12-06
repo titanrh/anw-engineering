@@ -3,6 +3,8 @@ const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   productionBrowserSourceMaps: false,
+  // Emit metadata directly inside <head> for all clients/crawlers (no body streaming).
+  htmlLimitedBots: /.*/,
   // Native SQLite module: keep it external instead of bundling it.
   serverExternalPackages: ['better-sqlite3'],
   images: {

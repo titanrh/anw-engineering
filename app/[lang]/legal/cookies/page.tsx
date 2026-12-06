@@ -1,7 +1,17 @@
+import type { Metadata } from 'next'
 import { getContent } from '@/lib/content'
 import type { Locale } from '@/lib/i18n'
+import { localizedPageMetadata } from '@/lib/metadata'
 import { PageHero } from '@/components/PageHero'
 import { Reveal } from '@/components/Reveal'
+
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  const { lang } = await params
+  return localizedPageMetadata(lang, '/legal/cookies', (c) => ({
+    title: c.legal.cookies.hero.title,
+    description: c.legal.cookies.sections[0]?.paragraphs[0],
+  }))
+}
 
 export default async function CookiesPage({ params }: { params: Promise<{ lang: Locale }> }) {
   const { lang } = await params

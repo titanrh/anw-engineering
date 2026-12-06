@@ -1,11 +1,18 @@
+import type { Metadata } from 'next'
 import Image from 'next/image'
 import localFont from 'next/font/local'
 import { getContent } from '@/lib/content'
 import type { Locale } from '@/lib/i18n'
+import { localizedPageMetadata } from '@/lib/metadata'
 import { PageHero } from '@/components/PageHero'
 import { SectionHeader } from '@/components/SectionHeader'
 import { RowList } from '@/components/RowList'
 import { Reveal } from '@/components/Reveal'
+
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  const { lang } = await params
+  return localizedPageMetadata(lang, '/about', (c) => ({ title: c.about.hero.title, description: c.about.hero.intro }))
+}
 
 const arabicQuoteFont = localFont({
   src: '../../../node_modules/@fontsource-variable/noto-sans-arabic/files/noto-sans-arabic-arabic-wght-normal.woff2',

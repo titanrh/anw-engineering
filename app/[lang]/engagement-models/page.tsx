@@ -1,10 +1,17 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { getContent } from '@/lib/content'
 import { localizedPath, type Locale } from '@/lib/i18n'
+import { localizedPageMetadata } from '@/lib/metadata'
 import { PageHero } from '@/components/PageHero'
 import { Reveal } from '@/components/Reveal'
 import { cn } from '@/lib/utils'
+
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  const { lang } = await params
+  return localizedPageMetadata(lang, '/engagement-models', (c) => ({ title: c.engagement.hero.title, description: c.engagement.hero.intro }))
+}
 
 export default async function EngagementModelsPage({ params }: { params: Promise<{ lang: Locale }> }) {
   const { lang } = await params

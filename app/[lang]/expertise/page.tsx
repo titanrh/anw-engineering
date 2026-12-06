@@ -1,9 +1,16 @@
+import type { Metadata } from 'next'
 import { Check } from 'lucide-react'
 import { getContent } from '@/lib/content'
 import type { Locale } from '@/lib/i18n'
+import { localizedPageMetadata } from '@/lib/metadata'
 import { PageHero } from '@/components/PageHero'
 import { SectionHeader } from '@/components/SectionHeader'
 import { Reveal } from '@/components/Reveal'
+
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  const { lang } = await params
+  return localizedPageMetadata(lang, '/expertise', (c) => ({ title: c.expertise.hero.title, description: c.expertise.hero.intro }))
+}
 
 export default async function ExpertisePage({ params }: { params: Promise<{ lang: Locale }> }) {
   const { lang } = await params
