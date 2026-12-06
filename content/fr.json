@@ -53,7 +53,7 @@
     "contactTitle": "Contact",
     "legalTitle": "Mentions légales",
     "downloadLabel": "Présentation corporate 2026",
-    "downloadNote": "PDF · 1,1 Mo",
+    "downloadNote": "PDF · 1,1 Mo",
     "rights": "© {year} ANW Engineering. Tous droits réservés.",
     "addresses": [
       "Technopark Rabat, 10 Rue Ghandi, Rabat 10000, Maroc",
@@ -68,8 +68,8 @@
   "home": {
     "hero": {
       "eyebrow": "L’ingénierie au service des projets nucléaires et industriels",
-      "title": "Conception, coordination de chantier et réception",
-      "subtitle": "Une culture d’ingénierie de niveau nucléaire, déployée depuis un bureau de conception dédié à Rabat, au Maroc.",
+      "title": "Ingénierie nucléaire civile à Rabat, des études à la réception",
+      "subtitle": "ANW Engineering accompagne les maîtres d’ouvrage, les exploitants, les industriels et les partenaires institutionnels, au Maroc et à l’international. Depuis notre bureau d’études à Rabat, nous pouvons intervenir sur un lot autonome ou coordonner plusieurs phases d’un même projet, du cadrage et de la conception à la préparation des essais et de la réception, selon le mandat confié.",
       "primaryCta": "Démarrer un projet",
       "secondaryCta": "Découvrir nos expertises",
       "imageAlt": "Vue illustrative de modules de petits réacteurs modulaires dans un hall de production."
@@ -209,7 +209,7 @@
     },
     "intro": {
       "eyebrow": "De la première étude à la réception formelle",
-      "text": "ANW Engineering a été fondée par Anwar Ouazzani-Chahdi après un parcours consacré à la gestion de projets dans l’industrie nucléaire. Cette expérience façonne notre manière de travailler : des livrables documentés, des interfaces claires, une qualité maîtrisée et un interlocuteur unique, de la première étude à la réception formelle.",
+      "text": "ANW Engineering a été fondée par Anwar Ouazzani-Chahdi après un parcours consacré à la gestion de projets dans l’industrie nucléaire. Cette expérience façonne notre manière de travailler : des livrables documentés, des interfaces claires, une qualité maîtrisée et un interlocuteur unique, de la première étude à la réception formelle.",
       "quote": "Nous accompagnons les acteurs du nucléaire et de l’industrie dans la conception de systèmes, les revues de sûreté et la coordination de lots d’ingénierie."
     }
   },
@@ -223,8 +223,8 @@
       "eyebrow": "Notre histoire",
       "title": "Un parcours au sein de l’industrie, une entreprise bâtie sur sa discipline",
       "paragraphs": [
-        "ANW Engineering a été fondée par Anwar Ouazzani-Chahdi, fort de 24 ans d’expérience dans le secteur nucléaire.",
-        "Son parcours comprend 15 ans de gestion de projets sur des installations nucléaires en exploitation en France.",
+        "ANW Engineering a été fondée par Anwar Ouazzani-Chahdi, fort de 24 ans d’expérience dans le secteur nucléaire.",
+        "Son parcours comprend 15 ans de gestion de projets sur des installations nucléaires en exploitation en France.",
         "ANW Engineering sert des clients internationaux depuis son bureau d’études dédié à Rabat, au Maroc."
       ]
     },
@@ -337,7 +337,7 @@
     },
     "stages": [
       {
-        "title": "Faisabilité et conception préliminaire",
+        "title": "Faisabilité et avant-projet",
         "text": "Établir la faisabilité, les hypothèses et le planning de référence avant la conception détaillée.",
         "deliverables": [
           "Note de faisabilité",
@@ -346,7 +346,7 @@
         ]
       },
       {
-        "title": "Conception et dossiers de construction",
+        "title": "Conception détaillée",
         "text": "Produire et maîtriser les documents de conception et les interfaces jusqu’à leur revue et leur approbation.",
         "deliverables": [
           "Registre des interfaces",
@@ -355,7 +355,7 @@
         ]
       },
       {
-        "title": "Préparation du site",
+        "title": "Préparation des travaux",
         "text": "Préparer les lots, vérifier les prérequis et planifier les inspections avant le démarrage sur site.",
         "deliverables": [
           "Plannings des lots",
@@ -364,7 +364,7 @@
         ]
       },
       {
-        "title": "Coordination de la construction",
+        "title": "Suivi des travaux",
         "text": "Coordonner l’avancement, les décisions et les actions avec l’équipe projet.",
         "deliverables": [
           "Comptes rendus de réunion",
@@ -373,7 +373,7 @@
         ]
       },
       {
-        "title": "Essais et transfert",
+        "title": "Essais et remise documentaire",
         "text": "Enregistrer les résultats d’essais et réunir les documents nécessaires au transfert.",
         "deliverables": [
           "Enregistrements d’essais",
@@ -382,7 +382,7 @@
         ]
       },
       {
-        "title": "Réception par le maître d’ouvrage",
+        "title": "Appui à la réception",
         "text": "Accompagner l’examen formel du maître d’ouvrage et la clôture des travaux.",
         "deliverables": [
           "Projets de procès-verbaux de réception",
@@ -478,11 +478,11 @@
       "items": [
         {
           "title": "Responsabilité",
-          "text": "Un responsable est désigné pour chaque bon de travail ; la qualité, le calendrier et la charge sont suivis au moyen d’indicateurs convenus."
+          "text": "Un responsable est désigné pour chaque bon de travail ; la qualité, le calendrier et la charge sont suivis au moyen d’indicateurs convenus."
         },
         {
           "title": "Capacité flexible",
-          "text": "Plusieurs disciplines sont disponibles ; des ingénieurs expérimentés encadrent les renforts temporaires en période de pointe."
+          "text": "Plusieurs disciplines sont disponibles ; des ingénieurs expérimentés encadrent les renforts temporaires en période de pointe."
         },
         {
           "title": "Continuité",
@@ -502,7 +502,7 @@
         {
           "period": "À partir du mois 3",
           "title": "Revoir et affiner",
-          "text": "Examiner les premiers lots avec le client ; ajuster le périmètre, la charge et la coordination."
+          "text": "Examiner les premiers lots avec le client ; ajuster le périmètre, la charge et la coordination."
         },
         {
           "period": "Montée en charge",
@@ -525,7 +525,7 @@
         },
         {
           "title": "Chiffrer les livrables récurrents",
-          "text": "Classer les lots par complexité : dossiers de définition, plans d’ensemble, maquettes, dimensionnements et calculs."
+          "text": "Classer les lots par complexité : dossiers de définition, plans d’ensemble, maquettes, dimensionnements et calculs."
         }
       ]
     },
@@ -593,23 +593,23 @@
       "rows": [
         [
           "Coordination hebdomadaire",
-          "Examiner la charge en cours ; résoudre les blocages de livraison ; approuver les estimations des bons de travail ; confirmer les dates de livraison.",
-          "Représentant technique de l’entreprise principale ; responsable du centre ANW"
+          "Examiner la charge en cours ; résoudre les blocages de livraison ; approuver les estimations des bons de travail ; confirmer les dates de livraison.",
+          "Représentant technique de l’entreprise principale ; responsable du centre ANW"
         ],
         [
           "Revue mensuelle (RCOM)",
-          "Examiner tous les bons de travail et les indicateurs de satisfaction client ; convenir des actions ; partager les prévisions de charge.",
-          "Responsable de discipline de l’entreprise principale ; responsable technique de discipline ANW ; responsable du centre ANW"
+          "Examiner tous les bons de travail et les indicateurs de satisfaction client ; convenir des actions ; partager les prévisions de charge.",
+          "Responsable de discipline de l’entreprise principale ; responsable technique de discipline ANW ; responsable du centre ANW"
         ],
         [
           "Revue trimestrielle (RCOT)",
-          "Examiner tous les bons de travail et les indicateurs de satisfaction client ; convenir des actions ; partager les prévisions de charge.",
-          "Responsables discipline et opérations de l’entreprise principale ; responsable contractuel ANW"
+          "Examiner tous les bons de travail et les indicateurs de satisfaction client ; convenir des actions ; partager les prévisions de charge.",
+          "Responsables discipline et opérations de l’entreprise principale ; responsable contractuel ANW"
         ],
         [
           "Comité de pilotage semestriel",
           "Examiner l’audit qualité et le plan qualité du projet.",
-          "Responsables discipline et opérations de l’entreprise principale ; équipes contractuelle, qualité et commerciale ANW"
+          "Responsables discipline et opérations de l’entreprise principale ; équipes contractuelle, qualité et commerciale ANW"
         ]
       ]
     },
@@ -653,15 +653,15 @@
       "rows": [
         [
           "Études",
-          "Avant-projet sommaire (APS) ; avant-projet détaillé (APD) ; étude détaillée (ED) ; dossier de définition (DD)."
+          "Avant-projet sommaire (APS) ; avant-projet détaillé (APD) ; étude détaillée (ED) ; dossier de définition (DD)."
         ],
         [
           "Calculs et dimensionnement",
-          "Calculs analytiques ; calculs de composants individuels ; post-traitement des résultats ; études de sous-ensembles et études comparatives."
+          "Calculs analytiques ; calculs de composants individuels ; post-traitement des résultats ; études de sous-ensembles et études comparatives."
         ],
         [
           "Prestations individuelles",
-          "Plan d’ensemble établi à partir d’une maquette 3D ; maquette d’assemblage CAO établie à partir d’un plan."
+          "Plan d’ensemble établi à partir d’une maquette 3D ; maquette d’assemblage CAO établie à partir d’un plan."
         ]
       ]
     },
@@ -677,7 +677,7 @@
     "hero": {
       "eyebrow": "HTR-PM600 pour le Maroc",
       "title": "HTR-PM600 pour le Maroc",
-      "intro": "Concept préliminaire, illustratif et à l’étude. Contexte marocain : la demande d’électricité était d’environ 49 TWh en 2025 ; l’objectif national de dessalement dépasse 1,7 milliard de m³ par an à l’horizon 2030."
+      "intro": "Concept préliminaire, illustratif et à l’étude. Contexte marocain : la demande d’électricité était d’environ 49 TWh en 2025 ; l’objectif national de dessalement dépasse 1,7 milliard de m³ par an à l’horizon 2030."
     },
     "disclaimer": "Préliminaire, à titre illustratif, en cours d’étude",
     "overview": {
@@ -685,19 +685,19 @@
       "title": "Six modules, une turbine-alternateur commune, trois débouchés potentiels",
       "items": [
         {
-          "value": "1 500 MWth",
-          "label": "Six modules de 250 MWth alimentant une turbine et un alternateur communs."
+          "value": "1 500 MWth",
+          "label": "Six modules de 250 MWth alimentant une turbine et un alternateur communs."
         },
         {
           "value": "750 °C / ~566 °C",
           "label": "Température de sortie du cœur à l’hélium / vapeur principale."
         },
         {
-          "value": "Classe 600 MWe",
+          "value": "Classe 600 MWe",
           "label": "Unité de référence."
         }
       ],
-      "intro": "Six modules de 250 MWth fournissent au total 1 500 MWth à une turbine et un alternateur communs. Les débouchés potentiels sont l’électricité injectée au réseau, le dessalement et l’hydrogène, dimensionnés selon la demande marocaine, le site et les contrats de vente."
+      "intro": "Six modules de 250 MWth fournissent au total 1 500 MWth à une turbine et un alternateur communs. Les débouchés potentiels sont l’électricité injectée au réseau, le dessalement et l’hydrogène, dimensionnés selon la demande marocaine, le site et les contrats de vente."
     },
     "timeline": {
       "eyebrow": "Références et calendrier prévisionnel",
@@ -716,12 +716,12 @@
         {
           "period": "Début 2027",
           "title": "Études et évaluation du site",
-          "text": "Démarrage des études et de l’évaluation du site début 2027. M3 : cadrage ; M9 : conception préliminaire ; M12 : décision de poursuite ou d’arrêt."
+          "text": "Démarrage des études et de l’évaluation du site début 2027. M3 : cadrage ; M9 : conception préliminaire ; M12 : décision de poursuite ou d’arrêt."
         },
         {
           "period": "Fin 2029–fin 2031",
           "title": "Objectif de réception définitive",
-          "text": "Fin 2029 correspond à un scénario très accéléré ; fin 2031 au scénario de cinq ans. Les deux restent soumis aux autorités compétentes."
+          "text": "Fin 2029 correspond à un scénario très accéléré ; fin 2031 au scénario de cinq ans. Les deux restent soumis aux autorités compétentes."
         }
       ]
     },
@@ -789,7 +789,7 @@
       },
       "message": "Votre projet",
       "file": "Pièce jointe (facultatif)",
-      "fileHint": "PDF, 10 Mo maximum",
+      "fileHint": "PDF, 10 Mo maximum",
       "consent": "J’accepte qu’ANW Engineering traite mes données pour répondre à cette demande. Voir la politique de confidentialité.",
       "submit": "Envoyer la demande",
       "successTitle": "Demande envoyée",
@@ -803,13 +803,13 @@
         "message": "Veuillez saisir au moins 10 caractères.",
         "consent": "Votre consentement est requis.",
         "fileType": "Seuls les fichiers PDF sont acceptés.",
-        "fileSize": "Le fichier PDF ne doit pas dépasser 10 Mo."
+        "fileSize": "Le fichier PDF ne doit pas dépasser 10 Mo."
       },
       "serverErrors": {
         "tooMany": "Trop de demandes. Veuillez réessayer plus tard.",
         "invalidRequest": "Demande invalide. Veuillez réessayer.",
         "fileType": "Seuls les fichiers PDF sont acceptés.",
-        "fileSize": "Le fichier PDF ne doit pas dépasser 10 Mo.",
+        "fileSize": "Le fichier PDF ne doit pas dépasser 10 Mo.",
         "invalidData": "Vérifiez les champs du formulaire puis réessayez.",
         "emailDisabled": "L’envoi des e-mails n’est pas configuré. Veuillez contacter directement ANW Engineering.",
         "emailFailure": "L’envoi de l’e-mail a échoué. Veuillez réessayer ou contacter directement ANW Engineering."

@@ -1,7 +1,17 @@
+import type { Metadata } from 'next'
 import { getContent } from '@/lib/content'
 import type { Locale } from '@/lib/i18n'
+import { localizedPageMetadata } from '@/lib/metadata'
 import { PageHero } from '@/components/PageHero'
 import { Reveal } from '@/components/Reveal'
+
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  const { lang } = await params
+  return localizedPageMetadata(lang, '/legal/legal-notice', (c) => ({
+    title: c.legal.legalNotice.hero.title,
+    description: c.legal.legalNotice.hero.intro,
+  }))
+}
 
 export default async function LegalNoticePage({ params }: { params: Promise<{ lang: Locale }> }) {
   const { lang } = await params

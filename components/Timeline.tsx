@@ -9,6 +9,10 @@ export type TimelineStep = {
   title: string
   text: string
   deliverables?: string[]
+  role?: string
+  deliverablesLabel?: string
+  deliverablesList?: string
+  note?: string
 }
 
 /**
@@ -33,12 +37,10 @@ export function TimelinePreview({ steps, ariaLabel }: { steps: TimelineStep[]; a
       />
       <ol className="hidden grid-cols-6 gap-6 lg:grid" aria-label={ariaLabel}>
         {steps.map((step, i) => (
-          <Reveal key={step.title} delay={i * 0.06}>
-            <li>
-              <span className="block h-[11px] w-[11px] rounded-full bg-navy" aria-hidden />
-              <p className="mt-4 font-mono text-small text-royal">{String(i + 1).padStart(2, '0')}</p>
-              <h3 className="mt-2 text-copy font-medium leading-snug text-navy">{step.title}</h3>
-            </li>
+          <Reveal as="li" key={step.title} delay={i * 0.06}>
+            <span className="block h-[11px] w-[11px] rounded-full bg-navy" aria-hidden />
+            <p className="mt-4 font-mono text-small text-royal">{String(i + 1).padStart(2, '0')}</p>
+            <h3 className="mt-2 text-copy font-medium leading-snug text-navy">{step.title}</h3>
           </Reveal>
         ))}
       </ol>
@@ -46,15 +48,13 @@ export function TimelinePreview({ steps, ariaLabel }: { steps: TimelineStep[]; a
       {/* Mobile: vertical hairline + dots */}
       <ol className="relative space-y-8 border-s hairline ps-8 lg:hidden" aria-label={ariaLabel}>
         {steps.map((step, i) => (
-          <Reveal key={step.title} delay={i * 0.05}>
-            <li className="relative">
-              <span
-                className="absolute -start-[37px] top-1.5 h-[11px] w-[11px] rounded-full bg-navy"
-                aria-hidden
-              />
-              <p className="font-mono text-small text-royal">{String(i + 1).padStart(2, '0')}</p>
-              <h3 className="mt-1 text-copy font-medium leading-snug text-navy">{step.title}</h3>
-            </li>
+          <Reveal as="li" key={step.title} delay={i * 0.05} className="relative">
+            <span
+              className="absolute -start-[37px] top-1.5 h-[11px] w-[11px] rounded-full bg-navy"
+              aria-hidden
+            />
+            <p className="font-mono text-small text-royal">{String(i + 1).padStart(2, '0')}</p>
+            <h3 className="mt-1 text-copy font-medium leading-snug text-navy">{step.title}</h3>
           </Reveal>
         ))}
       </ol>
@@ -90,7 +90,7 @@ export function TimelineInteractive({
               aria-label={`${i + 1}. ${s.title}`}
               className={cn(
                 'relative block h-[11px] w-[11px] rounded-full transition-colors duration-150',
-                'after:absolute after:-inset-3 after:content-[""]',
+                'after:absolute after:-inset-[17px] after:content-[""]',
                 i === active ? 'bg-royal' : 'bg-navy/40 hover:bg-navy'
               )}
             />
@@ -111,8 +111,16 @@ export function TimelineInteractive({
           <p className="font-mono text-small uppercase text-royal">
             {labels.stage} {String(active + 1).padStart(2, '0')}
           </p>
-          <h3 className="mt-3 text-h3 text-navy">{step.title}</h3>
+          <h2 className="mt-3 text-h3 text-navy">{step.title}</h2>
           <p className="mt-4 max-w-measure text-copy text-secondary">{step.text}</p>
+          {step.role && <p className="mt-4 max-w-measure text-copy text-ink">{step.role}</p>}
+          {step.deliverablesLabel && step.deliverablesList && (
+            <p className="mt-4 max-w-measure text-copy text-ink">
+              <strong className="font-semibold text-navy">{step.deliverablesLabel}</strong>{' '}
+              {step.deliverablesList}
+            </p>
+          )}
+          {step.note && <p className="mt-3 max-w-measure text-copy text-secondary">{step.note}</p>}
         </div>
         {step.deliverables && step.deliverables.length > 0 && (
           <div className="lg:col-span-5">

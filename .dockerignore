@@ -1,0 +1,12 @@
+.git
+.next
+node_modules
+data
+storage
+.env
+.env.*
+!.env.example
+docs
+*.log
+*.tsbuildinfo
+QUIET-PRECISION-REDESIGN-REPORT.md

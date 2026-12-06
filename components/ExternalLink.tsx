@@ -1,0 +1,30 @@
+import type { ReactNode } from 'react'
+import { cn } from '@/lib/utils'
+
+export function ExternalLink({
+  href,
+  lang,
+  className,
+  children,
+}: {
+  href: string
+  lang?: string
+  className?: string
+  children: ReactNode
+}) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      lang={lang}
+      className={cn(
+        'link-slide inline font-medium text-royal transition-colors duration-150 hover:text-navy',
+        className,
+      )}
+    >
+      {children}
+      <span className="sr-only">{' (s’ouvre dans un nouvel onglet)'}</span>
+    </a>
+  )
+}

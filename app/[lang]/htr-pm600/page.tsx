@@ -1,12 +1,20 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { notFound } from 'next/navigation'
 import { getContent } from '@/lib/content'
 import { localizedPath, type Locale } from '@/lib/i18n'
+import { localizedPageMetadata } from '@/lib/metadata'
 import { featureFlags } from '@/lib/site'
 import { PageHero } from '@/components/PageHero'
 import { SectionHeader } from '@/components/SectionHeader'
 import { Reveal } from '@/components/Reveal'
+
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  if (!featureFlags.showHtrPage) return { robots: { index: false, follow: false } }
+  const { lang } = await params
+  return localizedPageMetadata(lang, '/htr-pm600', (c) => ({ title: c.htr.hero.title, description: c.htr.hero.intro }))
+}
 
 /**
  * Featured initiative: HTR-PM600 for Morocco.
@@ -57,12 +65,10 @@ export default async function HtrPage({ params }: { params: Promise<{ lang: Loca
             <SectionHeader index="03" eyebrow={h.timeline.eyebrow} title={h.timeline.title} />
             <ol className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
               {h.timeline.items.map((item, i) => (
-                <Reveal key={item.title} delay={i * 0.06}>
-                  <li className="border-t-2 border-navy pt-6">
-                    <p className="font-mono text-small uppercase text-royal">{item.period}</p>
-                    <h3 className="mt-3 text-h3 text-navy">{item.title}</h3>
-                    <p className="mt-3 text-copy text-secondary">{item.text}</p>
-                  </li>
+                <Reveal as="li" key={item.title} delay={i * 0.06} className="border-t-2 border-navy pt-6">
+                  <p className="font-mono text-small uppercase text-royal">{item.period}</p>
+                  <h3 className="mt-3 text-h3 text-navy">{item.title}</h3>
+                  <p className="mt-3 text-copy text-secondary">{item.text}</p>
                 </Reveal>
               ))}
             </ol>
@@ -73,14 +79,12 @@ export default async function HtrPage({ params }: { params: Promise<{ lang: Loca
             <SectionHeader index="04" eyebrow={h.governance.eyebrow} title={h.governance.title} />
             <ol className="mt-12 border-t hairline">
               {h.governance.items.map((item, i) => (
-                <Reveal key={item.title} delay={i * 0.05}>
-                  <li className="grid gap-2 border-b hairline py-7 sm:grid-cols-12 sm:gap-6">
-                    <span className="font-mono text-small text-royal sm:col-span-1">
-                      {String(i + 1).padStart(2, '0')}
-                    </span>
-                    <h3 className="text-h3 sm:col-span-4">{item.title}</h3>
-                    <p className="text-copy text-secondary sm:col-span-7">{item.text}</p>
-                  </li>
+                <Reveal as="li" key={item.title} delay={i * 0.05} className="grid gap-2 border-b hairline py-7 sm:grid-cols-12 sm:gap-6">
+                  <span className="font-mono text-small text-royal sm:col-span-1">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <h3 className="text-h3 sm:col-span-4">{item.title}</h3>
+                  <p className="text-copy text-secondary sm:col-span-7">{item.text}</p>
                 </Reveal>
               ))}
             </ol>

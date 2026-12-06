@@ -1,11 +1,19 @@
+import type { Metadata } from 'next'
 import Image from 'next/image'
 import localFont from 'next/font/local'
 import { getContent } from '@/lib/content'
+import { frNuclearContent } from '@/content/fr-nuclear'
 import type { Locale } from '@/lib/i18n'
+import { localizedPageMetadata } from '@/lib/metadata'
 import { PageHero } from '@/components/PageHero'
 import { SectionHeader } from '@/components/SectionHeader'
 import { RowList } from '@/components/RowList'
 import { Reveal } from '@/components/Reveal'
+
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  const { lang } = await params
+  return localizedPageMetadata(lang, '/about', (c) => ({ title: c.about.hero.title, description: c.about.hero.intro }))
+}
 
 const arabicQuoteFont = localFont({
   src: '../../../node_modules/@fontsource-variable/noto-sans-arabic/files/noto-sans-arabic-arabic-wght-normal.woff2',
@@ -32,6 +40,8 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: Lo
   const { lang } = await params
   const c = getContent(lang)
   const a = c.about
+  const storyParagraphs =
+    lang === 'fr' ? [...a.story.paragraphs, ...frNuclearContent.home.aboutAdditions] : a.story.paragraphs
 
   return (
     <>
@@ -44,7 +54,7 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: Lo
             <SectionHeader index="02" eyebrow={a.story.eyebrow} title={a.story.title} />
           </div>
           <div className="space-y-6 lg:col-span-8">
-            {a.story.paragraphs.map((p, i) => (
+            {storyParagraphs.map((p, i) => (
               <Reveal key={i} delay={i * 0.06}>
                 <p className="max-w-measure text-copy text-ink">{p}</p>
               </Reveal>

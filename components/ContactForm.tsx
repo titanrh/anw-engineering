@@ -1,13 +1,33 @@
 'use client'
 
-import { useState } from 'react'
-import { useSearchParams } from 'next/navigation'
+import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, CheckCircle2, Loader2, Paperclip } from 'lucide-react'
 import { contactSchema, projectTypes } from '@/lib/validation'
 import type { Content } from '@/lib/content'
 import type { Locale } from '@/lib/i18n'
 
 type Status = 'idle' | 'loading' | 'success' | 'error'
+
+const UTM_FIELDS = [
+  ['utmSource', 'utm_source'],
+  ['utmMedium', 'utm_medium'],
+  ['utmCampaign', 'utm_campaign'],
+  ['utmTerm', 'utm_term'],
+  ['utmContent', 'utm_content'],
+] as const
+
+function appendAttribution(data: FormData) {
+  try {
+    data.set('sourcePage', window.location.pathname.slice(0, 300))
+    data.set('referrer', document.referrer.slice(0, 1000))
+    const search = new URLSearchParams(window.location.search)
+    for (const [field, param] of UTM_FIELDS) {
+      data.set(field, (search.get(param) ?? '').slice(0, 200))
+    }
+  } catch {
+    /* Attribution is best-effort; never block submission. */
+  }
+}
 
 /**
  * Contact / RFQ form. Posts multipart data (optional PDF ≤ 10 MB) to
@@ -18,17 +38,26 @@ type ContactFormContent = Pick<Content['contact'], 'form' | 'honeypotLabel'>
 
 export function ContactForm({ content, lang }: { content: ContactFormContent; lang: Locale }) {
   const c = content.form
-  const params = useSearchParams()
-  const preset = params.get('type')
   const [status, setStatus] = useState<Status>('idle')
   const [error, setError] = useState('')
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({})
   const [fileName, setFileName] = useState('')
+  const [projectType, setProjectType] = useState('')
+  const submittingRef = useRef(false)
+
+  useEffect(() => {
+    const preset = new URLSearchParams(window.location.search).get('type')
+    if (preset && (projectTypes as readonly string[]).includes(preset)) {
+      setProjectType(preset)
+    }
+  }, [])
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
+    if (submittingRef.current) return
     const form = e.currentTarget
     const data = new FormData(form)
+    appendAttribution(data)
 
     const uploadedFile = data.get('file')
     if (uploadedFile instanceof File && uploadedFile.size > 0) {
@@ -81,6 +110,7 @@ export function ContactForm({ content, lang }: { content: ContactFormContent; la
     }
 
     setFieldErrors({})
+    submittingRef.current = true
     setStatus('loading')
     setError('')
     try {
@@ -98,9 +128,12 @@ export function ContactForm({ content, lang }: { content: ContactFormContent; la
       setStatus('success')
       form.reset()
       setFileName('')
+      setProjectType('')
     } catch {
       setStatus('error')
       setError(c.errorMessage)
+    } finally {
+      submittingRef.current = false
     }
   }
 
@@ -181,8 +214,9 @@ export function ContactForm({ content, lang }: { content: ContactFormContent; la
           id="projectType"
           name="projectType"
           required
-          defaultValue={preset && (projectTypes as readonly string[]).includes(preset) ? preset : ''}
-          className={inputCls}
+          value={projectType}
+          onChange={(e) => setProjectType(e.target.value)}
+          className={`${inputCls} min-w-0 max-w-full`}
           aria-invalid={Boolean(fieldErrors.projectType)}
         >
           <option value="" disabled>
@@ -210,10 +244,10 @@ export function ContactForm({ content, lang }: { content: ContactFormContent; la
           {c.file}
         </span>
         <label
-          className="mt-2 flex min-h-[48px] cursor-pointer items-center gap-3 border-b border-dashed border-navy/30 py-3 text-copy text-secondary transition-colors duration-150 hover:border-royal focus-within:outline focus-within:outline-2 focus-within:outline-royal focus-within:outline-offset-2"
+          className="mt-2 flex min-h-[48px] min-w-0 max-w-full cursor-pointer items-center gap-3 border-b border-dashed border-navy/30 py-3 text-copy text-secondary transition-colors duration-150 hover:border-royal focus-within:outline focus-within:outline-2 focus-within:outline-royal focus-within:outline-offset-2"
         >
           <Paperclip size={18} className="shrink-0 text-royal" />
-          <span id="file-hint" className="truncate">{fileName || c.fileHint}</span>
+          <span id="file-hint" className="min-w-0 flex-1 truncate">{fileName || c.fileHint}</span>
           <input
             id="file"
             name="file"
@@ -231,7 +265,7 @@ export function ContactForm({ content, lang }: { content: ContactFormContent; la
 
       <div>
         <label className="flex items-start gap-3 text-copy leading-relaxed text-secondary">
-          <input type="checkbox" name="consent" value="true" required aria-invalid={Boolean(fieldErrors.consent)} aria-describedby={fieldErrors.consent ? 'error-consent' : undefined} className="mt-1 h-4 w-4 shrink-0 accent-[#1A3A8A]" />
+          <input id="consent" type="checkbox" name="consent" value="true" required aria-invalid={Boolean(fieldErrors.consent)} aria-describedby={fieldErrors.consent ? 'error-consent' : undefined} className="mt-1 h-4 w-4 shrink-0 accent-[#1A3A8A]" />
           <span>{c.consent} *</span>
         </label>
         {fieldError('consent')}

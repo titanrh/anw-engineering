@@ -2,15 +2,26 @@
  * Contact / RFQ endpoint (Node runtime).
  *
  * Pipeline: per-instance rate limit → bounded multipart parse → PDF signature
- * and MIME validation → Zod validation/sanitisation → honeypot check → SMTP.
- * For serverless or multi-instance deployments, replace the in-memory limit
- * with a shared store and ensure the trusted proxy overwrites forwarded IPs.
+ * and MIME validation → Zod validation/sanitisation → honeypot check →
+ * persist to the admin database → SMTP notification + localized auto-reply.
+ *
+ * Persistence is the source of truth: if saving succeeds, a mail failure is
+ * logged and the visitor still receives a success response. If saving fails,
+ * the route falls back to the previous email-only behaviour.
  */
 import { NextResponse } from 'next/server'
-import nodemailer from 'nodemailer'
-import { contactSchema } from '@/lib/validation'
+import { contactSchema, submissionMetaSchema, type SubmissionMeta } from '@/lib/validation'
 import { getContent } from '@/lib/content'
 import { isLocale } from '@/lib/i18n'
+import { formatFrom, getMailConfig, getTransport, isSafeMailbox } from '@/lib/mail/transport'
+import {
+  persistContactSubmission,
+  recordAutoReply,
+  type PersistedSubmission,
+} from '@/lib/db/queries/submissions'
+import { cleanHeaderValue, hashIp } from '@/lib/privacy'
+import { scoreSubmission } from '@/lib/spam'
+import { getClientIp } from '@/lib/request-ip'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -81,26 +92,46 @@ async function readBoundedRequest(request: Request): Promise<Request | null> {
   return new Request(request.url, { method: 'POST', headers, body })
 }
 
-function isSafeMailbox(value: string | undefined): value is string {
-  return Boolean(value && !/[\r\n]/.test(value) && contactSchema.shape.email.safeParse(value).success)
+function readMetaValue(form: FormData, key: string, max: number): string {
+  const value = form.get(key)
+  if (typeof value !== 'string') return ''
+  return value
+    .replace(/[\r\n]+/g, ' ')
+    .replace(/<[^>]*>/g, '')
+    .trim()
+    .slice(0, max)
 }
 
-function getTransport() {
-  const host = process.env.SMTP_HOST?.trim()
-  const user = process.env.SMTP_USER?.trim()
-  const pass = process.env.SMTP_PASS
-  if (!host || !user || !pass || /[\r\n]/.test(`${host}${user}${pass}`)) return null
+function errorCode(error: unknown): string {
+  if (error && typeof error === 'object' && 'code' in error) {
+    const code = String((error as { code?: unknown }).code ?? '')
+    if (code) return code.slice(0, 40)
+  }
+  return 'unknown'
+}
 
-  const port = Number(process.env.SMTP_PORT ?? 587)
-  if (!Number.isInteger(port) || port < 1 || port > 65535) return null
-  return nodemailer.createTransport({
-    host,
-    port,
-    secure: port === 465,
-    auth: { user, pass },
-    disableFileAccess: true,
-    disableUrlAccess: true,
-  })
+function buildNotificationBody(d: {
+  name: string
+  company: string
+  role?: string
+  email: string
+  phone?: string
+  projectType: string
+  message: string
+}, locale: string, meta: SubmissionMeta): string {
+  return [
+    `Name: ${d.name}`,
+    `Company: ${d.company}`,
+    `Role: ${d.role || '—'}`,
+    `Email: ${d.email}`,
+    `Phone: ${d.phone || '—'}`,
+    `Project type: ${d.projectType}`,
+    `Language: ${locale}`,
+    `Source: ${meta.sourcePage || '—'}`,
+    ...(meta.referrer ? [`Referrer: ${meta.referrer}`] : []),
+    '',
+    d.message,
+  ].join('\n')
 }
 
 export async function POST(request: Request) {
@@ -108,8 +139,8 @@ export async function POST(request: Request) {
   const requestedLocale = headerLocale && isLocale(headerLocale) ? headerLocale : 'en'
   const errors = getContent(requestedLocale).contact.form.serverErrors
 
-  const rawIp = request.headers.get('x-real-ip') ?? request.headers.get('x-forwarded-for')?.split(',')[0] ?? 'unknown'
-  const ip = rawIp.trim().replace(/[^\da-f:.]/gi, '').slice(0, 64) || 'unknown'
+  const rawIp = getClientIp(request)
+  const ip = rawIp === 'unknown' ? 'unknown' : rawIp
   if (isRateLimited(ip)) {
     return NextResponse.json({ ok: false, error: errors.tooMany }, { status: 429 })
   }
@@ -176,59 +207,139 @@ export async function POST(request: Request) {
   if (parsed.data.website) return NextResponse.json({ ok: true })
 
   const d = parsed.data
-  const to = process.env.CONTACT_TO_EMAIL?.trim()
-  const configuredFrom = process.env.CONTACT_FROM_EMAIL?.trim()
-  const from = configuredFrom || to
-  if (!isSafeMailbox(to) || !isSafeMailbox(from)) {
-    console.warn('[contact] SMTP recipients are not configured.')
+  const consentAt = new Date()
+  const metaResult = submissionMetaSchema.safeParse({
+    sourcePage: readMetaValue(form, 'sourcePage', 300),
+    referrer: readMetaValue(form, 'referrer', 1000),
+    utmSource: readMetaValue(form, 'utmSource', 200),
+    utmMedium: readMetaValue(form, 'utmMedium', 200),
+    utmCampaign: readMetaValue(form, 'utmCampaign', 200),
+    utmTerm: readMetaValue(form, 'utmTerm', 200),
+    utmContent: readMetaValue(form, 'utmContent', 200),
+  })
+  const meta: SubmissionMeta = metaResult.success ? metaResult.data : {}
+  const sourcePage = meta.sourcePage?.startsWith('/') ? meta.sourcePage : null
+
+  const attachmentBuffer = file && file.size > 0 ? Buffer.from(await file.arrayBuffer()) : null
+  const ipHash = hashIp(ip)
+  const userAgent = cleanHeaderValue(request.headers.get('user-agent'), 500)
+
+  let persisted: PersistedSubmission | null = null
+  try {
+    persisted = persistContactSubmission({
+      name: d.name,
+      company: d.company,
+      role: d.role || null,
+      email: d.email,
+      phone: d.phone || null,
+      projectType: d.projectType,
+      message: d.message,
+      locale: lang,
+      consentAt,
+      sourcePage,
+      referrer: meta.referrer || null,
+      utmSource: meta.utmSource || null,
+      utmMedium: meta.utmMedium || null,
+      utmCampaign: meta.utmCampaign || null,
+      utmTerm: meta.utmTerm || null,
+      utmContent: meta.utmContent || null,
+      ipHash,
+      userAgent,
+      spamScore: scoreSubmission({
+        name: d.name,
+        company: d.company,
+        email: d.email,
+        message: d.message,
+        sourcePage,
+      }),
+      attachment: attachmentBuffer
+        ? { data: attachmentBuffer, filename: 'contact-attachment.pdf', contentType: 'application/pdf', size: attachmentBuffer.length }
+        : null,
+    })
+  } catch (error) {
+    console.error(`[contact] Submission persistence failed (${errorCode(error)}); falling back to email.`)
+  }
+
+  const mailConfig = getMailConfig()
+  const transport = getTransport()
+  if (!mailConfig || !transport) {
+    console.warn('[contact] SMTP is not configured — message not delivered.')
+    if (persisted) return NextResponse.json({ ok: true })
     if (process.env.NODE_ENV === 'production') {
       return NextResponse.json({ ok: false, error: localizedErrors.emailDisabled }, { status: 503 })
     }
     return NextResponse.json({ ok: true, dev: true })
   }
 
-  const body = [
-    `Name: ${d.name}`,
-    `Company: ${d.company}`,
-    `Role: ${d.role || '—'}`,
-    `Email: ${d.email}`,
-    `Phone: ${d.phone || '—'}`,
-    `Project type: ${d.projectType}`,
-    '',
-    d.message,
-  ].join('\n')
+  const visitorEmail = isSafeMailbox(d.email) ? d.email : null
+  if (!visitorEmail) {
+    return NextResponse.json({ ok: false, error: localizedErrors.invalidData }, { status: 400 })
+  }
 
-  const transport = getTransport()
-  if (!transport) {
-    console.warn('[contact] SMTP is not configured — message not delivered.')
-    if (process.env.NODE_ENV === 'production') {
-      return NextResponse.json({ ok: false, error: localizedErrors.emailDisabled }, { status: 503 })
+  const body = buildNotificationBody(d, lang, meta)
+  const autoReplySubject = cleanHeaderValue(autoReply.subject, 200) ?? 'Your message to ANW Engineering'
+  const autoReplyText = `${autoReply.greeting.replace('{name}', d.name)}\n\n${autoReply.body}\n\n${autoReply.closing}`
+
+  let notificationSent = false
+  let autoReplySent = false
+  let autoReplyFailure: string | null = null
+
+  if (mailConfig.notifyTo) {
+    try {
+      await transport.sendMail({
+        from: formatFrom(mailConfig),
+        to: mailConfig.notifyTo,
+        replyTo: visitorEmail,
+        subject: '[Website] New contact request',
+        text: body,
+        attachments:
+          attachmentBuffer
+            ? [{ filename: 'contact-attachment.pdf', contentType: 'application/pdf', content: attachmentBuffer }]
+            : [],
+      })
+      notificationSent = true
+    } catch (error) {
+      console.error(`[contact] Notification email failed (${errorCode(error)}).`)
     }
-    return NextResponse.json({ ok: true, dev: true })
+  } else {
+    console.warn('[contact] No notification recipient configured.')
   }
 
   try {
     await transport.sendMail({
-      from,
-      to,
-      replyTo: d.email,
-      subject: '[Website] New contact request',
-      text: body,
-      attachments:
-        file && file.size > 0
-          ? [{ filename: 'contact-attachment.pdf', contentType: 'application/pdf', content: Buffer.from(await file.arrayBuffer()) }]
-          : [],
+      from: formatFrom(mailConfig),
+      to: visitorEmail,
+      replyTo: mailConfig.from,
+      subject: autoReplySubject,
+      text: autoReplyText,
     })
+    autoReplySent = true
+  } catch (error) {
+    autoReplyFailure = errorCode(error)
+    console.error(`[contact] Auto-reply failed (${autoReplyFailure}).`)
+  }
 
-    /* Auto-reply to the sender in the contact page's locale. */
-    await transport.sendMail({
-      from,
-      to: d.email,
-      subject: autoReply.subject,
-      text: `${autoReply.greeting.replace('{name}', d.name)}\n\n${autoReply.body}\n\n${autoReply.closing}`,
-    })
-  } catch {
-    console.error('[contact] email delivery failed.')
+  if (persisted) {
+    try {
+      recordAutoReply({
+        threadId: persisted.threadId,
+        fromName: mailConfig.fromName,
+        fromEmail: mailConfig.from,
+        toEmail: d.email,
+        subject: autoReplySubject,
+        text: autoReplyText,
+        status: autoReplySent ? 'sent' : 'failed',
+        failureReason: autoReplyFailure,
+      })
+    } catch (error) {
+      console.error(`[contact] Could not record auto-reply (${errorCode(error)}).`)
+    }
+
+    return NextResponse.json({ ok: true })
+  }
+
+  /* No database row exists — preserve the previous all-or-nothing behaviour. */
+  if (!notificationSent || !autoReplySent) {
     return NextResponse.json({ ok: false, error: localizedErrors.emailFailure }, { status: 502 })
   }
 

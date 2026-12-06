@@ -11,14 +11,17 @@ export function Reveal({
   children,
   delay = 0,
   className,
+  as = 'div',
 }: {
   children: ReactNode
   delay?: number
   className?: string
+  as?: 'div' | 'li'
 }) {
   const reduce = useReducedMotion()
+  const Tag = as === 'li' ? motion.li : motion.div
   return (
-    <motion.div
+    <Tag
       className={className}
       // Keep server-rendered content visible; motion only adds a small offset.
       initial={{ opacity: 1, y: reduce ? 0 : 12 }}
@@ -27,6 +30,6 @@ export function Reveal({
       transition={{ duration: reduce ? 0 : 0.5, delay: reduce ? 0 : delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
-    </motion.div>
+    </Tag>
   )
 }

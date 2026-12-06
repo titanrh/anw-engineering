@@ -1,11 +1,18 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { getContent } from '@/lib/content'
 import { localizedPath, type Locale } from '@/lib/i18n'
+import { localizedPageMetadata } from '@/lib/metadata'
 import { PageHero } from '@/components/PageHero'
 import { SectionHeader } from '@/components/SectionHeader'
 import { DataTable } from '@/components/DataTable'
 import { Reveal } from '@/components/Reveal'
+
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  const { lang } = await params
+  return localizedPageMetadata(lang, '/catalogue', (c) => ({ title: c.catalogue.hero.title, description: c.catalogue.hero.intro }))
+}
 
 export default async function CataloguePage({ params }: { params: Promise<{ lang: Locale }> }) {
   const { lang } = await params
@@ -22,12 +29,10 @@ export default async function CataloguePage({ params }: { params: Promise<{ lang
           <SectionHeader index="02" eyebrow={cat.steps.eyebrow} title={cat.steps.title} />
           <ol className="mt-14 grid gap-10 md:grid-cols-3">
             {cat.steps.items.map((item, i) => (
-              <Reveal key={item.title} delay={i * 0.06}>
-                <li className="border-t-2 border-navy pt-6">
-                  <p className="font-mono text-small text-royal">{String(i + 1).padStart(2, '0')}</p>
-                  <h3 className="mt-3 text-h3 text-navy">{item.title}</h3>
-                  <p className="mt-3 max-w-measure text-copy text-secondary">{item.text}</p>
-                </li>
+              <Reveal as="li" key={item.title} delay={i * 0.06} className="border-t-2 border-navy pt-6">
+                <p className="font-mono text-small text-royal">{String(i + 1).padStart(2, '0')}</p>
+                <h3 className="mt-3 text-h3 text-navy">{item.title}</h3>
+                <p className="mt-3 max-w-measure text-copy text-secondary">{item.text}</p>
               </Reveal>
             ))}
           </ol>

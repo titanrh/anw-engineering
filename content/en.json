@@ -53,7 +53,7 @@
     "contactTitle": "Contact",
     "legalTitle": "Legal",
     "downloadLabel": "Corporate Presentation 2026",
-    "downloadNote": "PDF · 1.1 MB",
+    "downloadNote": "PDF · 1.1 MB",
     "rights": "© {year} ANW Engineering. All rights reserved.",
     "addresses": [
       "Technopark Rabat, 10 Rue Ghandi, Rabat 10000, Morocco",
@@ -677,7 +677,7 @@
     "hero": {
       "eyebrow": "HTR-PM600 for Morocco",
       "title": "HTR-PM600 for Morocco",
-      "intro": "A preliminary, illustrative concept under study. Moroccan context: electricity demand was about 49 TWh in 2025; the national desalination target is above 1.7 billion m³ per year by 2030."
+      "intro": "A preliminary, illustrative concept under study. Moroccan context: electricity demand was about 49 TWh in 2025; the national desalination target is above 1.7 billion m³ per year by 2030."
     },
     "disclaimer": "Preliminary, illustrative, under study",
     "overview": {
@@ -685,19 +685,19 @@
       "title": "Six modules, a shared turbine-generator, three potential outlets",
       "items": [
         {
-          "value": "1,500 MWth",
-          "label": "Six 250 MWth modules feeding a common turbine and generator."
+          "value": "1,500 MWth",
+          "label": "Six 250 MWth modules feeding a common turbine and generator."
         },
         {
           "value": "750 °C / ~566 °C",
           "label": "Helium core outlet / main steam, respectively."
         },
         {
-          "value": "600 MWe-class",
+          "value": "600 MWe-class",
           "label": "Reference unit."
         }
       ],
-      "intro": "Six 250 MWth modules provide 1,500 MWth in total to a common turbine and generator. Potential outlets are grid electricity, desalination and hydrogen, sized to Moroccan demand, the site and sales contracts."
+      "intro": "Six 250 MWth modules provide 1,500 MWth in total to a common turbine and generator. Potential outlets are grid electricity, desalination and hydrogen, sized to Moroccan demand, the site and sales contracts."
     },
     "timeline": {
       "eyebrow": "Reference points and planning",
@@ -803,13 +803,13 @@
         "message": "Please provide at least 10 characters.",
         "consent": "Consent is required.",
         "fileType": "Only PDF files are accepted.",
-        "fileSize": "The PDF must not exceed 10 MB."
+        "fileSize": "The PDF must not exceed 10 MB."
       },
       "serverErrors": {
         "tooMany": "Too many requests. Please try again later.",
         "invalidRequest": "Invalid request. Please try again.",
         "fileType": "Only PDF files are accepted.",
-        "fileSize": "The PDF must not exceed 10 MB.",
+        "fileSize": "The PDF must not exceed 10 MB.",
         "invalidData": "Please check the form fields and try again.",
         "emailDisabled": "Email delivery is not configured. Please contact ANW Engineering directly.",
         "emailFailure": "Email delivery failed. Please try again or contact ANW Engineering directly."
