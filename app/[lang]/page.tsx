@@ -137,19 +137,22 @@ export default async function HomePage({ params }: { params: Promise<{ lang: Loc
           <SectionHeader index="05" eyebrow={h.engagement.eyebrow} title={h.engagement.title} />
           <ol className="mt-14 border-t hairline">
             {h.engagement.items.map((item, i) => (
-              <Reveal key={item.title} delay={i * 0.05}>
-                <li className="group grid gap-2 border-b hairline py-7 transition-transform duration-150 hover:translate-x-1 rtl:hover:-translate-x-1 sm:grid-cols-12 sm:gap-6 sm:py-8">
-                  <span className="font-mono text-small text-royal sm:col-span-1">
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
-                  <div className="sm:col-span-7">
-                    <h3 className="text-h3 text-navy">{item.title}</h3>
-                    {'badge' in item && item.badge && (
-                      <p className="mt-2 font-mono text-small uppercase text-royal">{item.badge}</p>
-                    )}
-                  </div>
-                  <p className="text-copy text-secondary sm:col-span-4">{item.text}</p>
-                </li>
+              <Reveal
+                as="li"
+                key={item.title}
+                delay={i * 0.05}
+                className="group grid gap-2 border-b hairline py-7 transition-transform duration-150 hover:translate-x-1 rtl:hover:-translate-x-1 sm:grid-cols-12 sm:gap-6 sm:py-8"
+              >
+                <span className="font-mono text-small text-royal sm:col-span-1">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <div className="sm:col-span-7">
+                  <h3 className="text-h3 text-navy">{item.title}</h3>
+                  {'badge' in item && item.badge && (
+                    <p className="mt-2 font-mono text-small uppercase text-royal">{item.badge}</p>
+                  )}
+                </div>
+                <p className="text-copy text-secondary sm:col-span-4">{item.text}</p>
               </Reveal>
             ))}
           </ol>

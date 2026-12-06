@@ -20,21 +20,21 @@ export default async function AdminAppLayout({ children }: { children: React.Rea
               ANW Admin
             </Link>
             <nav aria-label="Administration" className="flex flex-wrap items-center gap-4 text-sm">
-              <Link href="/admin" className="text-ink hover:text-royal">
+              <Link href="/admin" className="inline-flex min-h-[44px] items-center text-ink hover:text-royal">
                 Overview
               </Link>
-              <Link href="/admin/security" className="text-ink hover:text-royal">
+              <Link href="/admin/security" className="inline-flex min-h-[44px] items-center text-ink hover:text-royal">
                 Security
               </Link>
               {owner ? (
                 <>
-                  <Link href="/admin/users" className="text-ink hover:text-royal">
+                  <Link href="/admin/users" className="inline-flex min-h-[44px] items-center text-ink hover:text-royal">
                     Users
                   </Link>
-                  <Link href="/admin/data" className="text-ink hover:text-royal">
+                  <Link href="/admin/data" className="inline-flex min-h-[44px] items-center text-ink hover:text-royal">
                     Data
                   </Link>
-                  <Link href="/admin/audit" className="text-ink hover:text-royal">
+                  <Link href="/admin/audit" className="inline-flex min-h-[44px] items-center text-ink hover:text-royal">
                     Audit
                   </Link>
                 </>
@@ -52,7 +52,7 @@ export default async function AdminAppLayout({ children }: { children: React.Rea
             </div>
             <form method="post" action="/api/admin/auth/logout">
               <input type="hidden" name="_csrf" value={session.csrfSecret} />
-              <button type="submit" className="rounded-sm border border-hairline px-3 py-1.5 text-xs font-medium text-ink hover:border-navy hover:text-navy">
+              <button type="submit" className="inline-flex min-h-[44px] items-center rounded-sm border border-hairline px-4 py-2 text-xs font-medium text-ink hover:border-navy hover:text-navy">
                 Sign out
               </button>
             </form>

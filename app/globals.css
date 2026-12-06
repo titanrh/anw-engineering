@@ -39,6 +39,8 @@ html[lang='ar'] .uppercase {
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 88px; /* anchor offset under the sticky navbar */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(10, 31, 75, 0.25) transparent;
 }
 
 body {
@@ -147,7 +149,7 @@ p {
 
 /* ── Print: expertise & governance pages print cleanly ────────────── */
 @media print {
-  nav, footer, .no-print {
+  header, body > footer, .no-print {
     display: none !important;
   }
   body {

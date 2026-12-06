@@ -28,12 +28,10 @@ export default async function QualityPage({ params }: { params: Promise<{ lang: 
           <SectionHeader index="02" eyebrow={q.process.eyebrow} title={q.process.title} />
           <ol className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
             {q.process.steps.map((step, i) => (
-              <Reveal key={step.title} delay={i * 0.06}>
-                <li className="border-t-2 border-navy pt-6">
-                  <p className="font-mono text-small text-royal">{String(i + 1).padStart(2, '0')}</p>
-                  <h3 className="mt-3 text-h3 text-navy">{step.title}</h3>
-                  <p className="mt-3 text-copy text-secondary">{step.text}</p>
-                </li>
+              <Reveal as="li" key={step.title} delay={i * 0.06} className="border-t-2 border-navy pt-6">
+                <p className="font-mono text-small text-royal">{String(i + 1).padStart(2, '0')}</p>
+                <h3 className="mt-3 text-h3 text-navy">{step.title}</h3>
+                <p className="mt-3 text-copy text-secondary">{step.text}</p>
               </Reveal>
             ))}
           </ol>

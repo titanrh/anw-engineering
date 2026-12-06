@@ -29,12 +29,10 @@ export default async function CataloguePage({ params }: { params: Promise<{ lang
           <SectionHeader index="02" eyebrow={cat.steps.eyebrow} title={cat.steps.title} />
           <ol className="mt-14 grid gap-10 md:grid-cols-3">
             {cat.steps.items.map((item, i) => (
-              <Reveal key={item.title} delay={i * 0.06}>
-                <li className="border-t-2 border-navy pt-6">
-                  <p className="font-mono text-small text-royal">{String(i + 1).padStart(2, '0')}</p>
-                  <h3 className="mt-3 text-h3 text-navy">{item.title}</h3>
-                  <p className="mt-3 max-w-measure text-copy text-secondary">{item.text}</p>
-                </li>
+              <Reveal as="li" key={item.title} delay={i * 0.06} className="border-t-2 border-navy pt-6">
+                <p className="font-mono text-small text-royal">{String(i + 1).padStart(2, '0')}</p>
+                <h3 className="mt-3 text-h3 text-navy">{item.title}</h3>
+                <p className="mt-3 max-w-measure text-copy text-secondary">{item.text}</p>
               </Reveal>
             ))}
           </ol>
