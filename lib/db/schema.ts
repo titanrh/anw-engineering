@@ -78,6 +78,40 @@ export const sessions = sqliteTable(
   ],
 )
 
+/* ── Authentication support ─────────────────────────────────────────── */
+
+export const loginAttempts = sqliteTable(
+  'login_attempts',
+  {
+    id: id(),
+    email: text('email').notNull(),
+    ipHash: text('ip_hash'),
+    succeeded: integer('succeeded', { mode: 'boolean' }).notNull().default(false),
+    createdAt: createdAt(),
+  },
+  (table) => [
+    index('login_attempts_email_created_at_idx').on(table.email, table.createdAt),
+    index('login_attempts_ip_created_at_idx').on(table.ipHash, table.createdAt),
+  ],
+)
+
+export const recoveryCodes = sqliteTable(
+  'recovery_codes',
+  {
+    id: id(),
+    userId: text('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    codeHash: text('code_hash').notNull(),
+    usedAt: integer('used_at', { mode: 'timestamp_ms' }),
+    createdAt: createdAt(),
+  },
+  (table) => [
+    uniqueIndex('recovery_codes_hash_unique').on(table.codeHash),
+    index('recovery_codes_user_id_idx').on(table.userId),
+  ],
+)
+
 /* ── Contacts & inbox ────────────────────────────────────────────────── */
 
 export const contacts = sqliteTable(
@@ -365,3 +399,5 @@ export type Tag = typeof tags.$inferSelect
 export type Reminder = typeof reminders.$inferSelect
 export type ActivityLogEntry = typeof activityLog.$inferSelect
 export type Setting = typeof settings.$inferSelect
+export type LoginAttempt = typeof loginAttempts.$inferSelect
+export type RecoveryCode = typeof recoveryCodes.$inferSelect

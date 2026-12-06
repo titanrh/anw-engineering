@@ -1,4 +1,5 @@
 import { createHmac } from 'node:crypto'
+import { getServerSecret } from './auth/secret'
 
 /**
  * IP addresses are only ever stored as keyed hashes so submissions can be
@@ -6,8 +7,7 @@ import { createHmac } from 'node:crypto'
  */
 export function hashIp(ip: string | null | undefined): string | null {
   if (!ip || ip === 'unknown') return null
-  const secret = process.env.SESSION_SECRET?.trim() || 'anw-development-ip-hash'
-  return createHmac('sha256', secret).update(ip).digest('hex')
+  return createHmac('sha256', getServerSecret()).update(ip).digest('hex')
 }
 
 /** Header/user-agent values: strip CR/LF (header injection) and cap length. */

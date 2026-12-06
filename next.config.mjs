@@ -11,7 +11,23 @@ const nextConfig = {
     middlewareClientMaxBodySize: 12 * 1024 * 1024,
   },
   async headers() {
+    const adminHeaders = [
+      { key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' },
+      { key: 'Cache-Control', value: 'no-store, max-age=0' },
+    ]
     return [
+      {
+        source: '/admin',
+        headers: adminHeaders,
+      },
+      {
+        source: '/admin/:path*',
+        headers: adminHeaders,
+      },
+      {
+        source: '/api/admin/:path*',
+        headers: adminHeaders,
+      },
       {
         source: '/:path*',
         headers: [

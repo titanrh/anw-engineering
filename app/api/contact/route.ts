@@ -21,6 +21,7 @@ import {
 } from '@/lib/db/queries/submissions'
 import { cleanHeaderValue, hashIp } from '@/lib/privacy'
 import { scoreSubmission } from '@/lib/spam'
+import { getClientIp } from '@/lib/request-ip'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -138,8 +139,8 @@ export async function POST(request: Request) {
   const requestedLocale = headerLocale && isLocale(headerLocale) ? headerLocale : 'en'
   const errors = getContent(requestedLocale).contact.form.serverErrors
 
-  const rawIp = request.headers.get('x-real-ip') ?? request.headers.get('x-forwarded-for')?.split(',')[0] ?? 'unknown'
-  const ip = rawIp.trim().replace(/[^\da-f:.]/gi, '').slice(0, 64) || 'unknown'
+  const rawIp = getClientIp(request)
+  const ip = rawIp === 'unknown' ? 'unknown' : rawIp
   if (isRateLimited(ip)) {
     return NextResponse.json({ ok: false, error: errors.tooMany }, { status: 429 })
   }
