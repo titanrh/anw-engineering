@@ -5,7 +5,7 @@
  */
 import { createHash, randomUUID } from 'node:crypto'
 import { existsSync, mkdirSync, unlinkSync, writeFileSync } from 'node:fs'
-import { basename, extname, resolve, sep } from 'node:path'
+import { basename, resolve, sep } from 'node:path'
 
 const DEFAULT_MAX_BYTES = 15 * 1024 * 1024
 
@@ -16,6 +16,13 @@ const EXTENSION_BY_TYPE: Record<string, string> = {
   'image/gif': '.gif',
   'image/webp': '.webp',
   'text/plain': '.txt',
+  'application/zip': '.zip',
+  'application/msword': '.doc',
+  'application/vnd.ms-excel': '.xls',
+  'application/vnd.ms-powerpoint': '.ppt',
+  'application/vnd.openxmlformats-officedocument.wordprocessingml.document': '.docx',
+  'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': '.xlsx',
+  'application/vnd.openxmlformats-officedocument.presentationml.presentation': '.pptx',
 }
 
 export type StoredAttachment = {
@@ -64,18 +71,18 @@ export function savePrivateAttachment(input: {
   const dir = resolve(root, month)
   mkdirSync(dir, { recursive: true })
 
-  const originalExtension = extname(safeFilename(input.filename)).toLowerCase()
-  const extension = /^\.[a-z0-9]{1,8}$/.test(originalExtension)
-    ? originalExtension
-    : (EXTENSION_BY_TYPE[input.contentType] ?? '.bin')
+  const contentType = (input.contentType || '').split(';')[0].trim().toLowerCase()
+  const extension = EXTENSION_BY_TYPE[contentType]
+  if (!extension) throw new Error('Unsupported attachment type')
 
   const storagePath = `${month}/${randomUUID()}${extension}`
   const absolutePath = resolve(root, storagePath)
   writeFileSync(absolutePath, input.data, { flag: 'wx' })
 
+  const displayStem = safeFilename(input.filename).replace(/\.[^.]*$/, '').slice(0, 112) || 'attachment'
   return {
-    filename: safeFilename(input.filename),
-    contentType: input.contentType || 'application/octet-stream',
+    filename: `${displayStem}${extension}`,
+    contentType,
     size: input.data.length,
     storagePath,
     sha256: createHash('sha256').update(input.data).digest('hex'),
