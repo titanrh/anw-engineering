@@ -45,6 +45,8 @@ export const users = sqliteTable(
     passwordHash: text('password_hash').notNull(),
     totpSecret: text('totp_secret'),
     totpEnabled: integer('totp_enabled', { mode: 'boolean' }).notNull().default(false),
+    // Last accepted TOTP time step, to reject replay of a used code.
+    totpLastStep: integer('totp_last_step'),
     isActive: integer('is_active', { mode: 'boolean' }).notNull().default(true),
     lastLoginAt: integer('last_login_at', { mode: 'timestamp_ms' }),
     createdAt: createdAt(),
