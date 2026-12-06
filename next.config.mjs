@@ -2,6 +2,7 @@
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  productionBrowserSourceMaps: false,
   // Native SQLite module: keep it external instead of bundling it.
   serverExternalPackages: ['better-sqlite3'],
   images: {

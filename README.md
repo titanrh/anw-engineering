@@ -104,20 +104,35 @@ npm run db:studio     # optional Drizzle Studio
 
 ## Deploy
 
-### VPS / Node server with PM2
+### Production deploy hygiene (Hostinger / VPS / Node server)
+
+Build in CI or a clean build directory, and keep `devDependencies`, `.git`,
+`.env*`, `scripts/` (other than `scripts/db-migrate.mjs` if running migrations
+there), source maps (`productionBrowserSourceMaps: false` is set in
+`next.config.mjs`), and local `data/` or `storage/` files out of the deployed
+artifact:
 
 ```bash
-git clone <repo> && cd anw-engineering
-cp .env.example .env.local   # fill in SMTP + DATABASE_URL values
+# 1. Build from a clean checkout
 npm ci && npm run build
+
+# 2. Deploy only runtime files to the server:
+#    .next/  public/  package.json  package-lock.json  next.config.mjs  drizzle/  scripts/db-migrate.mjs
+#    (never upload .git, .env*, node_modules, data/, storage/, or test files)
+
+# 3. On the server (outside the public web root), install production deps only:
+npm ci --omit=dev
 npm run db:migrate           # create/upgrade the SQLite database
 pm2 start npm --name anw-engineering -- start
 pm2 save && pm2 startup      # optional, for auto-restart on boot
 ```
 
-Put Nginx (or Caddy) in front as a reverse proxy to port 3000 and enable
-HTTPS (Let's Encrypt). The app already sends HSTS and other security
-headers.
+If building directly on a VPS, run `npm prune --omit=dev` after `npm run build`
+so dev-only packages (such as `eslint` and `drizzle-kit`) are not left on disk.
+Keep `.env.local` (or host environment variables) outside any served directory
+with `chmod 600`. Put Nginx (or Caddy) in front as a reverse proxy to port 3000
+and enable HTTPS (Let's Encrypt). The app already sends HSTS and other security
+headers (`poweredByHeader: false`).
 
 ### Docker
 
