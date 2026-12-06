@@ -2,13 +2,13 @@
  * Lazy SQLite connection. Kept out of module scope so `next build` never
  * creates a database file while collecting route metadata.
  */
-import Database from 'better-sqlite3'
-import { drizzle, type BetterSQLite3Database } from 'drizzle-orm/better-sqlite3'
+import { DatabaseSync } from 'node:sqlite'
+import { drizzle, type NodeSQLiteDatabase } from './node-sqlite.mjs'
 import { mkdirSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import * as schema from './schema'
 
-export type AdminDatabase = BetterSQLite3Database<typeof schema>
+export type AdminDatabase = NodeSQLiteDatabase<typeof schema>
 
 const DEFAULT_DATABASE_URL = 'file:./data/anw.sqlite'
 
@@ -33,12 +33,12 @@ function createDatabase(): AdminDatabase {
   const path = resolveDatabasePath()
   if (path !== ':memory:') mkdirSync(dirname(path), { recursive: true, mode: 0o700 })
 
-  const sqlite = new Database(path)
-  sqlite.pragma('foreign_keys = ON')
-  sqlite.pragma('busy_timeout = 5000')
+  const sqlite = new DatabaseSync(path)
+  sqlite.exec('PRAGMA foreign_keys = ON;')
+  sqlite.exec('PRAGMA busy_timeout = 5000;')
   if (path !== ':memory:') {
-    sqlite.pragma('journal_mode = WAL')
-    sqlite.pragma('synchronous = NORMAL')
+    sqlite.exec('PRAGMA journal_mode = WAL;')
+    sqlite.exec('PRAGMA synchronous = NORMAL;')
   }
 
   return drizzle(sqlite, { schema })

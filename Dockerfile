@@ -3,7 +3,7 @@
 
 FROM node:22-alpine AS deps
 WORKDIR /app
-# Native modules (better-sqlite3) compile against musl on Alpine.
+# Build toolchain for optional compiled deps (SQLite uses Node.js built-in node:sqlite).
 RUN apk add --no-cache python3 make g++
 COPY package.json package-lock.json* ./
 RUN npm ci

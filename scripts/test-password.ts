@@ -5,10 +5,9 @@
  */
 import assert from 'node:assert/strict'
 import { resolve } from 'node:path'
-import Database from 'better-sqlite3'
+import { DatabaseSync } from 'node:sqlite'
 import { eq } from 'drizzle-orm'
-import { drizzle } from 'drizzle-orm/better-sqlite3'
-import { migrate } from 'drizzle-orm/better-sqlite3/migrator'
+import { drizzle, migrate } from '../lib/db/node-sqlite.mjs'
 import { users } from '../lib/db/schema'
 import {
   PASSWORD_MAX_LENGTH,
@@ -130,8 +129,8 @@ async function testPasswordPolicy() {
 }
 
 async function testAuthAndPasswordChangeFlow() {
-  const sqlite = new Database(':memory:')
-  sqlite.pragma('foreign_keys = ON')
+  const sqlite = new DatabaseSync(':memory:')
+  sqlite.exec('PRAGMA foreign_keys = ON;')
   const db = drizzle(sqlite, { schema: { users } })
   migrate(db, { migrationsFolder: resolve(process.cwd(), 'drizzle') })
 

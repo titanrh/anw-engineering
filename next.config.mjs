@@ -5,8 +5,8 @@ const nextConfig = {
   productionBrowserSourceMaps: false,
   // Emit metadata directly inside <head> for all clients/crawlers (no body streaming).
   htmlLimitedBots: /.*/,
-  // Native SQLite module: keep it external instead of bundling it.
-  serverExternalPackages: ['better-sqlite3'],
+  // Built-in node:sqlite module: keep external instead of bundling in webpack.
+  serverExternalPackages: ['node:sqlite'],
   images: {
     formats: ['image/avif', 'image/webp'],
     dangerouslyAllowSVG: false,

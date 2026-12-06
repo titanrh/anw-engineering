@@ -3,11 +3,10 @@
  * Run with `npm run db:migrate` (after `npm run db:generate` when the schema
  * changes). Uses only runtime dependencies so it also works in production.
  */
-import Database from 'better-sqlite3'
-import { drizzle } from 'drizzle-orm/better-sqlite3'
-import { migrate } from 'drizzle-orm/better-sqlite3/migrator'
+import { DatabaseSync } from 'node:sqlite'
 import { existsSync, mkdirSync, readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
+import { drizzle, migrate } from '../lib/db/node-sqlite.mjs'
 
 function loadEnv(path) {
   if (!existsSync(path)) return
@@ -45,10 +44,10 @@ function databasePath() {
 const path = databasePath()
 if (path !== ':memory:') mkdirSync(dirname(path), { recursive: true })
 
-const sqlite = new Database(path)
-sqlite.pragma('foreign_keys = ON')
-sqlite.pragma('busy_timeout = 5000')
-if (path !== ':memory:') sqlite.pragma('journal_mode = WAL')
+const sqlite = new DatabaseSync(path)
+sqlite.exec('PRAGMA foreign_keys = ON;')
+sqlite.exec('PRAGMA busy_timeout = 5000;')
+if (path !== ':memory:') sqlite.exec('PRAGMA journal_mode = WAL;')
 
 migrate(drizzle(sqlite), { migrationsFolder: resolve(process.cwd(), 'drizzle') })
 sqlite.close()
