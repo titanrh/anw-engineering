@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { ArrowRight, Download } from 'lucide-react'
 import { Logo } from './Logo'
 import { LanguageSwitcher } from './LanguageSwitcher'
+import { frNuclearContent } from '@/content/fr-nuclear'
 import { localizedPath, type Locale } from '@/lib/i18n'
 import { isConfiguredEmail, isSecureExternalUrl, siteConfig, toTelHref } from '@/lib/site'
 import type { Content } from '@/lib/content'
@@ -25,6 +26,16 @@ export function Footer({ content, lang }: { content: FooterContent; lang: Locale
   const f = content.footer
   const statement = content.home.ctaBand
   const year = new Date().getFullYear()
+  const navLinks = (() => {
+    if (lang !== 'fr') return content.nav.links
+    const contactIdx = content.nav.links.findIndex((l) => l.href === '/contact')
+    if (contactIdx === -1) return [...content.nav.links, frNuclearContent.navNewsLink]
+    return [
+      ...content.nav.links.slice(0, contactIdx),
+      frNuclearContent.navNewsLink,
+      ...content.nav.links.slice(contactIdx),
+    ]
+  })()
 
   const headingCls = 'font-mono text-small uppercase text-white/70'
   const linkCls = 'inline-flex min-h-[44px] items-center text-copy text-white/75 transition-colors duration-150 hover:text-white'
@@ -63,7 +74,7 @@ export function Footer({ content, lang }: { content: FooterContent; lang: Locale
           <nav aria-label={f.sitemapTitle}>
             <h2 className={headingCls}>{f.sitemapTitle}</h2>
             <ul className="mt-3 space-y-0.5">
-              {content.nav.links.map((link) => (
+              {navLinks.map((link) => (
                 <li key={link.href}>
                   <Link className={linkCls} href={localizedPath(lang, link.href)}>
                     {link.label}
