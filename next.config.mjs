@@ -34,6 +34,10 @@ const nextConfig = {
         headers: adminHeaders,
       },
       {
+        source: '/api/bootstrap/:path*',
+        headers: adminHeaders,
+      },
+      {
         source: '/:path*',
         headers: [
           {
