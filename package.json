@@ -5,6 +5,7 @@
   "description": "ANW Engineering — nuclear & industrial engineering consultancy, Rabat. Next.js 15 App Router + TypeScript + Tailwind.",
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/db-migrate.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
