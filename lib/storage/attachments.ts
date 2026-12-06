@@ -1,0 +1,101 @@
+/**
+ * Private attachment storage. Files live OUTSIDE /public and are only served
+ * through authenticated route handlers (Phase 3+). Paths stored in the
+ * database are relative to the attachment root.
+ */
+import { createHash, randomUUID } from 'node:crypto'
+import { existsSync, mkdirSync, unlinkSync, writeFileSync } from 'node:fs'
+import { basename, extname, resolve, sep } from 'node:path'
+
+const DEFAULT_MAX_BYTES = 15 * 1024 * 1024
+
+const EXTENSION_BY_TYPE: Record<string, string> = {
+  'application/pdf': '.pdf',
+  'image/png': '.png',
+  'image/jpeg': '.jpg',
+  'image/gif': '.gif',
+  'image/webp': '.webp',
+  'text/plain': '.txt',
+}
+
+export type StoredAttachment = {
+  filename: string
+  contentType: string
+  size: number
+  storagePath: string
+  sha256: string
+}
+
+export function attachmentRoot(): string {
+  const configured = process.env.ATTACHMENT_DIR?.trim() || './storage/attachments'
+  const root = resolve(process.cwd(), configured)
+  const publicDir = resolve(process.cwd(), 'public')
+  if (root === publicDir || root.startsWith(publicDir + sep)) {
+    throw new Error('ATTACHMENT_DIR must not be inside /public')
+  }
+  return root
+}
+
+export function safeFilename(value: string): string {
+  const name = basename(value || 'attachment')
+    .replace(/[^\w.\- ]+/g, '_')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 120)
+  return name || 'attachment'
+}
+
+/**
+ * Persists bytes with a random name and returns metadata for the database.
+ * `filename` keeps the original display name; `storagePath` is opaque.
+ */
+export function savePrivateAttachment(input: {
+  data: Buffer
+  filename: string
+  contentType: string
+  maxBytes?: number
+}): StoredAttachment {
+  const maxBytes = input.maxBytes ?? DEFAULT_MAX_BYTES
+  if (!input.data.length) throw new Error('Empty attachment')
+  if (input.data.length > maxBytes) throw new Error('Attachment exceeds size limit')
+
+  const root = attachmentRoot()
+  const month = new Date().toISOString().slice(0, 7)
+  const dir = resolve(root, month)
+  mkdirSync(dir, { recursive: true })
+
+  const originalExtension = extname(safeFilename(input.filename)).toLowerCase()
+  const extension = /^\.[a-z0-9]{1,8}$/.test(originalExtension)
+    ? originalExtension
+    : (EXTENSION_BY_TYPE[input.contentType] ?? '.bin')
+
+  const storagePath = `${month}/${randomUUID()}${extension}`
+  const absolutePath = resolve(root, storagePath)
+  writeFileSync(absolutePath, input.data, { flag: 'wx' })
+
+  return {
+    filename: safeFilename(input.filename),
+    contentType: input.contentType || 'application/octet-stream',
+    size: input.data.length,
+    storagePath,
+    sha256: createHash('sha256').update(input.data).digest('hex'),
+  }
+}
+
+export function resolveStoredAttachment(storagePath: string): string {
+  const root = attachmentRoot()
+  const absolutePath = resolve(root, storagePath)
+  if (absolutePath !== root && !absolutePath.startsWith(root + sep)) {
+    throw new Error('Invalid attachment path')
+  }
+  return absolutePath
+}
+
+export function deleteStoredAttachment(storagePath: string): void {
+  try {
+    const absolutePath = resolveStoredAttachment(storagePath)
+    if (existsSync(absolutePath)) unlinkSync(absolutePath)
+  } catch {
+    /* Cleanup is best-effort; never fail a request because of it. */
+  }
+}

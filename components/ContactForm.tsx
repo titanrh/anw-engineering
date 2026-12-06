@@ -9,6 +9,27 @@ import type { Locale } from '@/lib/i18n'
 
 type Status = 'idle' | 'loading' | 'success' | 'error'
 
+const UTM_FIELDS = [
+  ['utmSource', 'utm_source'],
+  ['utmMedium', 'utm_medium'],
+  ['utmCampaign', 'utm_campaign'],
+  ['utmTerm', 'utm_term'],
+  ['utmContent', 'utm_content'],
+] as const
+
+function appendAttribution(data: FormData) {
+  try {
+    data.set('sourcePage', window.location.pathname.slice(0, 300))
+    data.set('referrer', document.referrer.slice(0, 1000))
+    const search = new URLSearchParams(window.location.search)
+    for (const [field, param] of UTM_FIELDS) {
+      data.set(field, (search.get(param) ?? '').slice(0, 200))
+    }
+  } catch {
+    /* Attribution is best-effort; never block submission. */
+  }
+}
+
 /**
  * Contact / RFQ form. Posts multipart data (optional PDF ≤ 10 MB) to
  * /api/contact. Client-side zod validation with inline messages; the
@@ -29,6 +50,7 @@ export function ContactForm({ content, lang }: { content: ContactFormContent; la
     e.preventDefault()
     const form = e.currentTarget
     const data = new FormData(form)
+    appendAttribution(data)
 
     const uploadedFile = data.get('file')
     if (uploadedFile instanceof File && uploadedFile.size > 0) {

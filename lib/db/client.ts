@@ -1,0 +1,56 @@
+/**
+ * Lazy SQLite connection. Kept out of module scope so `next build` never
+ * creates a database file while collecting route metadata.
+ */
+import Database from 'better-sqlite3'
+import { drizzle, type BetterSQLite3Database } from 'drizzle-orm/better-sqlite3'
+import { mkdirSync } from 'node:fs'
+import { dirname, resolve } from 'node:path'
+import * as schema from './schema'
+
+export type AdminDatabase = BetterSQLite3Database<typeof schema>
+
+const DEFAULT_DATABASE_URL = 'file:./data/anw.sqlite'
+
+/**
+ * Accepts `file:./data/anw.sqlite`, `file:/abs/path`, `./data/anw.sqlite`
+ * or `:memory:`. Drizzle Kit passes the same `DATABASE_URL` it is given.
+ */
+export function resolveDatabasePath(url = process.env.DATABASE_URL): string {
+  const value = (url ?? DEFAULT_DATABASE_URL).trim()
+  if (!value || value === ':memory:' || value === 'file::memory:' || value === 'sqlite::memory:') {
+    return ':memory:'
+  }
+  const withoutScheme = value.startsWith('file:')
+    ? value.slice('file:'.length)
+    : value.startsWith('sqlite:')
+      ? value.slice('sqlite:'.length)
+      : value
+  return resolve(process.cwd(), withoutScheme)
+}
+
+function createDatabase(): AdminDatabase {
+  const path = resolveDatabasePath()
+  if (path !== ':memory:') mkdirSync(dirname(path), { recursive: true })
+
+  const sqlite = new Database(path)
+  sqlite.pragma('foreign_keys = ON')
+  sqlite.pragma('busy_timeout = 5000')
+  if (path !== ':memory:') {
+    sqlite.pragma('journal_mode = WAL')
+    sqlite.pragma('synchronous = NORMAL')
+  }
+
+  return drizzle(sqlite, { schema })
+}
+
+const globalForDb = globalThis as typeof globalThis & { __anwAdminDb?: AdminDatabase }
+
+export function getDb(): AdminDatabase {
+  if (!globalForDb.__anwAdminDb) {
+    globalForDb.__anwAdminDb = createDatabase()
+  }
+  return globalForDb.__anwAdminDb
+}
+
+export { schema }

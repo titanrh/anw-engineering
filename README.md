@@ -4,10 +4,10 @@ Production-ready corporate website for **ANW Engineering**, a nuclear and
 industrial engineering consultancy with a dedicated design office in Rabat,
 Morocco.
 
-- **Stack:** Node.js 20 LTS (or newer) · Next.js 15 (App Router) + TypeScript · Tailwind CSS ·
-  Framer Motion · lucide-react · zod · Nodemailer
-- **i18n:** English (default) and French, localized routes `/en` and `/fr`,
-  language switcher, hreflang tags
+- **Stack:** Node.js 22 LTS (or newer) · Next.js 15 (App Router) + TypeScript · Tailwind CSS ·
+  Framer Motion · lucide-react · zod · Nodemailer · Drizzle ORM + SQLite
+- **i18n:** English (default), French and Arabic, localized routes `/en`, `/fr` and `/ar`,
+  language switcher, hreflang tags, RTL support
 - **SEO:** per-page metadata, OpenGraph/Twitter cards, `sitemap.xml`,
   `robots.txt`, JSON-LD (Organization + ProfessionalService + LocalBusiness)
 - **Quality:** self-hosted fonts, `next/image`, WCAG AA contrast,
@@ -15,7 +15,8 @@ Morocco.
   (CSP, HSTS, X-Content-Type-Options, Referrer-Policy)
 - **Contact form:** Node route handler with zod validation, honeypot,
   per-IP rate limiting, input sanitisation, PDF upload (≤ 10 MB),
-  email notification + auto-reply via Nodemailer (SMTP)
+  email notification + auto-reply via Nodemailer (SMTP), and persistence to
+  the admin database (contact, thread, submission, attachment, audit entry).
 
 All copy lives in [`content/en.json`](content/en.json) and
 [`content/fr.json`](content/fr.json) — edit text there, never in components.
@@ -36,10 +37,9 @@ npm run build
 npm run start      # http://localhost:3000
 ```
 
-> **Standalone output:** `next.config.mjs` sets `output: 'standalone'`, so
-> `next start` prints a warning. For a standalone deployment, copy `public`
-> and `.next/static` into `.next/standalone`, then run
-> `node .next/standalone/server.js`. The Docker image below does this for you.
+> **Production server:** `npm run start` runs `next start` on port 3000. For a
+> container deployment, use the supplied Dockerfile — it installs production
+> dependencies, runs migrations, and starts the server as a non-root user.
 
 ## Environment variables
 
@@ -49,18 +49,58 @@ Copy `.env.example` to `.env.local` and fill in:
 |---|---|
 | `NEXT_PUBLIC_SITE_URL` | Canonical domain (default `https://anw-engineering.com`) |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | Public address shown in the footer, contact page and JSON-LD |
-| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` | SMTP for Nodemailer |
-| `CONTACT_TO_EMAIL` | Private inbox that receives form notifications |
-| `CONTACT_FROM_EMAIL` | Sender address (must be allowed by your SMTP provider) |
+| `DATABASE_URL` | SQLite path, e.g. `file:./data/anw.sqlite` (default) |
+| `ATTACHMENT_DIR` | Private attachment folder, outside `public/` (default `./storage/attachments`) |
+| `SESSION_SECRET` | 32+ random bytes; required in production (sessions, CSRF, IP hashing) |
+| `APP_URL` | Absolute admin/public URL used in emails and links |
+| `ADMIN_NOTIFY_EMAIL` | Private inbox for contact-form notifications |
+| `SMTP_HOST`, `SMTP_PORT` | SMTP endpoint (Hostinger: `smtp.hostinger.com`, 465 or 587) |
+| `MAIL_USER`, `MAIL_PASS` | Authenticated mailbox (full address); `MAIL_USER` is the From address |
+| `MAIL_FROM_NAME` | Display name on outgoing mail |
+| `IMAP_HOST`, `IMAP_PORT` | Inbound mailbox (Phase 4) |
+| `SMTP_USER`, `SMTP_PASS` | Legacy aliases used only when `MAIL_*` is unset |
+| `CONTACT_TO_EMAIL` | Legacy fallback for `ADMIN_NOTIFY_EMAIL` |
+| `CONTACT_FROM_EMAIL` | Legacy fallback From address when `MAIL_USER` is unset |
 | `RATE_LIMIT_MAX`, `RATE_LIMIT_WINDOW_MS` | Contact-form rate limiting |
 
-If SMTP is not configured, the endpoint does **not** deliver mail. In
-production it returns a `503` "email unavailable" error and accepts no
-submission; in development it returns a success response without sending
-anything. Message contents are never logged.
+If SMTP is not configured, the endpoint still saves valid submissions to the
+admin database and returns success (the team will see them in `/admin` once
+the dashboard ships). If persistence also fails, it falls back to the old
+behaviour: `503` in production, success-without-sending in development.
+Message contents are never logged.
+
+> **Database:** the admin data layer is documented in
+> [`docs/database.md`](docs/database.md). SQLite is the default; the schema is
+> portable to MySQL. Migrations live in `drizzle/`.
 
 > **Resend alternative:** to use Resend instead of SMTP, replace the
 > transport in `app/api/contact/route.ts` and set `RESEND_API_KEY`.
+
+## Admin data layer (Phase 1)
+
+The contact form now writes every valid submission to a local SQLite database
+before attempting email delivery. The database and private attachments are
+gitignored and must be backed up together.
+
+```bash
+npm run db:generate   # after changing lib/db/schema.ts
+npm run db:migrate    # create/upgrade data/anw.sqlite
+npm run db:studio     # optional Drizzle Studio
+```
+
+- **Database:** `DATABASE_URL` (default `file:./data/anw.sqlite`). WAL mode and
+  foreign keys are enabled automatically.
+- **Attachments:** stored under `ATTACHMENT_DIR` (default
+  `./storage/attachments`), outside `public/`, with the original name, MIME
+  type, byte size and SHA-256 recorded in the database.
+- **Resilience:** if saving fails, the route logs the error and falls back to
+  the previous email-only flow. If saving succeeds but SMTP fails, the visitor
+  still gets a success response and the submission is not lost.
+- **Backups:** stop writes (or use SQLite's online backup API), then archive
+  `data/` and `storage/attachments/` together.
+
+> **Node 22+ is required** by the current `better-sqlite3` release. If your
+> host only offers Node 20, pin `better-sqlite3@12.11.1`.
 
 ## Deploy
 
@@ -68,8 +108,9 @@ anything. Message contents are never logged.
 
 ```bash
 git clone <repo> && cd anw-engineering
-cp .env.example .env.local   # fill in SMTP values
+cp .env.example .env.local   # fill in SMTP + DATABASE_URL values
 npm ci && npm run build
+npm run db:migrate           # create/upgrade the SQLite database
 pm2 start npm --name anw-engineering -- start
 pm2 save && pm2 startup      # optional, for auto-restart on boot
 ```
@@ -83,10 +124,15 @@ headers.
 ```bash
 docker build -t anw-engineering .
 docker run -d --name anw-engineering -p 3000:3000 \
-  --env-file .env.local anw-engineering
+  --env-file .env.local \
+  -v anw-data:/app/data \
+  -v anw-storage:/app/storage \
+  anw-engineering
 ```
 
-The image uses Next.js standalone output and runs as a non-root user.
+The image runs migrations on boot, uses `next start`, and runs as a non-root
+user. Mount `/app/data` (SQLite) and `/app/storage` (attachments) on persistent
+volumes so data survives container replacement.
 
 ### Vercel
 
@@ -114,12 +160,20 @@ corporate presentation PDF (`public/docs/`), and SMTP credentials (`.env.local`)
 ```
 app/
   [lang]/            localized pages (layout: fonts, metadata, JSON-LD, nav/footer)
-  api/contact/       contact/RFQ endpoint (Node runtime)
+  api/contact/       contact/RFQ endpoint (Node runtime, persists + emails)
   globals.css        design tokens, motion rules
   sitemap.ts  robots.ts  opengraph-image.tsx
 components/          Navbar, Footer, SectionHeader, StatCard, Card, Timeline,
                      FlowDiagram, DataTable, ToolChips, CTABand, ContactForm, …
-content/             en.json / fr.json — ALL copy
-lib/                 i18n, content loader, site config + feature flags, validation
+content/             en.json / fr.json / ar.json — ALL public copy
+lib/                 i18n, content loader, site config, validation
+lib/db/              Drizzle schema, lazy SQLite client, queries
+lib/mail/            SMTP config/transport (IMAP in Phase 4)
+lib/storage/         private attachment storage
+scripts/             content check, database migration, future seed/admin CLI
+drizzle/             generated SQL migrations (commit these)
+docs/                database notes and admin guide
+data/                SQLite database (gitignored)
+storage/             private attachments (gitignored)
 public/              logo.svg, favicon.svg, images/, docs/
 ```

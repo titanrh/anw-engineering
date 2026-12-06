@@ -1,8 +1,9 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // Standalone output for Docker / VPS deployment (see Dockerfile).
   reactStrictMode: true,
   poweredByHeader: false,
+  // Native SQLite module: keep it external instead of bundling it.
+  serverExternalPackages: ['better-sqlite3'],
   images: {
     formats: ['image/avif', 'image/webp'],
   },

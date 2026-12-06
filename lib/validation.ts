@@ -29,3 +29,19 @@ export const contactSchema = z.object({
 })
 
 export type ContactInput = z.infer<typeof contactSchema>
+
+/**
+ * Attribution captured with the form (not user-editable). Kept separate from
+ * contactSchema so the client-side field validation stays unchanged.
+ */
+export const submissionMetaSchema = z.object({
+  sourcePage: z.string().max(300).optional(),
+  referrer: z.string().max(1000).optional(),
+  utmSource: z.string().max(200).optional(),
+  utmMedium: z.string().max(200).optional(),
+  utmCampaign: z.string().max(200).optional(),
+  utmTerm: z.string().max(200).optional(),
+  utmContent: z.string().max(200).optional(),
+})
+
+export type SubmissionMeta = z.infer<typeof submissionMetaSchema>
