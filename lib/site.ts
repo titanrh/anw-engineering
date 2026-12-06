@@ -2,11 +2,11 @@
  * Central site configuration — edit here, not in components.
  * Replace each [PLACEHOLDER] with verified company details before launch.
  */
-const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://anw-engineering.com').replace(/\/+$/, '')
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://anwengineering.com').replace(/\/+$/, '')
 
 export const siteConfig = {
   name: 'ANW Engineering',
-  domain: 'anw-engineering.com',
+  domain: 'anwengineering.com',
   url: siteUrl,
   /**
    * Publicly rendered contact address. Kept separate from CONTACT_TO_EMAIL so
