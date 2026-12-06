@@ -32,7 +32,14 @@ export default async function ContactPage({ params }: { params: Promise<{ lang: 
   }
 
   const rows: OfficeRow[] = [
-    ...o.addresses.map((addr) => ({ label: addr.label, value: addr.value })),
+    ...o.addresses.map((addr, index) => ({
+      label: addr.label,
+      value: addr.value,
+      href:
+        index === 0 && isSecureExternalUrl(siteConfig.address.mapUrl)
+          ? siteConfig.address.mapUrl
+          : undefined,
+    })),
     { label: o.emailLabel, value: siteConfig.publicEmail, href: isConfiguredEmail(siteConfig.publicEmail) ? `mailto:${siteConfig.publicEmail}` : undefined },
     { label: o.phoneLabel, phones: phoneItems },
     { label: o.linkedinLabel, value: o.linkedinText, href: isSecureExternalUrl(siteConfig.linkedin) ? siteConfig.linkedin : undefined },

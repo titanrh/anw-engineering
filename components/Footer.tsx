@@ -77,8 +77,21 @@ export function Footer({ content, lang }: { content: FooterContent; lang: Locale
             <h2 className={headingCls}>{f.contactTitle}</h2>
             <address className="mt-5 space-y-3 text-copy not-italic leading-relaxed text-white/75">
               <div className="space-y-1.5">
-                {f.addresses.map((address) => (
-                  <p key={address}>{address}</p>
+                {f.addresses.map((address, index) => (
+                  <p key={address}>
+                    {index === 0 && isSecureExternalUrl(siteConfig.address.mapUrl) ? (
+                      <a
+                        className={linkCls}
+                        href={siteConfig.address.mapUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        {address}
+                      </a>
+                    ) : (
+                      address
+                    )}
+                  </p>
                 ))}
               </div>
               <p>

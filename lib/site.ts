@@ -23,6 +23,8 @@ export const siteConfig = {
     postalCode: '10000',
     city: 'Rabat',
     country: 'Morocco',
+    mapUrl:
+      'https://www.google.com/maps?q=Technopark+Rabat,+10+Rue+Ghandi,+Rabat+10000&ftid=0xda76b88101ea575:0xf106a77ae1980e65&entry=gps&shh=CAE&lucs=,94231188,100821559,47071704,94218641,100849095,100838877,121816461,100798797&g_ep=CAISEjI2LjQ4LjAuMDI3NzI5NTkzMBgAIPCqBypNLDk0MjMxMTg4LDEwMDgyMTU1OSw0NzA3MTcwNCw5NDIxODY0MSwxMDA4NDkwOTUsMTAwODM4ODc3LDEyMTgxNjQ2MSwxMDA3OTg3OTdCAk1B&skid=93232a22-0379-4fc9-88e0-4a2d1823785f&g_st=iwb',
   },
   parisAddress: {
     street: '202 rue de la Convention',
