@@ -263,4 +263,3 @@
 | Path | Type | Purpose | Status | Last Commit & Date | Notes / Problems |
 |---|---|---|---|---|---|
 | `storage/attachments/2026-12/ee69c092-9ab3-4eb0-810b-b6b59c552e97.exe` | Binary | Leftover 2-byte test attachment file (ignored, contents not read) | orphaned / should not be deployed | ignored | From pre-audit test; remove before deploy; size: 2 B; mtime: 2026-12-06T13:12:34Z |
-
