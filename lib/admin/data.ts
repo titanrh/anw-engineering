@@ -9,6 +9,7 @@ import { getDb } from '../db/client'
 import {
   activityLog,
   attachments,
+  contactTags,
   contacts,
   loginAttempts,
   messages,
@@ -18,6 +19,7 @@ import {
   submissions,
   tags,
   templates,
+  threadTags,
   threads,
   users,
 } from '../db/schema'
@@ -64,8 +66,11 @@ export function rowCounts() {
 type AttachmentRow = { storagePath: string }
 
 function deleteFiles(rows: AttachmentRow[]): number {
-  for (const row of rows) deleteStoredAttachment(row.storagePath)
-  return rows.length
+  let removed = 0
+  for (const storagePath of new Set(rows.map((row) => row.storagePath))) {
+    if (deleteStoredAttachment(storagePath)) removed += 1
+  }
+  return removed
 }
 
 export function attachmentsForThreads(threadIds: string[]): AttachmentRow[] {
@@ -80,13 +85,31 @@ export function attachmentsForThreads(threadIds: string[]): AttachmentRow[] {
 }
 
 export function attachmentsForContact(contactId: string): AttachmentRow[] {
-  const threadIds = getDb()
+  const db = getDb()
+  const threadIds = db
     .select({ id: threads.id })
     .from(threads)
     .where(eq(threads.contactId, contactId))
     .all()
     .map((row) => row.id)
-  return attachmentsForThreads(threadIds)
+  const base = db
+    .select({ storagePath: attachments.storagePath })
+    .from(attachments)
+    .leftJoin(messages, eq(attachments.messageId, messages.id))
+    .leftJoin(submissions, eq(attachments.submissionId, submissions.id))
+
+  if (threadIds.length === 0) {
+    return base.where(eq(submissions.contactId, contactId)).all()
+  }
+  return base
+    .where(
+      or(
+        inArray(messages.threadId, threadIds),
+        inArray(submissions.threadId, threadIds),
+        eq(submissions.contactId, contactId),
+      ),
+    )
+    .all()
 }
 
 export function findContactByEmail(email: string) {
@@ -99,8 +122,13 @@ export function deleteContact(contactId: string): { found: boolean; removedThrea
   if (!contact) return { found: false, removedThreads: 0, removedFiles: 0 }
 
   const threadRows = db.select({ id: threads.id }).from(threads).where(eq(threads.contactId, contactId)).all()
-  const removedFiles = deleteFiles(attachmentsForContact(contactId))
-  db.delete(contacts).where(eq(contacts.id, contactId)).run()
+  const fileRows = attachmentsForContact(contactId)
+  db.transaction((tx) => {
+    tx.delete(contacts).where(eq(contacts.id, contactId)).run()
+  })
+  /* Remove bytes only after the database delete commits, so a failed delete
+     never leaves rows pointing at files that no longer exist. */
+  const removedFiles = deleteFiles(fileRows)
   return { found: true, removedThreads: threadRows.length, removedFiles }
 }
 
@@ -120,21 +148,41 @@ export function purgeOldData(months: number): {
     .all()
 
   const threadIds = oldThreads.map((row) => row.id)
-  const removedFiles = deleteFiles(attachmentsForThreads(threadIds))
-  if (threadIds.length) db.delete(threads).where(inArray(threads.id, threadIds)).run()
-
+  const oldSubmissionIds = threadIds.length
+    ? db
+        .select({ id: submissions.id })
+        .from(submissions)
+        .where(inArray(submissions.threadId, threadIds))
+        .all()
+        .map((row) => row.id)
+    : []
+  const fileRows = attachmentsForThreads(threadIds)
   let removedContacts = 0
-  for (const contactId of new Set(oldThreads.map((row) => row.contactId))) {
-    const remaining = db
-      .select({ value: sql<number>`count(*)` })
-      .from(threads)
-      .where(eq(threads.contactId, contactId))
-      .all()[0]
-    if ((remaining?.value ?? 0) === 0) {
-      db.delete(contacts).where(eq(contacts.id, contactId)).run()
-      removedContacts += 1
+
+  /* Delete database rows first. A failure leaves bytes in private storage
+     (recoverable cleanup) rather than keeping metadata for missing files. */
+  db.transaction((tx) => {
+    if (oldSubmissionIds.length) {
+      tx.delete(submissions).where(inArray(submissions.id, oldSubmissionIds)).run()
     }
-  }
+    if (threadIds.length) {
+      tx.delete(threads).where(inArray(threads.id, threadIds)).run()
+    }
+
+    for (const contactId of new Set(oldThreads.map((row) => row.contactId))) {
+      const remaining = tx
+        .select({ value: sql<number>`count(*)` })
+        .from(threads)
+        .where(eq(threads.contactId, contactId))
+        .all()[0]
+      if ((remaining?.value ?? 0) === 0) {
+        tx.delete(contacts).where(eq(contacts.id, contactId)).run()
+        removedContacts += 1
+      }
+    }
+  })
+
+  const removedFiles = deleteFiles(fileRows)
 
   const loginCutoff = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000)
   db.delete(loginAttempts).where(lt(loginAttempts.createdAt, loginCutoff)).run()
@@ -177,13 +225,18 @@ export function exportAllData() {
         contentType: attachments.contentType,
         size: attachments.size,
         sha256: attachments.sha256,
+        isInline: attachments.isInline,
+        contentId: attachments.contentId,
         createdAt: attachments.createdAt,
       })
       .from(attachments)
       .all(),
     tags: db.select().from(tags).all(),
+    contactTags: db.select().from(contactTags).all(),
+    threadTags: db.select().from(threadTags).all(),
     templates: db.select().from(templates).all(),
     reminders: db.select().from(reminders).all(),
+    settings: db.select().from(settings).all(),
     activityLog: db.select().from(activityLog).all(),
   }
 }

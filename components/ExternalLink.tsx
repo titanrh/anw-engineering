@@ -4,11 +4,13 @@ import { cn } from '@/lib/utils'
 export function ExternalLink({
   href,
   lang,
+  newTabLabel,
   className,
   children,
 }: {
   href: string
   lang?: string
+  newTabLabel: string
   className?: string
   children: ReactNode
 }) {
@@ -24,7 +26,7 @@ export function ExternalLink({
       )}
     >
       {children}
-      <span className="sr-only">{' (s’ouvre dans un nouvel onglet)'}</span>
+      <span className="sr-only">{` (${newTabLabel})`}</span>
     </a>
   )
 }

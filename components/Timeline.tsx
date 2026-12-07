@@ -79,32 +79,34 @@ export function TimelineInteractive({
 
   return (
     <div>
-      <ol className="relative flex justify-between" aria-label={labels.stages}>
+      <div className="relative">
         <span className="absolute inset-x-0 top-[5px] h-px bg-navy/15" aria-hidden />
-        {steps.map((s, i) => (
-          <li key={s.title} className="relative">
-            <button
-              type="button"
-              onClick={() => setActive(i)}
-              aria-current={i === active ? 'step' : undefined}
-              aria-label={`${i + 1}. ${s.title}`}
-              className={cn(
-                'relative block h-[11px] w-[11px] rounded-full transition-colors duration-150',
-                'after:absolute after:-inset-[17px] after:content-[""]',
-                i === active ? 'bg-royal' : 'bg-navy/40 hover:bg-navy'
-              )}
-            />
-            <span
-              className={cn(
-                'mt-3 hidden font-mono text-small sm:block',
-                i === active ? 'text-royal' : 'text-secondary'
-              )}
-            >
-              {String(i + 1).padStart(2, '0')}
-            </span>
-          </li>
-        ))}
-      </ol>
+        <ol className="relative flex justify-between" aria-label={labels.stages}>
+          {steps.map((s, i) => (
+            <li key={s.title} className="relative">
+              <button
+                type="button"
+                onClick={() => setActive(i)}
+                aria-current={i === active ? 'step' : undefined}
+                aria-label={`${i + 1}. ${s.title}`}
+                className={cn(
+                  'relative block h-[11px] w-[11px] rounded-full transition-colors duration-150',
+                  'after:absolute after:-inset-[17px] after:content-[""]',
+                  i === active ? 'bg-royal' : 'bg-navy/40 hover:bg-navy'
+                )}
+              />
+              <span
+                className={cn(
+                  'mt-3 hidden font-mono text-small sm:block',
+                  i === active ? 'text-royal' : 'text-secondary'
+                )}
+              >
+                {String(i + 1).padStart(2, '0')}
+              </span>
+            </li>
+          ))}
+        </ol>
+      </div>
 
       <div key={active} className="mt-10 grid gap-8 border-t hairline pt-10 lg:grid-cols-12">
         <div className="lg:col-span-7">

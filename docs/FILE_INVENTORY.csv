@@ -1,4 +1,5 @@
 path,type,purpose,status,last_commit_and_date,notes
+"NOTE","Historical snapshot","Generated 2026-12-06; predates French news/nuclear work and node:sqlite migration","stale","use git ls-files","Not a current file map"
 ".config/nextjs-nodejs/config.json","JSON","Local Next.js telemetry/CLI config (ignored)","generated / should not be deployed","ignored","Gitignored local state; size: 185 B; mtime: 1980-01-02T00:00:00Z"
 ".dockerignore","Config","Excludes git/deps/data/storage/docs from Docker build context","in use","6e71531 2026-12-06","size: 123 B; mtime: 2026-12-06T12:02:30Z"
 ".env.example","Env template","Documents environment variable names with blank secrets","in use","d7458ee 2026-12-06","2 placeholders in comments; omits SMTP_SECURE and ADMIN_IP_ALLOWLIST; size: 2921 B; mtime: 2026-12-06T13:36:48Z"

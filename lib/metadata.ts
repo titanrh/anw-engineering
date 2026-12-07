@@ -15,10 +15,9 @@ export function localizedPageMetadata(
   const lang: Locale = isLocale(requestedLang) ? requestedLang : 'en'
   const content = getContent(lang)
   const { title, description } = pick(content)
+  const candidate = description?.trim() ?? ''
   const cleanDesc =
-    description && description.trim() && !description.trim().toLowerCase().startsWith('[placeholder')
-      ? description.trim()
-      : content.meta.description
+    candidate && !candidate.startsWith('[') ? candidate : content.meta.description
   const normalizedRoute = route === '/' ? '' : route
   const url = `${siteConfig.url}/${lang}${normalizedRoute}`
 

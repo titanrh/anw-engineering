@@ -10,6 +10,10 @@ export default function GlobalError({
 }) {
   return (
     <html lang="en">
+      <head>
+        <title>Something went wrong | ANW Engineering</title>
+        <meta name="robots" content="noindex, nofollow" />
+      </head>
       <body style={{ margin: 0, fontFamily: 'system-ui, sans-serif', background: '#ffffff', color: '#0A1F4B' }}>
         <main style={{ maxWidth: 1280, margin: '0 auto', padding: '12rem 1.5rem 8rem' }}>
           <p style={{ fontFamily: 'monospace', fontSize: 12, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#5B6478' }}>

@@ -4,7 +4,7 @@
  */
 import { DatabaseSync } from 'node:sqlite'
 import { drizzle, type NodeSQLiteDatabase } from './node-sqlite.mjs'
-import { mkdirSync } from 'node:fs'
+import { chmodSync, mkdirSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import * as schema from './schema'
 
@@ -31,9 +31,24 @@ export function resolveDatabasePath(url = process.env.DATABASE_URL): string {
 
 function createDatabase(): AdminDatabase {
   const path = resolveDatabasePath()
-  if (path !== ':memory:') mkdirSync(dirname(path), { recursive: true, mode: 0o700 })
+  if (path !== ':memory:') {
+    const directory = dirname(path)
+    mkdirSync(directory, { recursive: true, mode: 0o700 })
+    try {
+      chmodSync(directory, 0o700)
+    } catch {
+      /* Best effort on filesystems that do not expose POSIX modes. */
+    }
+  }
 
   const sqlite = new DatabaseSync(path)
+  if (path !== ':memory:') {
+    try {
+      chmodSync(path, 0o600)
+    } catch {
+      /* Best effort on filesystems that do not expose POSIX modes. */
+    }
+  }
   sqlite.exec('PRAGMA foreign_keys = ON;')
   sqlite.exec('PRAGMA busy_timeout = 5000;')
   if (path !== ':memory:') {

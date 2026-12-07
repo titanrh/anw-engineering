@@ -4,7 +4,7 @@
  */
 import { createHmac, randomInt } from 'node:crypto'
 import { generateSecret, generateSync, generateURI, NobleCryptoPlugin, ScureBase32Plugin, verifySync } from 'otplib'
-import { getServerSecret } from './secret'
+import { getServerSecret, getServerSecretCandidates } from './secret'
 
 const crypto = new NobleCryptoPlugin()
 const base32 = new ScureBase32Plugin()
@@ -54,4 +54,10 @@ export function normalizeRecoveryCode(code: string): string {
 
 export function hashRecoveryCode(code: string): string {
   return createHmac('sha256', getServerSecret()).update(`recovery:${normalizeRecoveryCode(code)}`).digest('hex')
+}
+
+/** Hashes accepted during key rotation; new codes are still written with the current secret. */
+export function hashRecoveryCodeCandidates(code: string): string[] {
+  const value = `recovery:${normalizeRecoveryCode(code)}`
+  return getServerSecretCandidates().map((secret) => createHmac('sha256', secret).update(value).digest('hex'))
 }

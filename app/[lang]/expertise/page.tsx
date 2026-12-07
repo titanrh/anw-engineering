@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 import { Fragment } from 'react'
 import { Check } from 'lucide-react'
 import { getContent } from '@/lib/content'
-import { FR_EXTERNAL_URLS } from '@/content/fr-news'
-import { frNuclearContent } from '@/content/fr-nuclear'
+import { NEWS_URLS } from '@/content/news'
+import { nuclearContent } from '@/content/nuclear'
 import type { Locale } from '@/lib/i18n'
 import { localizedPageMetadata } from '@/lib/metadata'
 import { ExternalLink } from '@/components/ExternalLink'
@@ -20,9 +20,9 @@ export default async function ExpertisePage({ params }: { params: Promise<{ lang
   const { lang } = await params
   const c = getContent(lang)
   const e = c.expertise
-  const isFr = lang === 'fr'
-  const frEntries = isFr ? frNuclearContent.expertiseEntries : []
-  const existingOffset = frEntries.length
+  const n = nuclearContent[lang]
+  const entries = n.expertiseEntries
+  const existingOffset = entries.length
 
   return (
     <>
@@ -31,7 +31,7 @@ export default async function ExpertisePage({ params }: { params: Promise<{ lang
       {/* ── Expertise areas ──────────────────────────────────────────── */}
       <section className="bg-paper">
         <div className="mx-auto max-w-shell px-6 section-pad">
-          {frEntries.map((entry, i) => (
+          {entries.map((entry, i) => (
             <Reveal key={entry.title}>
               <article className="border-t hairline py-14 first:border-t-0 first:pt-0">
                 <p className="font-mono text-small text-royal">{String(i + 1).padStart(2, '0')}</p>
@@ -50,11 +50,19 @@ export default async function ExpertisePage({ params }: { params: Promise<{ lang
                 {entry.safetyLinksLabel && entry.safetyLinks && (
                   <p className="mt-4 max-w-measure text-copy text-ink">
                     <strong className="font-semibold text-navy">{entry.safetyLinksLabel}</strong>{' '}
-                    <ExternalLink href={FR_EXTERNAL_URLS[entry.safetyLinks[0].urlKey]} lang={entry.safetyLinks[0].lang}>
+                    <ExternalLink
+                      href={NEWS_URLS[entry.safetyLinks[0].urlKey]}
+                      lang={entry.safetyLinks[0].lang}
+                      newTabLabel={n.ui.externalLinkNewTab}
+                    >
                       {entry.safetyLinks[0].label}
                     </ExternalLink>{' '}
-                    et{' '}
-                    <ExternalLink href={FR_EXTERNAL_URLS[entry.safetyLinks[1].urlKey]} lang={entry.safetyLinks[1].lang}>
+                    {lang === 'fr' ? 'et' : lang === 'ar' ? 'و' : 'and'}{' '}
+                    <ExternalLink
+                      href={NEWS_URLS[entry.safetyLinks[1].urlKey]}
+                      lang={entry.safetyLinks[1].lang}
+                      newTabLabel={n.ui.externalLinkNewTab}
+                    >
                       {entry.safetyLinks[1].label}
                     </ExternalLink>
                   </p>
@@ -67,8 +75,20 @@ export default async function ExpertisePage({ params }: { params: Promise<{ lang
                       <strong className="font-semibold text-navy">{entry.callout.linksLabel}</strong>{' '}
                       {entry.callout.links.map((link, linkIdx) => (
                         <Fragment key={link.label}>
-                          {linkIdx > 0 && (linkIdx === entry.callout!.links.length - 1 ? ' et ' : ', ')}
-                          <ExternalLink href={FR_EXTERNAL_URLS[link.urlKey]} lang={link.lang}>
+                          {linkIdx > 0 && (
+                            linkIdx === entry.callout!.links.length - 1
+                              ? lang === 'fr'
+                                ? ' et '
+                                : lang === 'ar'
+                                  ? ' و '
+                                  : ' and '
+                              : ', '
+                          )}
+                          <ExternalLink
+                            href={NEWS_URLS[link.urlKey]}
+                            lang={link.lang}
+                            newTabLabel={n.ui.externalLinkNewTab}
+                          >
                             {link.label}
                           </ExternalLink>
                         </Fragment>

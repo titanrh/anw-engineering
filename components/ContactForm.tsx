@@ -218,6 +218,7 @@ export function ContactForm({ content, lang }: { content: ContactFormContent; la
           onChange={(e) => setProjectType(e.target.value)}
           className={`${inputCls} min-w-0 max-w-full`}
           aria-invalid={Boolean(fieldErrors.projectType)}
+          aria-describedby={fieldErrors.projectType ? 'error-projectType' : undefined}
         >
           <option value="" disabled>
             {c.projectTypePlaceholder}

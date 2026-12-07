@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { ArrowRight, Download } from 'lucide-react'
 import { Logo } from './Logo'
 import { LanguageSwitcher } from './LanguageSwitcher'
-import { frNuclearContent } from '@/content/fr-nuclear'
+import { nuclearContent } from '@/content/nuclear'
 import { localizedPath, type Locale } from '@/lib/i18n'
 import { isConfiguredEmail, isSecureExternalUrl, siteConfig, toTelHref } from '@/lib/site'
 import type { Content } from '@/lib/content'
@@ -27,12 +27,12 @@ export function Footer({ content, lang }: { content: FooterContent; lang: Locale
   const statement = content.home.ctaBand
   const year = new Date().getFullYear()
   const navLinks = (() => {
-    if (lang !== 'fr') return content.nav.links
+    const newsLink = nuclearContent[lang].navNewsLink
     const contactIdx = content.nav.links.findIndex((l) => l.href === '/contact')
-    if (contactIdx === -1) return [...content.nav.links, frNuclearContent.navNewsLink]
+    if (contactIdx === -1) return [...content.nav.links, newsLink]
     return [
       ...content.nav.links.slice(0, contactIdx),
-      frNuclearContent.navNewsLink,
+      newsLink,
       ...content.nav.links.slice(contactIdx),
     ]
   })()
@@ -95,7 +95,7 @@ export function Footer({ content, lang }: { content: FooterContent; lang: Locale
                         className={linkCls}
                         href={siteConfig.address.mapUrl}
                         target="_blank"
-                        rel="noreferrer"
+                        rel="noopener noreferrer"
                       >
                         {address}
                       </a>
@@ -130,7 +130,7 @@ export function Footer({ content, lang }: { content: FooterContent; lang: Locale
               </div>
               <p>
                 {isSecureExternalUrl(siteConfig.linkedin) ? (
-                  <a className={linkCls} href={siteConfig.linkedin} target="_blank" rel="noreferrer">
+                  <a className={linkCls} href={siteConfig.linkedin} target="_blank" rel="noopener noreferrer">
                     {f.linkedin}
                   </a>
                 ) : (

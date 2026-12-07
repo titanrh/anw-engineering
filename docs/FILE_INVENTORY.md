@@ -1,5 +1,9 @@
 # File Inventory
 
+> **Historical snapshot (2026-12-06).** This inventory predates the French
+> news/nuclear work and the `node:sqlite` migration. It is not a current file
+> map; use `git ls-files` for the active branch.
+
 - **Generated:** 2026-12-06 (branch `fix/audit-polish`, HEAD `7ea02ec`)
 - **Scope:** Every file outside `node_modules` (522.6 MB), `.next` (400.4 MB), `.git` (2.6 MB), `coverage` (absent), and `out` (absent). Total files inventoried: **141**.
 - **Companion CSV:** [docs/FILE_INVENTORY.csv](FILE_INVENTORY.csv)
@@ -191,7 +195,7 @@
 |---|---|---|---|---|---|
 | `lib/auth/attempts.ts` | TypeScript | DB-backed login/2FA attempt tracking and 15-min lockout checks | in use | d7458ee 2026-12-06 | size: 1,856 B; mtime: 2026-12-06T13:30:29Z |
 | `lib/auth/audit.ts` | TypeScript | Fail-safe activity_log writer (never breaks audited auth action) | in use | d7458ee 2026-12-06 | size: 1,103 B; mtime: 2026-12-06T13:30:29Z |
-| `lib/auth/constants.ts` | TypeScript | Auth cookie names, session timeouts, lockout thresholds, retention default | in use | d7458ee 2026-12-06 | LOGIN_CSRF_COOKIE constant unused (tokens.ts used instead); size: 475 B; mtime: 2026-12-06T13:26:22Z |
+| `lib/auth/constants.ts` | TypeScript | Auth cookie names, session timeouts, lockout thresholds, retention default | in use | d7458ee 2026-12-06 | `LOGIN_CSRF_COOKIE` now backs the browser-bound login CSRF flow; size: 475 B; mtime: 2026-12-06T13:26:22Z |
 | `lib/auth/crypto.ts` | TypeScript | AES-256-GCM encryption/decryption for TOTP secrets at rest | in use | d7458ee 2026-12-06 | size: 1,227 B; mtime: 2026-12-06T13:29:47Z |
 | `lib/auth/csrf.ts` | TypeScript | Constant-time session CSRF verification helper | in use | d7458ee 2026-12-06 | size: 327 B; mtime: 2026-12-06T13:30:29Z |
 | `lib/auth/guard.ts` | TypeScript | Server component guards: requirePageSession and requireOwnerPage | in use | d7458ee 2026-12-06 | size: 607 B; mtime: 2026-12-06T13:30:29Z |
@@ -221,7 +225,7 @@
 
 | Path | Type | Purpose | Status | Last Commit & Date | Notes / Problems |
 |---|---|---|---|---|---|
-| `lib/db/client.ts` | TypeScript | Lazy better-sqlite3 + Drizzle client with WAL, FKs, and 0700 dir mode | in use | afee2ca 2026-12-06 | size: 1,839 B; mtime: 2026-12-06T14:09:13Z |
+| `lib/db/client.ts` | TypeScript | Lazy `node:sqlite` + Drizzle client with WAL, FKs, and 0700 dir mode | in use | afee2ca 2026-12-06 | size: 1,839 B; mtime: 2026-12-06T14:09:13Z |
 | `lib/db/queries/submissions.ts` | TypeScript | Transactional contact/thread/submission/message/attachment/audit persistence | in use | 6e71531 2026-12-06 | size: 7,684 B; mtime: 2026-12-06T11:41:58Z |
 | `lib/db/schema.ts` | TypeScript | Portable Drizzle SQLite schema (17 application tables) | in use | d7458ee 2026-12-06 | size: 15,610 B; mtime: 2026-12-06T13:27:50Z |
 

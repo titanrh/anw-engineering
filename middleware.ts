@@ -5,6 +5,7 @@ import fr from '@/content/fr.json'
 import ar from '@/content/ar.json'
 import { isLocale } from '@/lib/i18n'
 import { featureFlags, siteConfig } from '@/lib/site'
+import { LOGIN_CSRF_COOKIE } from '@/lib/auth/constants'
 import { adminAllowlist, isIpAllowed } from '@/lib/auth/ip-allowlist'
 import { getClientIp } from '@/lib/request-ip'
 
@@ -62,11 +63,31 @@ function adminResponse(request: NextRequest, api: boolean): NextResponse {
 
   const nonce = createNonce()
   const csp = adminCsp(nonce)
+  const existingCsrfCookie = request.cookies.get(LOGIN_CSRF_COOKIE)?.value
+  const loginCsrf = existingCsrfCookie || createNonce()
   const requestHeaders = new Headers(request.headers)
   requestHeaders.set('x-anw-nonce', nonce)
   requestHeaders.set('Content-Security-Policy', csp)
+  if (!existingCsrfCookie) {
+    const existingCookieHeader = request.headers.get('cookie')
+    requestHeaders.set(
+      'cookie',
+      existingCookieHeader
+        ? `${existingCookieHeader}; ${LOGIN_CSRF_COOKIE}=${loginCsrf}`
+        : `${LOGIN_CSRF_COOKIE}=${loginCsrf}`,
+    )
+  }
 
   const response = NextResponse.next({ request: { headers: requestHeaders } })
+  if (!existingCsrfCookie) {
+    response.cookies.set(LOGIN_CSRF_COOKIE, loginCsrf, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'strict',
+      path: '/',
+      maxAge: 10 * 60,
+    })
+  }
   response.headers.set('Content-Security-Policy', csp)
   response.headers.set('Cache-Control', 'no-store, max-age=0')
   response.headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive')

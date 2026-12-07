@@ -12,6 +12,7 @@ const routes = [
   '/quality',
   '/catalogue',
   '/contact',
+  '/news',
   '/legal/privacy',
   '/legal/legal-notice',
   '/legal/cookies',
@@ -34,13 +35,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
       },
     }))
   )
-  return [
-    ...localizedEntries,
-    {
-      url: `${siteConfig.url}/fr/news`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly' as const,
-      priority: 0.8,
-    },
-  ]
+  return localizedEntries
 }

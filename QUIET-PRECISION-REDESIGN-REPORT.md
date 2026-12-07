@@ -1,5 +1,9 @@
 # ANW Engineering — Quiet Precision redesign
 
+> **Historical design note.** This file describes an earlier iteration. The
+> founder portrait, Rabat map image and French nuclear/news pages were added
+> afterwards; see `README.md` for the current project state.
+
 ## 1. Design rationale
 
 The redesign removes the brochure-like ornamentation and shifts the site toward an editorial engineering language: larger left-aligned typography, generous white/mist space, navy as the structural base, royal blue as the single UI accent, and fine rules instead of boxed cards. The blueprint hero and fabricated atom/founder imagery were removed; the hero is now a restrained navy-toned illustrative facility image, explicitly marked as replaceable. Existing content, EN/FR routes, and the HTR-PM600 feature flag remain in place. The HTR route is off by default and responds with a localized 404.

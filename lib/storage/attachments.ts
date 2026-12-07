@@ -4,7 +4,7 @@
  * database are relative to the attachment root.
  */
 import { createHash, randomUUID } from 'node:crypto'
-import { existsSync, mkdirSync, unlinkSync, writeFileSync } from 'node:fs'
+import { chmodSync, existsSync, mkdirSync, unlinkSync, writeFileSync } from 'node:fs'
 import { basename, resolve, sep } from 'node:path'
 
 const DEFAULT_MAX_BYTES = 15 * 1024 * 1024
@@ -69,7 +69,14 @@ export function savePrivateAttachment(input: {
   const root = attachmentRoot()
   const month = new Date().toISOString().slice(0, 7)
   const dir = resolve(root, month)
+  mkdirSync(root, { recursive: true, mode: 0o700 })
   mkdirSync(dir, { recursive: true, mode: 0o700 })
+  try {
+    chmodSync(root, 0o700)
+    chmodSync(dir, 0o700)
+  } catch {
+    /* Best effort on filesystems that do not expose POSIX modes. */
+  }
 
   const contentType = (input.contentType || '').split(';')[0].trim().toLowerCase()
   const extension = EXTENSION_BY_TYPE[contentType]
@@ -98,11 +105,14 @@ export function resolveStoredAttachment(storagePath: string): string {
   return absolutePath
 }
 
-export function deleteStoredAttachment(storagePath: string): void {
+export function deleteStoredAttachment(storagePath: string): boolean {
   try {
     const absolutePath = resolveStoredAttachment(storagePath)
-    if (existsSync(absolutePath)) unlinkSync(absolutePath)
+    if (!existsSync(absolutePath)) return false
+    unlinkSync(absolutePath)
+    return true
   } catch {
     /* Cleanup is best-effort; never fail a request because of it. */
+    return false
   }
 }

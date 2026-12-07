@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import localFont from 'next/font/local'
 import { getContent } from '@/lib/content'
-import { frNuclearContent } from '@/content/fr-nuclear'
+import { nuclearContent } from '@/content/nuclear'
 import type { Locale } from '@/lib/i18n'
 import { localizedPageMetadata } from '@/lib/metadata'
 import { PageHero } from '@/components/PageHero'
@@ -40,8 +40,12 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: Lo
   const { lang } = await params
   const c = getContent(lang)
   const a = c.about
-  const storyParagraphs =
-    lang === 'fr' ? [...a.story.paragraphs, ...frNuclearContent.home.aboutAdditions] : a.story.paragraphs
+  const n = nuclearContent[lang]
+  const storyParagraphs = [
+    n.home.aboutAdditions[0],
+    a.story.paragraphs[2],
+    ...n.home.aboutAdditions.slice(1),
+  ]
 
   return (
     <>

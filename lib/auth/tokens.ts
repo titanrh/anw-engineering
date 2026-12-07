@@ -1,5 +1,5 @@
 import { createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypto'
-import { getServerSecret } from './secret'
+import { getServerSecret, getServerSecretCandidates } from './secret'
 
 export function randomToken(bytes = 32): string {
   return randomBytes(bytes).toString('base64url')
@@ -18,8 +18,12 @@ export function constantTimeEqual(a: string | null | undefined, b: string | null
   return timingSafeEqual(left, right)
 }
 
+function signWithSecret(value: string, secret: string): string {
+  return createHmac('sha256', secret).update(value).digest('base64url')
+}
+
 function sign(value: string): string {
-  return createHmac('sha256', getServerSecret()).update(value).digest('base64url')
+  return signWithSecret(value, getServerSecret())
 }
 
 /** Signed, expiring, purpose-bound token for pre-session flows. */
@@ -35,7 +39,10 @@ export function verifyPurposeToken(purpose: string, token: string | null | undef
   if (parts.length < 4) return null
   const signature = parts.pop() as string
   const body = parts.join('.')
-  if (!constantTimeEqual(signature, sign(body))) return null
+  const signatureValid = getServerSecretCandidates().some((secret) =>
+    constantTimeEqual(signature, signWithSecret(body, secret)),
+  )
+  if (!signatureValid) return null
 
   const [tokenPurpose, expiresRaw, ...payloadParts] = body.split('.')
   if (tokenPurpose !== purpose) return null

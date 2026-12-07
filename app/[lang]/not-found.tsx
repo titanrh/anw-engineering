@@ -1,7 +1,12 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { headers } from 'next/headers'
 import { getContent } from '@/lib/content'
 import { isLocale, localizedPath, type Locale } from '@/lib/i18n'
+
+export const metadata: Metadata = {
+  robots: { index: false, follow: false },
+}
 
 /** Localized not-found boundary for routes inside the [lang] segment. */
 export default async function LocalizedNotFound() {

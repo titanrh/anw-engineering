@@ -1,5 +1,10 @@
 # ANW Engineering — Workspace Handover Report
 
+> **Historical snapshot (2026-12-06).** Later changes added `/news` in all
+> locales and localized nuclear/press modules, replaced `better-sqlite3` with
+> `node:sqlite`, and tightened cookies to `SameSite=Strict`. See `README.md`
+> for current operations.
+
 **Tagging convention:** Every factual claim is marked `[VERIFIED: <evidence>]`, `[INFERRED: <basis>]`, or `[UNKNOWN: <reason>]`. No secrets, environment values, passwords, tokens, database contents, or mailbox email addresses are included.
 
 ---
@@ -10,7 +15,7 @@
 - **Current branch & HEAD:** `fix/audit-polish` at `7ea02ec` (`docs(audit): add audit, security, bug hunt, and polish report`) `[VERIFIED: git branch -a -vv, git reflog]`
 - **Working-tree state (before creating these 4 handover files):** Clean on all tracked files; ignored local directories/files present: `.config/`, `.next/`, `data/`, `node_modules/`, `storage/`, `tsconfig.tsbuildinfo` `[VERIFIED: git status --ignored]`. Creating this handover adds 4 untracked files under `docs/`.
 - **Runtime / OS:** Node `v24.22.1`, npm `11.19.1`, OS `Microsoft Windows 11 Pro` (`10.0.26200`) `[VERIFIED: node -v, npm -v, Win32_OperatingSystem]`.
-- **Framework & main libraries:** `next@15.5.29`, `react@19.3.1`, `react-dom@19.3.1`, `typescript@5.9.3`, `tailwindcss@3.4.19`, `framer-motion@11.18.2`, `lucide-react@0.454.0`, `drizzle-orm@0.45.4`, `better-sqlite3@13.2.0`, `nodemailer@10.6.3`, `argon2@0.45.2`, `otplib@13.6.0`, `sanitize-html@2.18.2`, `zod@4.6.7` `[VERIFIED: npm ls --depth=0]`.
+- **Framework & main libraries (historical):** `next@15.5.29`, `react@19.3.1`, `react-dom@19.3.1`, `typescript@5.9.3`, `tailwindcss@3.4.19`, `framer-motion@11.18.2`, `lucide-react@0.454.0`, `drizzle-orm@0.45.4`, `better-sqlite3@13.2.0`, `nodemailer@10.6.3`, `argon2@0.45.2`, `otplib@13.6.0`, `sanitize-html@2.18.2`, `zod@4.6.7` `[VERIFIED: npm ls --depth=0]`.
 - **Sizes:** `.git` object store `2.45 MiB` (`457` loose objects; `.git` folder `2,625,503 B`); `node_modules` `522,578,794 B`; `.next` `400,364,661 B`; `data` `2,141,176 B`; `storage` `2 B`; `tsconfig.tsbuildinfo` `208,129 B`; `coverage/` & `out/` absent `[VERIFIED: git count-objects -vH, recursive byte count]`.
 - **File counts outside excluded dirs (`141` files total: `125` tracked, `16` ignored):** `.ts` (45), `.tsx` (44), `.json` (12), `.md` (5), `.mjs` (4), `.jpg` (4), `.sqlite-shm` (4), `.sqlite-wal` (4), `.sql` (3), `.sqlite` (3), `.ttf` (2), `.svg` (2), `.css` (1), `.png` (1), `.pdf` (1), `.exe` (1), `.tsbuildinfo` (1), `.dockerignore` (1), `.example` (1), `.gitignore` (1), `Dockerfile` (1) `[VERIFIED: filesystem walk]`.
 - **Lines of code (non-binary files outside excluded dirs):** JSON `16,896`, TypeScript/TSX `7,663`, Markdown `576`, SQL `275`, JavaScript/MJS `199`, CSS `173`, Other `162` (total `25,944` lines) `[VERIFIED: line count script]`.
@@ -212,7 +217,7 @@ The full 141-file inventory (grouped by folder, with exact columns `path | type 
 ## 13. Deployment State
 
 - **Build mode:** Standard Next.js `next build` + `next start` (`output` is default, not `standalone`; `productionBrowserSourceMaps: false`; `poweredByHeader: false`) `[VERIFIED: next.config.mjs]`.
-- **Docker / PM2:** `Dockerfile` uses multi-stage `node:22-alpine`, `npm ci --omit=dev`, non-root `nextjs` user, copies `.next`, `public`, `drizzle`, `scripts`, runs `node scripts/db-migrate.mjs && npm start` `[VERIFIED: Dockerfile]`. `.dockerignore` excludes `.git`, `.next`, `node_modules`, `data`, `storage`, `.env*`, `docs`, `QUIET-PRECISION-REDESIGN-REPORT.md` `[VERIFIED: .dockerignore]`.
+- **Docker / PM2:** `Dockerfile` uses multi-stage `node:24-alpine`, `npm ci --omit=dev`, non-root `nextjs` user, copies `.next`, `public`, `drizzle`, `scripts`, runs `node scripts/db-migrate.mjs && npm start` `[VERIFIED: Dockerfile, later updated to Node 24]`. `.dockerignore` excludes `.git`, `.next`, `node_modules`, `data`, `storage`, `.env*`, `docs`, `QUIET-PRECISION-REDESIGN-REPORT.md` `[VERIFIED: .dockerignore]`.
 - **Hostinger / VPS deploy hygiene:** Documented in `README.md` and `docs/AUDIT_REPORT.md` (`npm ci --omit=dev` on server; exclude `devDependencies`, `.git`, `.env*`, `data/`, `storage/`, `docs/`, source maps) `[VERIFIED]`. Note: if running `admin:create` on the server, `tsx` is in `devDependencies`, so either run `admin:create` via an admin-capable build/container or move/compile it `[INFERRED: package.json places tsx in devDependencies]`.
 
 ---
@@ -262,7 +267,7 @@ The full 141-file inventory (grouped by folder, with exact columns `path | type 
 9. **Add a basic automated test suite** (`package.json` has no `test` script; Playwright/Node checks currently live outside repo). *(Effort: 2–4h)* `[VERIFIED]`.
 
 ### Nice to Have
-10. **Localize `app/global-error.tsx`** (currently English-only inline HTML) and remove unused `LOGIN_CSRF_COOKIE` constant in `lib/auth/constants.ts`. *(Effort: 30m)* `[VERIFIED]`.
+10. **Localize `app/global-error.tsx`** (currently English-only inline HTML). The previously unused `LOGIN_CSRF_COOKIE` constant now backs the browser-bound login CSRF flow. *(Effort: 30m)* `[VERIFIED]`.
 11. **Multi-browser manual QA** (Safari iOS/macOS, Firefox, Edge) & **migrate `next lint` → ESLint CLI** before Next.js 16. *(Effort: 1–2h)* `[VERIFIED]`.
 12. **Implement Admin Phases 3–5** (inbox UI, replies, IMAP sync, attachment download route, `MAIL_SEND_ENABLED`, templates) if needed post-launch. *(Effort: multi-day)* `[VERIFIED]`.
 

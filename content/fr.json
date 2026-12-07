@@ -155,27 +155,27 @@
       "title": "Six étapes, un chemin maîtrisé vers la réception",
       "steps": [
         {
-          "title": "Faisabilité et conception préliminaire",
+          "title": "Faisabilité et avant-projet",
           "text": "Note de faisabilité; Hypothèses; Planning de référence."
         },
         {
-          "title": "Conception et dossiers de construction",
+          "title": "Conception détaillée",
           "text": "Registre des interfaces; Suivi des plans; Suivi des approbations."
         },
         {
-          "title": "Préparation du site",
+          "title": "Préparation des travaux",
           "text": "Plannings des lots; Liste de vérification de préparation; Planning d’inspection."
         },
         {
-          "title": "Coordination de la construction",
+          "title": "Suivi des travaux",
           "text": "Comptes rendus de réunion; Plannings mis à jour; Registre des actions."
         },
         {
-          "title": "Essais et transfert",
+          "title": "Essais et remise documentaire",
           "text": "Enregistrements d’essais; Résultats d’essais; Dossier tel que construit."
         },
         {
-          "title": "Réception par le maître d’ouvrage",
+          "title": "Appui à la réception",
           "text": "Projets de procès-verbaux de réception; Suivi de clôture."
         }
       ],
@@ -273,7 +273,7 @@
     "hero": {
       "eyebrow": "Nos expertises",
       "title": "Ingénierie, analyse et normes — sous un même toit",
-      "intro": "Trois expertises complémentaires, déployées depuis notre bureau de conception de Rabat avec la discipline de l’industrie nucléaire."
+      "intro": "Nos expertises complémentaires, déployées depuis notre bureau de conception de Rabat avec la discipline de l’industrie nucléaire."
     },
     "sections": [
       {
@@ -892,7 +892,7 @@
           "heading": "Éditeur",
           "paragraphs": [
             "ANW Engineering — [Emplacement : forme juridique, numéro d’immatriculation, adresse du siège].",
-            "Domaine : anw-engineering.com."
+            "Domaine : anwengineering.com."
           ]
         },
         {

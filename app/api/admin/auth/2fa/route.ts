@@ -1,12 +1,12 @@
-import { and, eq, isNull } from 'drizzle-orm'
+import { and, eq, inArray, isNull } from 'drizzle-orm'
 import { cookies } from 'next/headers'
 import { NextResponse } from 'next/server'
 import { audit } from '@/lib/auth/audit'
 import { checkLockout, clearLoginFailures, recordLoginAttempt } from '@/lib/auth/attempts'
-import { PENDING_2FA_COOKIE } from '@/lib/auth/constants'
+import { LOGIN_CSRF_COOKIE, PENDING_2FA_COOKIE } from '@/lib/auth/constants'
 import { decryptSecret } from '@/lib/auth/crypto'
 import { createSession } from '@/lib/auth/session'
-import { verifyTotp, hashRecoveryCode } from '@/lib/auth/totp'
+import { verifyTotp, hashRecoveryCodeCandidates } from '@/lib/auth/totp'
 import { verifyPurposeToken } from '@/lib/auth/tokens'
 import { getDb } from '@/lib/db/client'
 import { recoveryCodes, users } from '@/lib/db/schema'
@@ -63,7 +63,7 @@ export async function POST(request: Request): Promise<NextResponse> {
       .where(
         and(
           eq(recoveryCodes.userId, user.id),
-          eq(recoveryCodes.codeHash, hashRecoveryCode(code)),
+          inArray(recoveryCodes.codeHash, hashRecoveryCodeCandidates(code)),
           isNull(recoveryCodes.usedAt),
         ),
       )
@@ -87,11 +87,13 @@ export async function POST(request: Request): Promise<NextResponse> {
   }
 
   clearLoginFailures(user.email)
+  getDb().update(users).set({ lastLoginAt: new Date(), updatedAt: new Date() }).where(eq(users.id, user.id)).run()
   await createSession(user.id, {
     ipHash,
     userAgent: request.headers.get('user-agent')?.slice(0, 500) ?? null,
   })
   store.delete(PENDING_2FA_COOKIE)
+  store.delete(LOGIN_CSRF_COOKIE)
   audit({
     actorId: user.id,
     action: usedRecovery ? 'auth.login.recovery_code' : 'auth.login.success',

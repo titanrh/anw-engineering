@@ -1,5 +1,9 @@
 # Security Audit, Bug Hunt, and Polish Report
 
+> **Historical snapshot (2026-12-06).** This report predates the French
+> news/nuclear work and the SQLite/auth follow-up fixes. Do not treat its build
+> counts, dependency list, or open-risk list as current.
+
 - **Branch:** `fix/audit-polish` (branched from `feature/admin` after checkpoint `e93d4d2`)
 - **Date:** 2026-12-06
 - **Scope:** Public Next.js 15 App Router site (EN/FR/AR), `/api/contact` (Nodemailer + SQLite + private attachment storage), and `/admin` authentication/security/user/data controls.

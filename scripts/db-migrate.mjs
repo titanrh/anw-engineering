@@ -4,7 +4,7 @@
  * changes). Uses only runtime dependencies so it also works in production.
  */
 import { DatabaseSync } from 'node:sqlite'
-import { existsSync, mkdirSync, readFileSync } from 'node:fs'
+import { chmodSync, existsSync, mkdirSync, readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { drizzle, migrate } from '../lib/db/node-sqlite.mjs'
 
@@ -42,9 +42,24 @@ function databasePath() {
 }
 
 const path = databasePath()
-if (path !== ':memory:') mkdirSync(dirname(path), { recursive: true })
+if (path !== ':memory:') {
+  const directory = dirname(path)
+  mkdirSync(directory, { recursive: true, mode: 0o700 })
+  try {
+    chmodSync(directory, 0o700)
+  } catch {
+    /* Best effort on filesystems that do not expose POSIX modes. */
+  }
+}
 
 const sqlite = new DatabaseSync(path)
+if (path !== ':memory:') {
+  try {
+    chmodSync(path, 0o600)
+  } catch {
+    /* Best effort on filesystems that do not expose POSIX modes. */
+  }
+}
 sqlite.exec('PRAGMA foreign_keys = ON;')
 sqlite.exec('PRAGMA busy_timeout = 5000;')
 if (path !== ':memory:') sqlite.exec('PRAGMA journal_mode = WAL;')

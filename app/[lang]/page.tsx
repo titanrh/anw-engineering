@@ -2,8 +2,8 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { getContent } from '@/lib/content'
-import { FR_EXTERNAL_URLS, frNewsHomePreviewIds, frNewsItems } from '@/content/fr-news'
-import { frNuclearContent } from '@/content/fr-nuclear'
+import { NEWS_URLS, newsHomePreviewIds, newsItems } from '@/content/news'
+import { nuclearContent } from '@/content/nuclear'
 import { localizedPath, type Locale } from '@/lib/i18n'
 import { ExternalLink } from '@/components/ExternalLink'
 import { SectionHeader } from '@/components/SectionHeader'
@@ -16,15 +16,15 @@ export default async function HomePage({ params }: { params: Promise<{ lang: Loc
   const { lang } = await params
   const c = getContent(lang)
   const h = c.home
-  const isFr = lang === 'fr'
+  const n = nuclearContent[lang]
   const contactHref = localizedPath(lang, '/contact')
-  const previewNews = isFr
-    ? frNewsHomePreviewIds.map((id) => {
-        const item = frNewsItems.find((entry) => entry.id === id)!
-        const link = id === 'item-3' ? item.links[1] : item.links[0]
-        return { item, link }
-      })
-    : []
+  const localeNews = newsItems[lang]
+  const previewNews = newsHomePreviewIds.flatMap((id) => {
+    const item = localeNews.find((entry) => entry.id === id)
+    if (!item) return []
+    const link = id === 'item-3' ? item.links[1] : item.links[0]
+    return link ? [{ item, link }] : []
+  })
 
   return (
     <>
@@ -42,24 +42,14 @@ export default async function HomePage({ params }: { params: Promise<{ lang: Loc
         <div className="relative mx-auto w-full max-w-shell px-6 pb-20 pt-40">
           <Reveal>
             <p className="font-mono text-small uppercase text-white/60">{h.hero.eyebrow}</p>
-            <h1
-              className={
-                isFr
-                  ? 'mt-6 max-w-[22ch] text-[clamp(2rem,4.5vw,3.75rem)] font-medium leading-[1.06] tracking-[-0.03em] text-white'
-                  : 'mt-6 max-w-[16ch] text-display text-white'
-              }
-            >
+            <h1 className="mt-6 max-w-[22ch] text-[clamp(2rem,4.5vw,3.75rem)] font-medium leading-[1.06] tracking-[-0.03em] text-white">
               {h.hero.title}
             </h1>
-            {isFr ? (
-              <div className="mt-6 max-w-measure space-y-4 text-copy text-white/75">
-                {frNuclearContent.home.heroParagraphs.map((paragraph, index) => (
-                  <p key={index}>{paragraph}</p>
-                ))}
-              </div>
-            ) : (
-              <p className="mt-6 max-w-measure text-copy text-white/75">{h.hero.subtitle}</p>
-            )}
+            <div className="mt-6 max-w-measure space-y-4 text-copy text-white/75">
+              {n.home.heroParagraphs.map((paragraph, index) => (
+                <p key={index}>{paragraph}</p>
+              ))}
+            </div>
             <div className="mt-10 flex flex-wrap items-center gap-8">
               <Link
                 href={contactHref}
@@ -80,36 +70,32 @@ export default async function HomePage({ params }: { params: Promise<{ lang: Loc
         </div>
       </section>
 
-      {isFr && (
-        <section className="bg-mist">
-          <div className="mx-auto grid max-w-shell gap-8 px-6 section-pad lg:grid-cols-12">
-            <h2 className="text-h2 text-navy lg:col-span-5">{frNuclearContent.home.entrust.title}</h2>
-            <div className="space-y-5 lg:col-span-7">
-              <p className="max-w-measure text-copy text-ink">{frNuclearContent.home.entrust.p1}</p>
-              <p className="max-w-measure text-copy text-secondary">
-                <strong className="font-semibold text-navy">{frNuclearContent.home.entrust.p2Label}</strong>{' '}
-                {frNuclearContent.home.entrust.p2Body}
-              </p>
-            </div>
+      <section className="bg-mist">
+        <div className="mx-auto grid max-w-shell gap-8 px-6 section-pad lg:grid-cols-12">
+          <h2 className="text-h2 text-navy lg:col-span-5">{n.home.entrust.title}</h2>
+          <div className="space-y-5 lg:col-span-7">
+            <p className="max-w-measure text-copy text-ink">{n.home.entrust.p1}</p>
+            <p className="max-w-measure text-copy text-secondary">
+              <strong className="font-semibold text-navy">{n.home.entrust.p2Label}</strong>{' '}
+              {n.home.entrust.p2Body}
+            </p>
           </div>
-        </section>
-      )}
+        </div>
+      </section>
 
       <section className="bg-paper">
         <div className="mx-auto grid max-w-shell gap-8 px-6 section-pad lg:grid-cols-12">
           <p className="font-mono text-small uppercase text-secondary lg:col-span-3">{h.intro.eyebrow}</p>
           <div className="lg:col-span-9">
-            <p className="max-w-measure text-copy text-ink">{h.intro.text}</p>
+            <p className="max-w-measure text-copy text-ink">{n.home.aboutAdditions[0]}</p>
             <blockquote className="mt-8 max-w-measure border-s-2 border-royal ps-6 text-h3 leading-snug text-navy">
               {h.intro.quote}
             </blockquote>
-            {isFr && (
-              <div className="mt-8 max-w-measure space-y-5 text-copy text-ink">
-                {frNuclearContent.home.aboutAdditions.map((paragraph, index) => (
-                  <p key={index}>{paragraph}</p>
-                ))}
-              </div>
-            )}
+            <div className="mt-8 max-w-measure space-y-5 text-copy text-ink">
+              {n.home.aboutAdditions.slice(1).map((paragraph, index) => (
+                <p key={index}>{paragraph}</p>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -180,59 +166,6 @@ export default async function HomePage({ params }: { params: Promise<{ lang: Loc
         </div>
       </section>
 
-      {isFr && (
-        <section className="bg-paper">
-          <div className="mx-auto grid max-w-shell gap-8 px-6 section-pad lg:grid-cols-12">
-            <h2 className="text-h2 text-navy lg:col-span-5">{frNuclearContent.home.cooperation.title}</h2>
-            <div className="space-y-5 lg:col-span-7">
-              {frNuclearContent.home.cooperation.paragraphs.map((paragraph, index) => (
-                <p key={index} className="max-w-measure text-copy text-ink">
-                  {paragraph}
-                </p>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {isFr && (
-        <section className="bg-mist">
-          <div className="mx-auto max-w-shell px-6 section-pad">
-            <h2 className="text-h2 text-navy">{frNuclearContent.home.newsPreview.title}</h2>
-            <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-3">
-              {previewNews.map(({ item, link }) => (
-                <article
-                  key={item.id}
-                  className="flex flex-col justify-between border hairline bg-paper p-6"
-                >
-                  <div>
-                    <p className="font-mono text-small uppercase text-royal">{item.source}</p>
-                    <time dateTime={item.isoDate} className="mt-2 block font-mono text-small text-secondary">
-                      {item.dateLabel}
-                    </time>
-                    <p className="mt-4 text-copy text-ink">{item.body}</p>
-                  </div>
-                  <div className="mt-6 border-t hairline pt-4">
-                    <ExternalLink href={FR_EXTERNAL_URLS[link.urlKey]} lang={link.lang} className="text-copy">
-                      {link.label}
-                    </ExternalLink>
-                  </div>
-                </article>
-              ))}
-            </div>
-            <div className="mt-10">
-              <Link
-                href={localizedPath(lang, '/news')}
-                className="inline-flex h-12 items-center gap-2 rounded-sm bg-navy px-8 text-copy font-medium text-white transition-colors duration-150 hover:bg-royal"
-              >
-                {frNuclearContent.home.newsPreview.cta}
-                <ArrowRight size={16} />
-              </Link>
-            </div>
-          </div>
-        </section>
-      )}
-
       {/* ── Engagement models: rows, dedicated centre marked in royal ── */}
       <section className="bg-paper">
         <div className="mx-auto max-w-shell px-6 section-pad">
@@ -267,6 +200,60 @@ export default async function HomePage({ params }: { params: Promise<{ lang: Loc
               <ArrowRight size={16} className="rtl:-scale-x-100" />
             </Link>
           </Reveal>
+        </div>
+      </section>
+
+      <section className="bg-mist">
+        <div className="mx-auto grid max-w-shell gap-8 px-6 section-pad lg:grid-cols-12">
+          <h2 className="text-h2 text-navy lg:col-span-5">{n.home.cooperation.title}</h2>
+          <div className="space-y-5 lg:col-span-7">
+            {n.home.cooperation.paragraphs.map((paragraph, index) => (
+              <p key={index} className="max-w-measure text-copy text-ink">
+                {paragraph}
+              </p>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-paper">
+        <div className="mx-auto max-w-shell px-6 section-pad">
+          <h2 className="text-h2 text-navy">{n.home.newsPreview.title}</h2>
+          <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-3">
+            {previewNews.map(({ item, link }) => (
+              <article
+                key={item.id}
+                className="flex flex-col justify-between border hairline bg-paper p-6"
+              >
+                <div>
+                  <p className="font-mono text-small uppercase text-royal">{item.source}</p>
+                  <time dateTime={item.isoDate} className="mt-2 block font-mono text-small text-secondary">
+                    {item.dateLabel}
+                  </time>
+                  <p className="mt-4 text-copy text-ink">{item.body}</p>
+                </div>
+                <div className="mt-6 border-t hairline pt-4">
+                  <ExternalLink
+                    href={NEWS_URLS[link.urlKey]}
+                    lang={link.lang}
+                    newTabLabel={n.ui.externalLinkNewTab}
+                    className="text-copy"
+                  >
+                    {link.label}
+                  </ExternalLink>
+                </div>
+              </article>
+            ))}
+          </div>
+          <div className="mt-10">
+            <Link
+              href={localizedPath(lang, '/news')}
+              className="inline-flex h-12 items-center gap-2 rounded-sm bg-navy px-8 text-copy font-medium text-white transition-colors duration-150 hover:bg-royal"
+            >
+              {n.home.newsPreview.cta}
+              <ArrowRight size={16} className="rtl:-scale-x-100" />
+            </Link>
+          </div>
         </div>
       </section>
 

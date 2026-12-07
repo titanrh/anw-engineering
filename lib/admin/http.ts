@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 
 export function seeOther(_request: Request, path: string): NextResponse {
-  const safePath = path.startsWith('/') && !path.startsWith('//') ? path : '/admin'
+  const safePath = path.startsWith('/') && !path.startsWith('//') && !/[\r\n]/.test(path) ? path : '/admin'
   return new NextResponse(null, {
     status: 303,
     headers: {

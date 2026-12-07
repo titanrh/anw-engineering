@@ -1,6 +1,11 @@
 # ANW Engineering — Workspace Handover Summary
 
-> Paste this summary first; full details are in [docs/WORKSPACE_REPORT.md](WORKSPACE_REPORT.md) and [docs/FILE_INVENTORY.md](FILE_INVENTORY.md). Every claim is tagged `[VERIFIED]`, `[INFERRED]`, or `[UNKNOWN]`.
+> **Historical snapshot (2026-12-06).** The site now has localized nuclear/press
+> content in `content/nuclear.ts` and `content/news.ts`, `/news` exists in EN/FR/AR,
+> SQLite uses Node's built-in `node:sqlite`, and admin cookies are
+> `SameSite=Strict`. Use `README.md` and `docs/ADMIN_SETUP.md` for current operations.
+
+> Full details are in [docs/WORKSPACE_REPORT.md](WORKSPACE_REPORT.md) and [docs/FILE_INVENTORY.md](FILE_INVENTORY.md). Every claim is tagged `[VERIFIED]`, `[INFERRED]`, or `[UNKNOWN]`.
 
 ## 1. Snapshot
 
@@ -8,7 +13,7 @@
 - **Branch / HEAD:** `fix/audit-polish` at `7ea02ec` (`docs(audit): add audit, security, bug hunt, and polish report`) `[VERIFIED: git branch -a -vv]`
 - **Working tree (prior to creating handover docs):** Clean on tracked files; ignored local artifacts exist (`.config/`, `.next/`, `data/`, `node_modules/`, `storage/`, `tsconfig.tsbuildinfo`) `[VERIFIED: git status --ignored]`.
 - **Environment:** Node `v24.22.1`, npm `11.19.1`, `Microsoft Windows 11 Pro` (`10.0.26200`) `[VERIFIED]`
-- **Stack:** Next.js `15.5.29` (App Router), React `19.3.1`, TypeScript `5.9.3`, Tailwind `3.4.19`, Framer Motion `11.18.2`, Drizzle ORM `0.45.4` + `better-sqlite3` `13.2.0`, Nodemailer `10.6.3`, Argon2 `0.45.2`, `otplib` `13.6.0`, `sanitize-html` `2.18.2`, Zod `4.6.7` `[VERIFIED: npm ls --depth=0]`.
+- **Stack (historical):** Next.js `15.5.29` (App Router), React `19.3.1`, TypeScript `5.9.3`, Tailwind `3.4.19`, Framer Motion `11.18.2`, Drizzle ORM `0.45.4` + `better-sqlite3` `13.2.0`, Nodemailer `10.6.3`, Argon2 `0.45.2`, `otplib` `13.6.0`, `sanitize-html` `2.18.2`, Zod `4.6.7` `[VERIFIED: npm ls --depth=0]`.
 - **Repo / artifact sizes:** `.git` `2.45 MiB` (`457` objects); `node_modules` `522.6 MB`; `.next` `400.4 MB`; `data` `2.14 MB`; `storage` `2 B` `[VERIFIED]`.
 - **File counts outside excluded dirs (`141` total: `125` tracked, `16` ignored):** `.ts` 45, `.tsx` 44, `.json` 12, `.md` 5, `.mjs` 4, `.jpg` 4, `.sqlite*` 11, `.sql` 3, `.ttf` 2, `.svg` 2, others 8 `[VERIFIED]`.
 - **LOC (non-binary):** JSON `16,896`, TypeScript/TSX `7,663`, Markdown `576`, SQL `275`, JS/MJS `199`, CSS `173`, Other `162` (`25,944` total) `[VERIFIED]`.
@@ -36,7 +41,7 @@ Pre-import history prior to `00c7205` was squashed and cannot be reconstructed `
 ## 13. Deployment State
 
 - Standard `next build` + `next start` (`productionBrowserSourceMaps: false`, `poweredByHeader: false`) `[VERIFIED: next.config.mjs]`.
-- `Dockerfile` (multi-stage `node:22-alpine`, `npm ci --omit=dev`, non-root `nextjs` user, auto-migrates via `scripts/db-migrate.mjs`) and Hostinger/PM2 deploy steps in `README.md` + `docs/AUDIT_REPORT.md` `[VERIFIED]`.
+- `Dockerfile` (multi-stage `node:24-alpine`, `npm ci --omit=dev`, non-root `nextjs` user, copies `assets/fonts` for OpenGraph images, auto-migrates via `scripts/db-migrate.mjs`) and Hostinger/PM2 deploy steps in `README.md` + `docs/AUDIT_REPORT.md` `[VERIFIED: historical image later updated to Node 24 and assets/]`.
 - `.dockerignore` excludes `docs/`, `.env*`, `data/`, `storage/`, `.git/`, `node_modules/`, `QUIET-PRECISION-REDESIGN-REPORT.md`. On VPS/Hostinger, deploy only `.next/`, `public/`, `package*.json`, `next.config.mjs`, `drizzle/`, `scripts/db-migrate.mjs` and run `npm ci --omit=dev` (`0` audit vulns). Note: `scripts/admin-create.ts` requires `tsx` (`devDependency`) `[VERIFIED]`.
 
 ## 14. Production-Readiness Checklist
@@ -49,4 +54,4 @@ Pre-import history prior to `00c7205` was squashed and cannot be reconstructed `
 
 - **Blockers:** (1) Replace `[PLACEHOLDER]` copy in `legal.*` and placeholder logo/images (`public/logo.svg`, `public/images/*`, `MapPlaceholder`); (2) Test live Hostinger SMTP + DNS (SPF/DKIM/DMARC) + `TRUST_PROXY=1` (when `TRUST_PROXY=0`, all visitors share one `'unknown'` rate-limit bucket); (3) Clear image/font licences (`public/images/*.jpg`, `assets/fonts/Cairo-*.ttf`) and client sign-offs; (4) Set prod `SESSION_SECRET` (`>=32` chars), create owner account + 2FA, configure backups `[VERIFIED]`.
 - **Should fix:** (5) `NEXT_PUBLIC_OFFICE_ADDRESS` updates JSON-LD only while `Footer`/contact read `content/*.json` addresses; (6) Document `SMTP_SECURE` and `ADMIN_IP_ALLOWLIST` in `.env.example`; (7) Remove orphaned `public/images/hero.jpg`, outdated `QUIET-PRECISION-REDESIGN-REPORT.md`, and local test files (`storage/.../*.exe`, `data/test-migration.sqlite-*`); (8) Compile/port `scripts/admin-create.ts` so it runs without `tsx` (`devDependency`); (9) Add an automated test suite (`package.json` has no `test` script) `[VERIFIED]`.
-- **Nice to have:** Localize `app/global-error.tsx`, remove unused `LOGIN_CSRF_COOKIE` constant, run Safari/Firefox/Edge manual QA, migrate `next lint` before Next.js 16, build Admin Phases 3–5 if needed post-launch `[VERIFIED]`.
+- **Nice to have:** Localize `app/global-error.tsx`, run Safari/Firefox/Edge manual QA, migrate `next lint` before Next.js 16, build Admin Phases 3–5 if needed post-launch `[VERIFIED]`. (`LOGIN_CSRF_COOKIE` is now used by the browser-bound login CSRF flow.)

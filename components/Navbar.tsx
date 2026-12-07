@@ -89,14 +89,14 @@ export function Navbar({ content, lang }: { content: Pick<Content, 'nav'>; lang:
       )}
     >
       <nav
-        className="mx-auto flex h-16 max-w-shell items-center justify-between gap-2 px-6 min-[1240px]:gap-8"
+        className="mx-auto flex h-16 max-w-shell items-center justify-between gap-2 px-6 min-[1280px]:gap-4"
         aria-label={content.nav.mainLabel}
       >
         <Link href={localizedPath(lang, '/')} aria-label={content.nav.homeLabel} className="shrink-0 whitespace-nowrap">
           <Logo dark={!transparent} />
         </Link>
 
-        <ul className="hidden shrink-0 items-center gap-8 min-[1240px]:flex">
+        <ul className="hidden shrink-0 items-center gap-4 min-[1280px]:flex">
           {links.map((link) => (
             <li key={link.href}>
               <Link href={localizedPath(lang, link.href)} className={linkCls}>
@@ -106,14 +106,14 @@ export function Navbar({ content, lang }: { content: Pick<Content, 'nav'>; lang:
           ))}
         </ul>
 
-        <div className="hidden shrink-0 items-center gap-6 min-[1240px]:flex">
-          <div className={cn('ms-6 border-s ps-6', transparent ? 'border-white/30' : 'border-navy/15')}>
+        <div className="hidden shrink-0 items-center gap-4 min-[1280px]:flex">
+          <div className={cn('ms-4 border-s ps-4', transparent ? 'border-white/30' : 'border-navy/15')}>
             <LanguageSwitcher dark={transparent} label={content.nav.languageLabel} />
           </div>
           <Link
             href={localizedPath(lang, '/contact')}
             className={cn(
-              'inline-flex h-12 shrink-0 items-center gap-2 whitespace-nowrap rounded-sm px-6 text-copy font-medium transition-colors duration-150',
+              'inline-flex h-12 shrink-0 items-center gap-2 whitespace-nowrap rounded-sm px-4 text-copy font-medium transition-colors duration-150',
               'bg-navy text-white hover:bg-royal'
             )}
           >
@@ -122,7 +122,7 @@ export function Navbar({ content, lang }: { content: Pick<Content, 'nav'>; lang:
           </Link>
         </div>
 
-        <div className="flex shrink-0 items-center gap-1 min-[1240px]:hidden">
+        <div className="flex shrink-0 items-center gap-1 min-[1280px]:hidden">
           <LanguageSwitcher dark={transparent} label={content.nav.languageLabel} variant="compact" />
           <button
             ref={menuRef}
@@ -145,7 +145,7 @@ export function Navbar({ content, lang }: { content: Pick<Content, 'nav'>; lang:
             exit={{ opacity: 0 }}
             transition={{ duration: reduceMotion ? 0 : 0.2 }}
             ref={dialogRef}
-            className="fixed inset-0 z-50 flex flex-col bg-navy min-[1240px]:hidden"
+            className="fixed inset-0 z-50 flex flex-col bg-navy min-[1280px]:hidden"
             role="dialog"
             aria-modal="true"
             aria-label={content.nav.mobileLabel}

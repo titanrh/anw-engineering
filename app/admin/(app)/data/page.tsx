@@ -1,4 +1,5 @@
-import { desc } from 'drizzle-orm'
+import { desc, like, or } from 'drizzle-orm'
+import Link from 'next/link'
 import { requireOwnerPage } from '@/lib/auth/guard'
 import { getRetentionMonths, rowCounts } from '@/lib/admin/data'
 import { getDb } from '@/lib/db/client'
@@ -16,12 +17,15 @@ export default async function DataPage({
     threads?: string
     contacts?: string
     files?: string
+    q?: string
   }>
 }) {
   const session = await requireOwnerPage()
   const params = await searchParams
   const counts = rowCounts()
   const retention = getRetentionMonths()
+  const query = params.q?.trim().slice(0, 120) ?? ''
+  const pattern = `%${query}%`
   const rows = getDb()
     .select({
       id: contacts.id,
@@ -31,8 +35,13 @@ export default async function DataPage({
       updatedAt: contacts.updatedAt,
     })
     .from(contacts)
+    .where(
+      query
+        ? or(like(contacts.name, pattern), like(contacts.company, pattern), like(contacts.email, pattern))
+        : undefined,
+    )
     .orderBy(desc(contacts.updatedAt))
-    .limit(50)
+    .limit(100)
     .all()
 
   return (
@@ -139,6 +148,35 @@ export default async function DataPage({
         <p className="mt-2 text-sm text-secondary">
           Deletes the contact, all of their threads, submissions, messages, notes and attachment files. Type DELETE to confirm. This cannot be undone.
         </p>
+        <form method="get" action="/admin/data" className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-end">
+          <div className="min-w-0 flex-1">
+            <label htmlFor="contact-search" className="font-mono text-[11px] uppercase tracking-[0.08em] text-secondary">
+              Search contacts
+            </label>
+            <input
+              id="contact-search"
+              name="q"
+              type="search"
+              defaultValue={query}
+              maxLength={120}
+              placeholder="Name, company or email"
+              className="mt-1 w-full rounded-sm border border-hairline px-3 py-2"
+            />
+          </div>
+          <div className="flex gap-2">
+            <button type="submit" className="rounded-sm border border-hairline px-4 py-2 text-sm font-medium hover:border-navy">
+              Search
+            </button>
+            {query ? (
+              <Link href="/admin/data" className="inline-flex items-center rounded-sm px-3 py-2 text-sm text-secondary hover:text-navy">
+                Clear
+              </Link>
+            ) : null}
+          </div>
+        </form>
+        <p className="mt-3 text-xs text-secondary">
+          {query ? `Showing up to 100 contacts matching “${query}”.` : 'Showing the 100 most recently updated contacts.'}
+        </p>
         <form method="post" action="/api/admin/data" className="mt-4 grid gap-3 md:grid-cols-[1fr_180px_auto] md:items-end">
           <input type="hidden" name="_csrf" value={session.csrfSecret} />
           <input type="hidden" name="action" value="delete-contact" />
@@ -191,7 +229,9 @@ export default async function DataPage({
             </table>
           </div>
         ) : (
-          <p className="mt-4 text-sm text-secondary">No contacts stored.</p>
+          <p className="mt-4 text-sm text-secondary">
+            {query ? 'No contacts match that search.' : 'No contacts stored.'}
+          </p>
         )}
       </Card>
 

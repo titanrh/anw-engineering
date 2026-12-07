@@ -1,12 +1,12 @@
 import type { Metadata } from 'next'
-import { notFound } from 'next/navigation'
-import { FR_EXTERNAL_URLS, frNewsItems } from '@/content/fr-news'
-import { frNuclearContent } from '@/content/fr-nuclear'
-import { siteConfig } from '@/lib/site'
+import { NEWS_URLS, newsItems } from '@/content/news'
+import { nuclearContent } from '@/content/nuclear'
+import { isLocale, locales, type Locale } from '@/lib/i18n'
+import { localizedPageMetadata } from '@/lib/metadata'
 import { ExternalLink } from '@/components/ExternalLink'
 
 export function generateStaticParams() {
-  return [{ lang: 'fr' }]
+  return locales.map((lang) => ({ lang }))
 }
 
 export async function generateMetadata({
@@ -14,52 +14,34 @@ export async function generateMetadata({
 }: {
   params: Promise<{ lang: string }>
 }): Promise<Metadata> {
-  const { lang } = await params
-  if (lang !== 'fr') notFound()
+  const { lang: requestedLang } = await params
+  const lang: Locale = isLocale(requestedLang) ? requestedLang : 'en'
+  const newsPage = nuclearContent[lang].newsPage
 
-  const url = `${siteConfig.url}/fr/news`
-  const title = frNuclearContent.newsPage.title
-  const description = frNuclearContent.newsPage.description
-
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: url,
-    },
-    openGraph: {
-      type: 'website',
-      url,
-      siteName: siteConfig.name,
-      title: `${title} | ${siteConfig.name}`,
-      description,
-      images: [{ url: '/fr/opengraph-image', width: 1200, height: 630, alt: siteConfig.name }],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: `${title} | ${siteConfig.name}`,
-      description,
-      images: ['/fr/opengraph-image'],
-    },
-  }
+  return localizedPageMetadata(lang, '/news', () => ({
+    title: newsPage.title,
+    description: newsPage.description,
+  }))
 }
 
 export default async function NewsPage({ params }: { params: Promise<{ lang: string }> }) {
-  const { lang } = await params
-  if (lang !== 'fr') notFound()
+  const { lang: requestedLang } = await params
+  const lang: Locale = isLocale(requestedLang) ? requestedLang : 'en'
+  const n = nuclearContent[lang]
+  const items = newsItems[lang]
 
   return (
     <>
       <section className="border-b hairline bg-paper">
         <div className="mx-auto max-w-shell px-6 pb-16 pt-40 lg:pb-20">
-          <h1 className="text-display text-navy">{frNuclearContent.newsPage.title}</h1>
+          <h1 className="text-display text-navy">{n.newsPage.title}</h1>
         </div>
       </section>
 
       <section className="bg-paper">
         <div className="mx-auto max-w-shell px-6 section-pad">
           <ol className="border-t hairline">
-            {frNewsItems.map((item) => (
+            {items.map((item) => (
               <li key={item.id} className="grid gap-6 border-b hairline py-10 lg:grid-cols-12">
                 <div className="lg:col-span-4">
                   <p className="font-mono text-small uppercase text-royal">{item.source}</p>
@@ -72,7 +54,12 @@ export default async function NewsPage({ params }: { params: Promise<{ lang: str
                   <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
                     {item.links.map((link) => (
                       <li key={link.label}>
-                        <ExternalLink href={FR_EXTERNAL_URLS[link.urlKey]} lang={link.lang} className="text-copy">
+                        <ExternalLink
+                          href={NEWS_URLS[link.urlKey]}
+                          lang={link.lang}
+                          newTabLabel={n.ui.externalLinkNewTab}
+                          className="text-copy"
+                        >
                           {link.label}
                         </ExternalLink>
                       </li>

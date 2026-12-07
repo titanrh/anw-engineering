@@ -1,8 +1,9 @@
 import type { Metadata } from 'next'
+import { cookies } from 'next/headers'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
+import { LOGIN_CSRF_COOKIE } from '@/lib/auth/constants'
 import { getSession } from '@/lib/auth/session'
-import { randomToken, signPurposeToken } from '@/lib/auth/tokens'
 import { Notice } from '@/components/admin/ui'
 
 export const metadata: Metadata = { title: 'Sign in' }
@@ -21,7 +22,7 @@ export default async function LoginPage({
 }) {
   if (await getSession()) redirect('/admin')
   const params = await searchParams
-  const csrf = signPurposeToken('login-csrf', randomToken(12), 10 * 60 * 1000)
+  const csrf = (await cookies()).get(LOGIN_CSRF_COOKIE)?.value ?? ''
 
   return (
     <main className="mx-auto flex min-h-screen max-w-md flex-col justify-center px-6 py-16">

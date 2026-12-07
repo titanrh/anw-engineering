@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { getContent } from '@/lib/content'
-import { frNuclearContent } from '@/content/fr-nuclear'
+import { nuclearContent } from '@/content/nuclear'
 import type { Locale } from '@/lib/i18n'
 import { localizedPageMetadata } from '@/lib/metadata'
 import { PageHero } from '@/components/PageHero'
@@ -16,13 +16,11 @@ export default async function HowWeWorkPage({ params }: { params: Promise<{ lang
   const { lang } = await params
   const c = getContent(lang)
   const w = c.howWeWork
-  const stages =
-    lang === 'fr'
-      ? w.stages.map((stage, i) => ({
-          ...stage,
-          ...(frNuclearContent.howWeWorkAdditions[i] ?? {}),
-        }))
-      : w.stages
+  const additions = nuclearContent[lang].howWeWorkAdditions
+  const stages = w.stages.map((stage, i) => ({
+    ...stage,
+    ...(additions[i] ?? {}),
+  }))
 
   return (
     <>

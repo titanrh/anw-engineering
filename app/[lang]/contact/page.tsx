@@ -82,7 +82,7 @@ export default async function ContactPage({ params }: { params: Promise<{ lang: 
                       ) : row.href ? (
                         <a
                           href={row.href}
-                          {...(row.href.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})}
+                          {...(row.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                           {...(row.href.startsWith('mailto:') ? { dir: 'ltr' } : {})}
                           className="link-slide font-medium text-royal"
                         >

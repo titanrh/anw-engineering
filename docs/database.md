@@ -1,8 +1,9 @@
 # Admin database
 
-The admin data layer uses **Drizzle ORM** with **better-sqlite3** by default.
-The schema is written to stay portable to **MySQL 8** (Hostinger offers MySQL
-on some plans) without changing application logic.
+The admin data layer uses **Drizzle ORM** with Node's built-in `node:sqlite`
+through a small synchronous adapter (`lib/db/node-sqlite.mjs`). Node 22.13+ or
+24 is required. The schema is written to stay portable to **MySQL 8**
+(Hostinger offers MySQL on some plans) without changing application logic.
 
 ## Commands
 
@@ -13,8 +14,10 @@ npm run db:studio     # inspect data locally
 ```
 
 `db:migrate` uses `scripts/db-migrate.mjs` (runtime dependencies only) so it
-works on a Node host without the dev toolchain. It loads `.env.local` then
-`.env`, and defaults to `file:./data/anw.sqlite`.
+works on a Node host without the dev toolchain. It imports
+`lib/db/node-sqlite.mjs`, so a manual deployment must include that file too.
+It loads `.env.local` then `.env`, and defaults to `file:./data/anw.sqlite`.
+Migrations are explicit: `npm run build` does not touch the database.
 
 ## Storage layout
 
@@ -41,7 +44,8 @@ files stay consistent.
 ## Switching to MySQL
 
 1. Install a MySQL driver and adapter, e.g.
-   `npm install mysql2` and use `drizzle-orm/mysql2`.
+   `npm install mysql2` and use `drizzle-orm/mysql2`; replace the
+   `node:sqlite` adapter in `lib/db/client.ts` behind `DATABASE_DRIVER`.
 2. Create `lib/db/schema.mysql.ts` mirroring `lib/db/schema.ts` with
    `mysqlTable`, `mysqlEnum`, `varchar`, `datetime`/`bigint`, and `json`.
    Keep column names and nullability identical.
@@ -58,7 +62,8 @@ files stay consistent.
    ```
 
 4. Generalise `lib/db/client.ts` behind a `DATABASE_DRIVER=sqlite|mysql`
-   switch, keeping the same `getDb()` contract for queries.
+   switch, keeping the same `getDb()` contract for queries. The SQLite path
+   currently uses Node's `DatabaseSync`.
 5. Generate and apply MySQL migrations:
 
    ```bash
@@ -75,14 +80,14 @@ No application query should need changes if the portable rules above are kept.
 
 | Area | Tables |
 |---|---|
-| Identity | `users`, `sessions` |
+| Identity | `users`, `sessions`, `login_attempts`, `recovery_codes` |
 | Contacts | `contacts`, `tags`, `contact_tags`, `thread_tags` |
 | Inbox | `threads`, `submissions`, `messages`, `attachments`, `notes` |
 | Workflow | `reminders`, `templates`, `settings` |
 | Audit | `activity_log` |
 
-Later phases add `drafts`, `outbox`, `recovery_codes`, `login_attempts`,
-`user_preferences`, `saved_views` and `events` as those features land.
+Later phases add `drafts`, `outbox`, `user_preferences`, `saved_views` and
+`events` as those features land.
 
 ## Retention and deletion
 

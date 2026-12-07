@@ -7,7 +7,13 @@ import { getServerSecret } from './auth/secret'
  */
 export function hashIp(ip: string | null | undefined): string | null {
   if (!ip || ip === 'unknown') return null
-  return createHmac('sha256', getServerSecret()).update(ip).digest('hex')
+  try {
+    return createHmac('sha256', getServerSecret()).update(ip).digest('hex')
+  } catch {
+    /* Public submissions should still persist if an admin secret is missing;
+       the deployment checklist still requires SESSION_SECRET in production. */
+    return null
+  }
 }
 
 /** Header/user-agent values: strip CR/LF (header injection) and cap length. */

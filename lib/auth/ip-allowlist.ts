@@ -37,7 +37,7 @@ function matchesEntry(ip: string, entry: string): boolean {
 }
 
 export function adminAllowlist(): string[] {
-  const raw = process.env.ADMIN_ALLOWED_IPS ?? process.env.ADMIN_IP_ALLOWLIST ?? ''
+  const raw = process.env.ADMIN_ALLOWED_IPS?.trim() || process.env.ADMIN_IP_ALLOWLIST?.trim() || ''
   return raw
     .split(/[\s,]+/)
     .map((entry) => entry.trim())

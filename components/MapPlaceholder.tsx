@@ -24,7 +24,7 @@ export function MapPlaceholder({ label }: { label: string }) {
         <a
           href={mapUrl}
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
           className="block transition-opacity duration-150 hover:opacity-95"
         >
           {preview}

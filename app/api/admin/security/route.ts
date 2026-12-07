@@ -115,7 +115,9 @@ async function disableTotp(request: Request, session: SessionContext, form: Form
   const passwordOk = await verifyPassword(user.passwordHash, formText(form, 'password', 200))
   const secret = decryptSecret(user.totpSecret)
   const verification = secret ? verifyTotp(secret, formText(form, 'code', 20)) : null
-  if (!passwordOk || !verification) return seeOther(request, '/admin/security?error=totp-disable')
+  if (!passwordOk || !verification || verification.timeStep <= (user.totpLastStep ?? 0)) {
+    return seeOther(request, '/admin/security?error=totp-disable')
+  }
 
   db.transaction(() => {
     db.update(users)
@@ -135,10 +137,16 @@ async function regenerateRecovery(request: Request, session: SessionContext, for
   if (!user || !user.totpEnabled || !secret) return seeOther(request, '/admin/security?error=totp-state')
 
   const verification = verifyTotp(secret, formText(form, 'code', 20))
-  if (!verification) return seeOther(request, '/admin/security?error=totp-invalid')
+  if (!verification || verification.timeStep <= (user.totpLastStep ?? 0)) {
+    return seeOther(request, '/admin/security?error=totp-invalid')
+  }
 
   const codes = createRecoveryCodes()
   db.transaction(() => {
+    db.update(users)
+      .set({ totpLastStep: verification.timeStep, updatedAt: new Date() })
+      .where(eq(users.id, user.id))
+      .run()
     db.delete(recoveryCodes).where(eq(recoveryCodes.userId, user.id)).run()
     for (const code of codes) {
       db.insert(recoveryCodes).values({ userId: user.id, codeHash: hashRecoveryCode(code) }).run()
