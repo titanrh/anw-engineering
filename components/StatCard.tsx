@@ -2,8 +2,8 @@ import { Counter } from './Counter'
 import { Reveal } from './Reveal'
 
 /**
- * Borderless stat: huge regular-weight numeral, mono caption underneath.
- * The hairline above the row is drawn by the parent.
+ * Figure: a wide Cherenkov-lit numeral that counts up, its unit set smaller
+ * beside it, and the caption underneath. A short glowing rule draws in above.
  */
 export function StatCard({
   value,
@@ -16,14 +16,20 @@ export function StatCard({
   label: string
   delay?: number
 }) {
+  const unit = suffix.trim()
   return (
-    <Reveal delay={delay}>
-      <div>
-        <p className="text-display font-normal leading-none tracking-tight text-navy">
-          <Counter value={value} suffix={suffix} />
-        </p>
-        <p className="mt-4 max-w-[32ch] font-mono text-small uppercase text-secondary">{label}</p>
-      </div>
+    <Reveal delay={delay} className="relative border-t border-line pt-8">
+      <span
+        aria-hidden
+        className="draw-line absolute start-0 top-[-1px] h-px w-20 bg-gradient-to-r from-ion to-glow rtl:bg-gradient-to-l"
+      />
+      <p className="flex items-baseline gap-3 font-display leading-none">
+        <span className="wider text-cherenkov text-[clamp(3.5rem,7.5vw,6.5rem)] font-semibold tracking-[-0.045em]">
+          <Counter value={value} />
+        </span>
+        {unit && <span className="wide text-h3 font-medium text-fg-muted">{unit}</span>}
+      </p>
+      <p className="mt-6 max-w-[30ch] text-copy text-fg-muted">{label}</p>
     </Reveal>
   )
 }

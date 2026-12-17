@@ -65,6 +65,10 @@
     },
     "linkedin": "LinkedIn — Anwar Ouazzani-Chahdi"
   },
+  "motion": {
+    "pause": "Mettre les animations en pause",
+    "play": "Relancer les animations"
+  },
   "home": {
     "hero": {
       "eyebrow": "L’ingénierie au service des projets nucléaires et industriels",

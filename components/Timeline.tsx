@@ -1,9 +1,8 @@
 'use client'
 
-import { useRef, useState } from 'react'
-import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion'
-import { cn } from '@/lib/utils'
-import { Reveal } from './Reveal'
+import { useRef, useState, type KeyboardEvent } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
+import { cn, pad2 } from '@/lib/utils'
 
 export type TimelineStep = {
   title: string
@@ -16,56 +15,9 @@ export type TimelineStep = {
 }
 
 /**
- * Preview variant (home): a clean horizontal hairline with small solid
- * dots; the line fills as you scroll. Labels sit below each dot.
- * On mobile it becomes a vertical hairline with dots.
- */
-export function TimelinePreview({ steps, ariaLabel }: { steps: TimelineStep[]; ariaLabel: string }) {
-  const ref = useRef<HTMLDivElement>(null)
-  const reduceMotion = useReducedMotion()
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.85', 'end 0.45'] })
-  const scaleX = useSpring(scrollYProgress, { stiffness: 60, damping: 20 })
-
-  return (
-    <div ref={ref} className="relative">
-      {/* Desktop: horizontal hairline + fill */}
-      <div className="absolute inset-x-0 top-[5px] hidden h-px bg-navy/15 lg:block" aria-hidden />
-      <motion.div
-        style={{ scaleX: reduceMotion ? 1 : scaleX }}
-        className="absolute inset-x-0 top-[5px] hidden h-px origin-left bg-royal rtl:origin-right lg:block"
-        aria-hidden
-      />
-      <ol className="hidden grid-cols-6 gap-6 lg:grid" aria-label={ariaLabel}>
-        {steps.map((step, i) => (
-          <Reveal as="li" key={step.title} delay={i * 0.06}>
-            <span className="block h-[11px] w-[11px] rounded-full bg-navy" aria-hidden />
-            <p className="mt-4 font-mono text-small text-royal">{String(i + 1).padStart(2, '0')}</p>
-            <h3 className="mt-2 text-copy font-medium leading-snug text-navy">{step.title}</h3>
-          </Reveal>
-        ))}
-      </ol>
-
-      {/* Mobile: vertical hairline + dots */}
-      <ol className="relative space-y-8 border-s hairline ps-8 lg:hidden" aria-label={ariaLabel}>
-        {steps.map((step, i) => (
-          <Reveal as="li" key={step.title} delay={i * 0.05} className="relative">
-            <span
-              className="absolute -start-[37px] top-1.5 h-[11px] w-[11px] rounded-full bg-navy"
-              aria-hidden
-            />
-            <p className="font-mono text-small text-royal">{String(i + 1).padStart(2, '0')}</p>
-            <h3 className="mt-1 text-copy font-medium leading-snug text-navy">{step.title}</h3>
-          </Reveal>
-        ))}
-      </ol>
-    </div>
-  )
-}
-
-/**
- * Interactive variant (How we work): clickable dots on a hairline;
- * the selected stage's detail appears below in a two-column layout.
- * Fully keyboard accessible (real buttons).
+ * How we work: a rail of six stage buttons. The rail fills up to the
+ * selected stage and the stage's detail slides in below. Real buttons;
+ * left/right arrows (mirrored in Arabic), Home and End move between stages.
  */
 export function TimelineInteractive({
   steps,
@@ -75,68 +27,123 @@ export function TimelineInteractive({
   labels: { stages: string; stage: string; deliverables: string }
 }) {
   const [active, setActive] = useState(0)
+  const buttons = useRef<(HTMLButtonElement | null)[]>([])
   const step = steps[active]
+  const last = steps.length - 1
+  const fill = last > 0 ? active / last : 1
+
+  function select(index: number) {
+    const next = Math.max(0, Math.min(last, index))
+    setActive(next)
+    buttons.current[next]?.focus()
+  }
+
+  function onKeyDown(event: KeyboardEvent<HTMLOListElement>) {
+    const rtl = document.documentElement.dir === 'rtl'
+    const forward = rtl ? 'ArrowLeft' : 'ArrowRight'
+    const back = rtl ? 'ArrowRight' : 'ArrowLeft'
+    if (event.key === forward) select(active + 1)
+    else if (event.key === back) select(active - 1)
+    else if (event.key === 'Home') select(0)
+    else if (event.key === 'End') select(last)
+    else return
+    event.preventDefault()
+  }
 
   return (
     <div>
       <div className="relative">
-        <span className="absolute inset-x-0 top-[5px] h-px bg-navy/15" aria-hidden />
-        <ol className="relative flex justify-between" aria-label={labels.stages}>
-          {steps.map((s, i) => (
-            <li key={s.title} className="relative">
-              <button
-                type="button"
-                onClick={() => setActive(i)}
-                aria-current={i === active ? 'step' : undefined}
-                aria-label={`${i + 1}. ${s.title}`}
-                className={cn(
-                  'relative block h-[11px] w-[11px] rounded-full transition-colors duration-150',
-                  'after:absolute after:-inset-[17px] after:content-[""]',
-                  i === active ? 'bg-royal' : 'bg-navy/40 hover:bg-navy'
-                )}
-              />
-              <span
-                className={cn(
-                  'mt-3 hidden font-mono text-small sm:block',
-                  i === active ? 'text-royal' : 'text-secondary'
-                )}
-              >
-                {String(i + 1).padStart(2, '0')}
-              </span>
-            </li>
-          ))}
+        <span aria-hidden className="absolute inset-x-0 top-[9px] h-px bg-line" />
+        <span
+          aria-hidden
+          className="absolute inset-x-0 top-[9px] h-px origin-left bg-gradient-to-r from-glow to-ion transition-transform duration-700 ease-out rtl:origin-right rtl:bg-gradient-to-l"
+          style={{ transform: `scaleX(${fill})` }}
+        />
+        <ol className="relative grid grid-cols-6 gap-2" aria-label={labels.stages} onKeyDown={onKeyDown}>
+          {steps.map((s, i) => {
+            const state = i === active ? 'active' : i < active ? 'done' : 'todo'
+            return (
+              <li key={s.title} className="min-w-0">
+                <button
+                  ref={(el) => {
+                    buttons.current[i] = el
+                  }}
+                  type="button"
+                  onClick={() => setActive(i)}
+                  aria-current={i === active ? 'step' : undefined}
+                  className="group flex min-h-[44px] w-full flex-col items-start gap-4 text-start"
+                >
+                  <span
+                    aria-hidden
+                    className={cn(
+                      'relative grid h-[19px] w-[19px] place-items-center rounded-full border transition-all duration-500',
+                      state === 'active' && 'border-ion bg-ion shadow-node',
+                      state === 'done' && 'border-glow bg-glow',
+                      state === 'todo' && 'border-fg/30 bg-surface group-hover:border-fg/70'
+                    )}
+                  />
+                  <span aria-hidden className="hidden font-mono text-micro text-fg-muted sm:block">{pad2(i + 1)}</span>
+                  <span
+                    className={cn(
+                      'hidden text-small font-medium leading-snug transition-colors md:block',
+                      i === active ? 'text-fg' : 'text-fg-muted group-hover:text-fg'
+                    )}
+                  >
+                    {s.title}
+                  </span>
+                  <span className="sr-only md:hidden">{`${i + 1}. ${s.title}`}</span>
+                </button>
+              </li>
+            )
+          })}
         </ol>
       </div>
 
-      <div key={active} className="mt-10 grid gap-8 border-t hairline pt-10 lg:grid-cols-12">
-        <div className="lg:col-span-7">
-          <p className="font-mono text-small uppercase text-royal">
-            {labels.stage} {String(active + 1).padStart(2, '0')}
-          </p>
-          <h2 className="mt-3 text-h3 text-navy">{step.title}</h2>
-          <p className="mt-4 max-w-measure text-copy text-secondary">{step.text}</p>
-          {step.role && <p className="mt-4 max-w-measure text-copy text-ink">{step.role}</p>}
-          {step.deliverablesLabel && step.deliverablesList && (
-            <p className="mt-4 max-w-measure text-copy text-ink">
-              <strong className="font-semibold text-navy">{step.deliverablesLabel}</strong>{' '}
-              {step.deliverablesList}
-            </p>
-          )}
-          {step.note && <p className="mt-3 max-w-measure text-copy text-secondary">{step.note}</p>}
-        </div>
-        {step.deliverables && step.deliverables.length > 0 && (
-          <div className="lg:col-span-5">
-            <p className="font-mono text-small uppercase text-secondary">{labels.deliverables}</p>
-            <ul className="mt-4 space-y-2.5">
-              {step.deliverables.map((d) => (
-                <li key={d} className="flex items-baseline gap-3 text-copy text-ink">
-                  <span className="h-1.5 w-1.5 shrink-0 translate-y-[-2px] rounded-full bg-royal" aria-hidden />
-                  {d}
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
+      <div className="mt-12 border-t border-line pt-12">
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={active}
+            initial={{ opacity: 0, y: 24, filter: 'blur(6px)' }}
+            animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+            exit={{ opacity: 0, y: -12, filter: 'blur(4px)' }}
+            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+            className="grid gap-10 lg:grid-cols-12"
+          >
+            <div className="relative lg:col-span-7">
+              <p className="font-mono text-small text-accent">
+                {labels.stage} {pad2(active + 1)} / {pad2(steps.length)}
+              </p>
+              <h2 className="mt-4 font-display wide text-h2 text-fg">{step.title}</h2>
+              <p className="mt-6 max-w-measure text-lead text-fg-body">{step.text}</p>
+              {step.role && <p className="mt-5 max-w-measure text-copy text-fg-body">{step.role}</p>}
+              {step.deliverablesLabel && step.deliverablesList && (
+                <p className="mt-5 max-w-measure text-copy text-fg-muted">
+                  <strong className="font-semibold text-fg">{step.deliverablesLabel}</strong> {step.deliverablesList}
+                </p>
+              )}
+              {step.note && <p className="mt-4 max-w-measure text-copy text-fg-muted">{step.note}</p>}
+            </div>
+            {step.deliverables && step.deliverables.length > 0 && (
+              <div className="panel p-7 lg:col-span-5 lg:p-9">
+                <p className="text-small font-medium text-fg-muted">{labels.deliverables}</p>
+                <ul className="mt-6 space-y-4">
+                  {step.deliverables.map((d, i) => (
+                    <motion.li
+                      key={d}
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.15 + i * 0.06, duration: 0.4 }}
+                      className="flex items-baseline gap-3 text-copy text-fg-body"
+                    >
+                      <span aria-hidden className="h-1.5 w-1.5 shrink-0 translate-y-[-2px] rounded-full bg-ion shadow-[0_0_8px_rgba(127,231,255,0.9)]" />
+                      {d}
+                    </motion.li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </motion.div>
+        </AnimatePresence>
       </div>
     </div>
   )

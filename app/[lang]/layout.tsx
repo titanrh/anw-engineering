@@ -5,17 +5,24 @@ import { getContent } from '@/lib/content'
 import { isConfiguredEmail, isSecureExternalUrl, siteConfig } from '@/lib/site'
 import { Navbar } from '@/components/Navbar'
 import { Footer } from '@/components/Footer'
+import { MotionRoot } from '@/components/motion/MotionRoot'
+import { RevealObserver } from '@/components/motion/RevealObserver'
+import { PointerEffects } from '@/components/motion/PointerEffects'
+import { ScrollProgress } from '@/components/motion/ScrollProgress'
+import { motionBootScript } from '@/components/motion/motion-pref'
 import '../globals.css'
 
 /* Self-hosted variable fonts (Fontsource) — served from our own origin,
    no build-time network dependency. Families are wired to the
    --font-sans / --font-mono tokens in globals.css. */
+import '@fontsource-variable/archivo/wdth.css'
 import '@fontsource-variable/inter-tight'
 import '@fontsource-variable/jetbrains-mono'
 import '@fontsource-variable/noto-sans-arabic'
 
 export const viewport: Viewport = {
-  themeColor: '#0A1F4B',
+  themeColor: '#040915',
+  colorScheme: 'dark',
 }
 
 export function generateStaticParams() {
@@ -141,30 +148,38 @@ export default async function LangLayout({
     .replace(/\u2029/g, '\\u2029')
 
   return (
-    <html lang={lang} dir={dirFor(lang)}>
-      <body>
+    /* suppressHydrationWarning: motionBootScript may set data-motion on <html> before React hydrates. */
+    <html lang={lang} dir={dirFor(lang)} suppressHydrationWarning>
+      <body className="site tone-dark">
+        <script dangerouslySetInnerHTML={{ __html: motionBootScript }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString }} />
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-[60] focus:rounded-sm focus:bg-navy focus:px-4 focus:py-2 focus:font-medium focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[80] focus:rounded-full focus:bg-glow focus:px-5 focus:py-3 focus:font-semibold focus:text-void"
         >
           {content.nav.skip}
         </a>
-        <Navbar content={{ nav: content.nav }} lang={lang} />
-        <main id="main">{children}</main>
-        <Footer
-          content={{
-            nav: content.nav,
-            footer: content.footer,
-            home: { ctaBand: content.home.ctaBand },
-            legal: {
-              privacy: { hero: { title: content.legal.privacy.hero.title } },
-              legalNotice: { hero: { title: content.legal.legalNotice.hero.title } },
-              cookies: { hero: { title: content.legal.cookies.hero.title } },
-            },
-          }}
-          lang={lang}
-        />
+        <MotionRoot>
+          <ScrollProgress />
+          <Navbar content={{ nav: content.nav }} lang={lang} />
+          <main id="main">{children}</main>
+          <Footer
+            content={{
+              nav: content.nav,
+              footer: content.footer,
+              motion: content.motion,
+              home: { ctaBand: content.home.ctaBand },
+              legal: {
+                privacy: { hero: { title: content.legal.privacy.hero.title } },
+                legalNotice: { hero: { title: content.legal.legalNotice.hero.title } },
+                cookies: { hero: { title: content.legal.cookies.hero.title } },
+              },
+            }}
+            lang={lang}
+          />
+        </MotionRoot>
+        <RevealObserver />
+        <PointerEffects />
       </body>
     </html>
   )

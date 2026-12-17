@@ -2,56 +2,168 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ── Font tokens (self-hosted variable fonts, see [lang]/layout.tsx) ── */
+/* ══════════════════════════════════════════════════════════════════════
+   ANW Engineering — "Reactor Hall"
+   Dark reactor-pool sections lit by Cherenkov blue; light "drawing sheets"
+   slide over them for reading. Tones below drive the theme-aware Tailwind
+   colours (fg, accent, surface, line). Values are "R G B" triplets so
+   Tailwind opacity modifiers work; scripts/test-contrast.mjs checks them.
+   ══════════════════════════════════════════════════════════════════════ */
+
 :root {
   --font-sans: 'Inter Tight Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: var(--font-sans);
   --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
   --navy: #0a1f4b;
   --royal: #1a3a8a;
+  --glow: #4f8bff;
+  --ion: #7fe7ff;
+  --gold: #c9a24b;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --header-h: 72px;
+
+  /* Default tone = light (admin and any un-toned surface). */
+  --surface: 255 255 255;
+  --surface-raised: 243 245 250;
+  --fg: 10 31 75;
+  --fg-body: 27 34 51;
+  --fg-muted: 72 82 104;
+  --fg-subtle: 120 130 150;
+  --accent: 26 58 138;
+  --accent-contrast: 255 255 255;
+  --danger: 179 38 30;
+  --line: rgba(10, 31, 75, 0.12);
 }
 
-/* ── Arabic: one family for body and mono labels; no tracking ──────── */
+/* Public site typography (admin keeps Inter Tight). */
+.site {
+  --font-sans: 'Archivo Variable', 'Inter Tight Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Archivo Variable', 'Inter Tight Variable', system-ui, sans-serif;
+}
+
+/* ── Tones ───────────────────────────────────────────────────────────── */
+.tone-dark {
+  --surface: 4 9 21;
+  --surface-raised: 11 22 48;
+  --fg: 244 247 255;
+  --fg-body: 214 223 242;
+  --fg-muted: 160 174 206;
+  --fg-subtle: 108 124 160;
+  --accent: 110 160 255;
+  --accent-contrast: 4 9 21;
+  --danger: 255 138 128;
+  --line: rgba(150, 180, 255, 0.14);
+  background-color: rgb(var(--surface));
+  color: rgb(var(--fg-body));
+  color-scheme: dark;
+}
+
+.tone-abyss {
+  --surface: 7 20 48;
+  --surface-raised: 14 31 68;
+  --fg: 244 247 255;
+  --fg-body: 214 223 242;
+  --fg-muted: 160 174 206;
+  --fg-subtle: 112 130 168;
+  --accent: 110 160 255;
+  --accent-contrast: 4 9 21;
+  --danger: 255 138 128;
+  --line: rgba(150, 180, 255, 0.16);
+  background-color: rgb(var(--surface));
+  color: rgb(var(--fg-body));
+  color-scheme: dark;
+}
+
+.tone-light {
+  --surface: 255 255 255;
+  --surface-raised: 243 245 250;
+  --fg: 10 31 75;
+  --fg-body: 27 34 51;
+  --fg-muted: 72 82 104;
+  --fg-subtle: 120 130 150;
+  --accent: 26 58 138;
+  --accent-contrast: 255 255 255;
+  --danger: 179 38 30;
+  --line: rgba(10, 31, 75, 0.12);
+  background-color: rgb(var(--surface));
+  color: rgb(var(--fg-body));
+  color-scheme: light;
+}
+
+.tone-mist {
+  --surface: 238 243 255;
+  --surface-raised: 255 255 255;
+  --fg: 10 31 75;
+  --fg-body: 27 34 51;
+  --fg-muted: 72 82 104;
+  --fg-subtle: 120 130 150;
+  --accent: 26 58 138;
+  --accent-contrast: 255 255 255;
+  --danger: 179 38 30;
+  --line: rgba(10, 31, 75, 0.13);
+  background-color: rgb(var(--surface));
+  color: rgb(var(--fg-body));
+  color-scheme: light;
+}
+
+/* ── Arabic: one family; no tracking, no forced case ─────────────────── */
 html[lang='ar'] {
   --font-sans: 'Noto Sans Arabic Variable', 'Inter Tight Variable', system-ui, sans-serif;
   --font-mono: 'Noto Sans Arabic Variable', ui-monospace, monospace;
 }
 
+html[lang='ar'] .site {
+  --font-sans: 'Noto Sans Arabic Variable', 'Archivo Variable', system-ui, sans-serif;
+  --font-display: 'Noto Sans Arabic Variable', 'Archivo Variable', system-ui, sans-serif;
+  --font-mono: 'Noto Sans Arabic Variable', ui-monospace, monospace;
+}
+
 html[lang='ar'] body {
-  line-height: 1.75;
+  line-height: 1.8;
 }
 
 html[lang='ar'] h1,
 html[lang='ar'] h2,
-html[lang='ar'] h3 {
+html[lang='ar'] h3,
+html[lang='ar'] .text-mega,
+html[lang='ar'] .text-display {
   letter-spacing: normal;
-  line-height: 1.3;
+  line-height: 1.35;
 }
 
 /* Arabic is cursive: letter-spacing breaks joins, uppercase is meaningless. */
 html[lang='ar'] .font-mono,
 html[lang='ar'] .text-small,
+html[lang='ar'] .text-micro,
 html[lang='ar'] .uppercase {
   letter-spacing: normal;
   text-transform: none;
 }
 
-/* ── Base ─────────────────────────────────────────────────────────── */
+/* ── Base ─────────────────────────────────────────────────────────────── */
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 88px; /* anchor offset under the sticky navbar */
+  scroll-padding-top: 96px;
   scrollbar-width: thin;
-  scrollbar-color: rgba(10, 31, 75, 0.25) transparent;
+  scrollbar-color: rgba(79, 139, 255, 0.35) transparent;
 }
 
 body {
   @apply bg-paper font-sans text-ink antialiased;
-  font-size: 1.125rem;
-  line-height: 1.6;
+  font-size: 1.0625rem;
+  line-height: 1.65;
   text-rendering: optimizeLegibility;
 }
 
-h1, h2, h3 {
+.site main {
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3 {
   text-wrap: balance;
+  overflow-wrap: break-word;
 }
 
 p {
@@ -59,81 +171,575 @@ p {
 }
 
 ::selection {
-  background: var(--royal);
-  color: #ffffff;
+  background: var(--glow);
+  color: #040915;
 }
 
-/* Visible focus: 2px royal ring, offset — on every interactive element. */
 :focus-visible {
-  outline: 2px solid var(--royal);
+  outline: 2px solid rgb(var(--accent));
   outline-offset: 3px;
 }
 
-/* Quiet scrollbar. */
 ::-webkit-scrollbar {
   width: 10px;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(10, 31, 75, 0.25);
+  background: rgba(79, 139, 255, 0.35);
   border-radius: 5px;
 }
 ::-webkit-scrollbar-track {
   background: transparent;
 }
 
-/* ── Section rhythm: 72px mobile / 120px desktop, 8px scale ────────── */
-.section-pad {
-  padding-block: 72px;
-}
-@media (min-width: 1024px) {
-  .section-pad {
-    padding-block: 120px;
+@layer utilities {
+  /* Width axis (Archivo). Ignored by fonts without one. */
+  .wide {
+    font-stretch: 112%;
+  }
+  .wider {
+    font-stretch: 125%;
+  }
+  .narrow {
+    font-stretch: 88%;
+  }
+  html[lang='ar'] .wide,
+  html[lang='ar'] .wider,
+  html[lang='ar'] .narrow {
+    font-stretch: 100%;
   }
 }
 
-/* ── Hairline ─────────────────────────────────────────────────────── */
-.hairline {
-  border-color: rgba(10, 31, 75, 0.12);
+/* ── Layout rhythm ────────────────────────────────────────────────────── */
+.section-pad {
+  padding-block: 88px;
+}
+@media (min-width: 1024px) {
+  .section-pad {
+    padding-block: 136px;
+  }
 }
 
-/* ── Link underline slide-in (150–200ms) ──────────────────────────── */
+
+/* Blueprint grid texture (dark tones). */
+.grid-bp {
+  background-image:
+    linear-gradient(rgba(127, 170, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(127, 170, 255, 0.07) 1px, transparent 1px);
+  background-size: 64px 64px;
+  background-position: -1px -1px;
+}
+
+.grid-bp-fade {
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 70% 30%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse 80% 70% at 70% 30%, #000 20%, transparent 75%);
+}
+
+/* Film grain (inline SVG noise; CSP allows data: images). */
+.grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.06;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Cherenkov glow pool behind a section's content. */
+.glow-pool {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(79, 139, 255, 0.32), rgba(127, 231, 255, 0.08) 45%, transparent 70%);
+  filter: blur(20px);
+}
+
+/* Gradient text for figures and the closing statement. */
+.text-cherenkov {
+  background: linear-gradient(100deg, #ffffff 0%, #bcd3ff 35%, #7fe7ff 70%, #4f8bff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(var(--accent) / 0.55);
+}
+.tone-light .text-outline,
+.tone-mist .text-outline {
+  -webkit-text-stroke: 1.5px rgb(var(--accent) / 0.85);
+}
+
+[data-tilt] {
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transform-style: preserve-3d;
+}
+
+/* ── Components (in Tailwind's components layer so utilities can override) ── */
+@layer components {
+/* Light "drawing sheet" sliding over the previous (dark) section. */
+.sheet {
+  position: relative;
+  z-index: 1;
+  margin-top: -2.25rem;
+  border-radius: 2.25rem 2.25rem 0 0;
+  box-shadow: 0 -1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* ── Eyebrow: sentence case with a drawn leader line ─────────────────── */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: rgb(var(--fg-muted));
+}
+.eyebrow::before {
+  content: '';
+  width: 2rem;
+  height: 1px;
+  flex-shrink: 0;
+  background: linear-gradient(90deg, rgb(var(--accent)), transparent);
+  transform-origin: left;
+  transition: transform 1.1s var(--ease-out) calc(var(--reveal-delay, 0ms) + 150ms);
+}
+[dir='rtl'] .eyebrow::before {
+  background: linear-gradient(270deg, rgb(var(--accent)), transparent);
+  transform-origin: right;
+}
+
+/* ── Links ────────────────────────────────────────────────────────────── */
 .link-slide {
   background-image: linear-gradient(currentColor, currentColor);
   background-size: 0% 1px;
   background-repeat: no-repeat;
   background-position: 0 100%;
-  transition: background-size 180ms ease-out;
+  transition: background-size 260ms var(--ease-out), color 160ms ease;
   padding-bottom: 2px;
 }
-.link-slide:hover {
+.link-slide:hover,
+.link-slide:focus-visible {
   background-size: 100% 1px;
 }
-
-/* RTL: the underline slides in from the right. */
 [dir='rtl'] .link-slide {
   background-position: 100% 100%;
 }
 
-/* ── Hero scrim: keeps white headline legible over the SMR image ──── */
+/* ── Buttons ──────────────────────────────────────────────────────────── */
+.btn {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  min-height: 3.25rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  border-radius: 9999px;
+  padding-inline: 1.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition:
+    transform 400ms var(--ease-out),
+    background-color 200ms ease,
+    color 200ms ease,
+    box-shadow 300ms ease,
+    border-color 200ms ease;
+  transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0);
+}
+.btn-primary {
+  background: rgb(var(--accent));
+  color: rgb(var(--accent-contrast));
+  box-shadow: 0 0 0 0 rgba(79, 139, 255, 0);
+}
+.btn-primary:hover {
+  box-shadow: 0 10px 40px -10px rgba(79, 139, 255, 0.65), 0 0 0 1px rgba(127, 231, 255, 0.5);
+}
+.tone-light .btn-primary:hover,
+.tone-mist .btn-primary:hover {
+  background: var(--navy);
+  box-shadow: 0 12px 32px -14px rgba(10, 31, 75, 0.55);
+}
+/* Disabled (e.g. while a form sends): no glow, no lean. Also matches :hover
+   so it outranks `.tone-light .btn-primary:hover`. */
+.btn:disabled,
+.btn:disabled:hover {
+  cursor: wait;
+  opacity: 0.7;
+  box-shadow: none;
+  transform: none;
+}
+.btn-primary:disabled:hover {
+  background: rgb(var(--accent));
+}
+.btn-ghost {
+  border: 1px solid var(--line);
+  color: rgb(var(--fg));
+  background: rgb(var(--fg) / 0.02);
+}
+.btn-ghost:hover {
+  border-color: rgb(var(--accent) / 0.6);
+  background: rgb(var(--accent) / 0.08);
+}
+.btn-sm {
+  min-height: 2.75rem;
+  padding-inline: 1.25rem;
+  font-size: 0.9375rem;
+}
+.btn-arrow {
+  display: grid;
+  width: 1.75rem;
+  height: 1.75rem;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: rgb(var(--accent-contrast) / 0.14);
+  margin-inline-end: -0.75rem;
+}
+.btn-arrow svg {
+  transition: transform 420ms var(--ease-out);
+}
+.btn:hover .btn-arrow svg {
+  animation: arrow-loop 520ms var(--ease-out);
+}
+[dir='rtl'] .btn-arrow svg {
+  transform: scaleX(-1);
+}
+[dir='rtl'] .btn:hover .btn-arrow svg {
+  animation-name: arrow-loop-rtl;
+}
+/* ── Panels with a pointer-following light (set by PointerEffects) ──── */
+.panel {
+  position: relative;
+  isolation: isolate;
+  border-radius: 1.25rem;
+  border: 1px solid var(--line);
+  background: rgb(var(--surface-raised) / 0.6);
+  transition: border-color 300ms ease, transform 500ms var(--ease-out), background-color 300ms ease;
+}
+.panel[data-spotlight]::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 400ms ease;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgb(var(--accent) / 0.16),
+    transparent 60%
+  );
+}
+.panel[data-spotlight]:hover::before {
+  opacity: 1;
+}
+.panel[data-spotlight]:hover {
+  border-color: rgb(var(--accent) / 0.45);
+}
+/* ── Header ──────────────────────────────────────────────────────────── */
+.glass {
+  background: rgba(7, 16, 38, 0.72);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
+}
+
+}
+
+@keyframes arrow-loop {
+  0% { transform: translateX(0); }
+  45% { transform: translateX(140%); }
+  46% { transform: translateX(-140%); }
+  100% { transform: translateX(0); }
+}
+@keyframes arrow-loop-rtl {
+  0% { transform: scaleX(-1) translateX(0); }
+  45% { transform: scaleX(-1) translateX(140%); }
+  46% { transform: scaleX(-1) translateX(-140%); }
+  100% { transform: scaleX(-1) translateX(0); }
+}
+
+
+/* ── Scroll reveals ───────────────────────────────────────────────────
+   Hidden only once RevealObserver has marked the page ready (after
+   hydration), so server HTML is always fully visible. */
+[data-reveal] {
+  transition:
+    opacity 0.9s var(--ease-out),
+    transform 1s var(--ease-out),
+    filter 0.9s var(--ease-out),
+    clip-path 1.2s var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+[data-reveal-ready] [data-reveal]:not([data-revealed]) {
+  opacity: 0;
+}
+[data-reveal-ready] [data-reveal='up']:not([data-revealed]) {
+  transform: translate3d(0, 32px, 0);
+}
+[data-reveal-ready] [data-reveal='blur']:not([data-revealed]) {
+  filter: blur(10px);
+  transform: translate3d(0, 16px, 0);
+}
+[data-reveal-ready] [data-reveal='scale']:not([data-revealed]) {
+  transform: scale(0.94);
+}
+[data-reveal-ready] [data-reveal='clip']:not([data-revealed]) {
+  opacity: 1;
+  clip-path: inset(0 0 100% 0);
+}
+[data-reveal='clip'] {
+  clip-path: inset(0 0 0 0);
+}
+[data-reveal-ready] [data-reveal='kinetic']:not([data-revealed]) {
+  opacity: 1;
+}
+[data-reveal-ready] [data-reveal]:not([data-revealed]) .eyebrow::before,
+[data-reveal-ready] .eyebrow[data-reveal]:not([data-revealed])::before {
+  transform: scaleX(0);
+}
+
+/* Kinetic headline: words rise out of a mask. */
+.kw {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-block: 0.08em 0.12em;
+  margin-block: -0.08em -0.12em;
+  padding-inline-end: 0.04em;
+}
+.kw-i {
+  display: inline-block;
+  transform-origin: 0 100%;
+  transition: transform 1.05s var(--ease-out);
+  transition-delay: calc(var(--reveal-delay, 0ms) + var(--i, 0) * 55ms);
+}
+[data-reveal-ready] [data-reveal='kinetic']:not([data-revealed]) .kw-i {
+  transform: translate3d(0, 110%, 0) rotate(4deg);
+}
+/* Above-the-fold variant: plays on load, no JS needed. */
+.kinetic-load .kw-i {
+  animation: kw-rise 1.05s var(--ease-out) both;
+  animation-delay: calc(var(--load-delay, 120ms) + var(--i, 0) * 60ms);
+}
+@keyframes kw-rise {
+  from { transform: translate3d(0, 110%, 0) rotate(4deg); }
+  to { transform: translate3d(0, 0, 0) rotate(0deg); }
+}
+.load-in {
+  animation: fade-up 1s var(--ease-out) both;
+  animation-delay: var(--load-delay, 0ms);
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+/* Lines that draw themselves like a plotter when revealed. */
+.draw-line {
+  transform-origin: left;
+  transition: transform 1.4s var(--ease-out) var(--reveal-delay, 0ms);
+}
+[dir='rtl'] .draw-line {
+  transform-origin: right;
+}
+[data-reveal-ready] [data-reveal]:not([data-revealed]) .draw-line {
+  transform: scaleX(0);
+}
+
+/* ── Blueprint drawing (BlueprintMark) ────────────────────────────────── */
+.bp-stroke {
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  animation: bp-draw 2.6s var(--ease-out) var(--bp-d, 0ms) forwards;
+}
+.bp-fade {
+  animation: fade-in 1.6s ease 300ms both;
+}
+.bp-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spin-slow 160s linear infinite;
+}
+@keyframes bp-draw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Cooperation arc ──────────────────────────────────────────────────── */
+.arc-pulse {
+  stroke-dasharray: 0.16 0.84;
+  animation: arc-travel 3.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+.arc-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: arc-ring 2.6s var(--ease-out) infinite;
+}
+@keyframes arc-travel {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes arc-ring {
+  0% { transform: scale(0.6); opacity: 0.8; }
+  100% { transform: scale(3); opacity: 0; }
+}
+
+/* ── Form fields: an accent underline draws in from the start on focus ─ */
+.field:not(select) {
+  background-image: linear-gradient(rgb(var(--accent)), rgb(var(--accent)));
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  background-size: 0% 2px;
+  transition: background-size 500ms var(--ease-out), border-color 200ms ease;
+}
+[dir='rtl'] .field:not(select) {
+  background-position: right bottom;
+}
+.field:not(select):focus {
+  background-size: 100% 2px;
+}
+.field-wrap label {
+  transition: color 200ms ease;
+}
+.field-wrap:focus-within label {
+  color: rgb(var(--accent));
+}
+
+/* ── Flow diagram conductors: a pulse of light runs along each hand-off ── */
+.flow-link {
+  overflow: hidden;
+  background: rgb(var(--fg) / 0.16);
+}
+.flow-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent, #7fe7ff, transparent);
+  animation: flow-y 1.8s linear infinite;
+}
+@media (min-width: 1024px) {
+  .flow-link::after {
+    background: linear-gradient(90deg, transparent, #7fe7ff, transparent);
+    animation-name: flow-x;
+  }
+  [dir='rtl'] .flow-link::after { animation-name: flow-x-rtl; }
+}
+@keyframes flow-y { from { transform: translateY(-100%); } to { transform: translateY(100%); } }
+@keyframes flow-x { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+@keyframes flow-x-rtl { from { transform: translateX(100%); } to { transform: translateX(-100%); } }
+
+/* ── Marquee (tools) ──────────────────────────────────────────────────── */
+.marquee {
+  display: flex;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+.marquee-track {
+  display: flex;
+  flex-shrink: 0;
+  min-width: 100%;
+  align-items: center;
+  justify-content: space-around;
+  gap: 3rem;
+  padding-inline-end: 3rem;
+  animation: marquee var(--marquee-duration, 38s) linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+[dir='rtl'] .marquee-track {
+  animation-name: marquee-rtl;
+}
+@keyframes marquee {
+  to { transform: translateX(-100%); }
+}
+@keyframes marquee-rtl {
+  to { transform: translateX(100%); }
+}
+
+/* ── Page transition curtain (client navigations only) ────────────────── */
+.page-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  background: linear-gradient(180deg, #071430, #040915);
+  transform-origin: top;
+  animation: curtain-up 760ms var(--ease-out) both;
+}
+.page-curtain::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--ion), var(--glow), transparent);
+}
+@keyframes curtain-up {
+  from { transform: scaleY(1); }
+  to { transform: scaleY(0); }
+}
+
+/* ── Footer wordmark: outlined, floods with Cherenkov light on hover ──── */
+.footer-wordmark p {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(150, 180, 255, 0.28);
+  background: linear-gradient(100deg, #7fe7ff, #4f8bff 40%, #c9a24b 80%) no-repeat;
+  background-size: 0% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  transition: background-size 1.6s var(--ease-out), -webkit-text-stroke-color 0.6s ease;
+}
+.footer-wordmark:hover p {
+  background-size: 100% 100%;
+  -webkit-text-stroke-color: transparent;
+}
+[dir='rtl'] .footer-wordmark p {
+  background-position: 100% 0;
+}
+
+/* ── Hero scrim: keeps the headline legible over the photo ───────────── */
 .hero-scrim {
   background:
-    linear-gradient(to right, rgba(10, 31, 75, 0.97) 0%, rgba(10, 31, 75, 0.82) 48%, rgba(10, 31, 75, 0.32) 100%),
-    linear-gradient(to top, rgba(10, 31, 75, 0.9) 0%, rgba(10, 31, 75, 0) 55%);
+    linear-gradient(90deg, #040915 0%, rgba(4, 9, 21, 0.92) 38%, rgba(4, 9, 21, 0.55) 70%, rgba(4, 9, 21, 0.75) 100%),
+    linear-gradient(0deg, #040915 0%, rgba(4, 9, 21, 0) 45%);
 }
-
-/* RTL: the headline sits on the right, so the scrim darkens from there. */
 [dir='rtl'] .hero-scrim {
   background:
-    linear-gradient(to left, rgba(10, 31, 75, 0.97) 0%, rgba(10, 31, 75, 0.82) 48%, rgba(10, 31, 75, 0.32) 100%),
-    linear-gradient(to top, rgba(10, 31, 75, 0.9) 0%, rgba(10, 31, 75, 0) 55%);
+    linear-gradient(270deg, #040915 0%, rgba(4, 9, 21, 0.92) 38%, rgba(4, 9, 21, 0.55) 70%, rgba(4, 9, 21, 0.75) 100%),
+    linear-gradient(0deg, #040915 0%, rgba(4, 9, 21, 0) 45%);
 }
 
-/* ── Duotone treatment for the (single) image per inner page ──────── */
 .duotone {
   filter: grayscale(1) brightness(0.9) contrast(1.05);
 }
 
-/* ── Reduced motion: disable everything ───────────────────────────── */
+/* ── Motion off: user preference or the on-page "Pause motion" control ── */
+/* Only looping animations pause; one-shot entrances still complete. */
+[data-motion='paused'] [data-loop],
+[data-motion='paused'] [data-loop]::before,
+[data-motion='paused'] [data-loop]::after,
+[data-motion='paused'] .marquee-track {
+  animation-play-state: paused !important;
+}
+
+[data-magnetic]:not(.btn) {
+  transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0);
+  transition: transform 400ms var(--ease-out);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -144,17 +750,52 @@ p {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+  [data-reveal-ready] [data-reveal]:not([data-revealed]),
+  [data-reveal-ready] [data-reveal]:not([data-revealed]) .kw-i {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    clip-path: none !important;
+  }
+  .marquee-track {
+    animation: none;
+  }
+  .marquee-track[aria-hidden='true'] {
+    display: none;
+  }
+  .marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .marquee-track:first-child {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    row-gap: 1rem;
+  }
+  .page-curtain {
+    display: none;
   }
 }
 
-/* ── Print: expertise & governance pages print cleanly ────────────── */
+/* ── Print ────────────────────────────────────────────────────────────── */
 @media print {
-  header, body > footer, .no-print {
+  header,
+  body > footer,
+  .no-print,
+  .page-curtain {
     display: none !important;
   }
-  body {
-    background: #ffffff;
+  body,
+  .tone-dark,
+  .tone-abyss {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .text-cherenkov {
     color: #000000;
+    -webkit-text-fill-color: #000000;
   }
   a {
     color: #000000;
@@ -163,7 +804,8 @@ p {
   table {
     border-collapse: collapse;
   }
-  th, td {
+  th,
+  td {
     border-bottom: 1px solid #999999;
   }
   section {

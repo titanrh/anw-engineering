@@ -12,12 +12,14 @@ import { cn } from '@/lib/utils'
 import type { Content } from '@/lib/content'
 
 /**
- * Navbar: transparent over a dark hero, solid white with a hairline after
- * scroll. Wordmark left, links, EN / FR, one filled navy button.
- * Mobile: full-screen sheet with large type, Escape to close.
+ * Header. Transparent over every (dark) hero; after scrolling it condenses
+ * into a floating glass bar, hides while you read downward and returns as
+ * soon as you scroll up or tab into it. A light pill slides between links to
+ * mark the current section. Mobile: full-screen sheet with a focus trap.
  */
 export function Navbar({ content, lang }: { content: Pick<Content, 'nav'>; lang: Locale }) {
   const [scrolled, setScrolled] = useState(false)
+  const [hidden, setHidden] = useState(false)
   const [open, setOpen] = useState(false)
   const reduceMotion = useReducedMotion()
   const pathname = usePathname()
@@ -25,9 +27,17 @@ export function Navbar({ content, lang }: { content: Pick<Content, 'nav'>; lang:
   const menuRef = useRef<HTMLButtonElement>(null)
   const dialogRef = useRef<HTMLDivElement>(null)
 
-  /* Derive the home hero state from the route so SSR and hydration agree. */
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40)
+    let lastY = window.scrollY
+    const onScroll = () => {
+      const y = window.scrollY
+      setScrolled(y > 40)
+      const delta = y - lastY
+      if (Math.abs(delta) > 6) {
+        setHidden(delta > 0 && y > 480)
+        lastY = y
+      }
+    }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
@@ -35,6 +45,7 @@ export function Navbar({ content, lang }: { content: Pick<Content, 'nav'>; lang:
 
   useEffect(() => {
     setOpen(false)
+    setHidden(false)
   }, [pathname])
 
   useEffect(() => {
@@ -72,85 +83,112 @@ export function Navbar({ content, lang }: { content: Pick<Content, 'nav'>; lang:
     return () => window.removeEventListener('keydown', onKey)
   }, [open])
 
-  const transparent = pathname === localizedPath(lang, '/') && !scrolled
   /* Home ("/") is served by the logo — keep the bar to content links. */
   const links = content.nav.links.filter((l) => l.href !== '/')
+  const isActive = (href: string) => {
+    const full = localizedPath(lang, href)
+    return pathname === full || pathname.startsWith(`${full}/`)
+  }
 
-  const linkCls = cn(
-    'link-slide flex min-h-[44px] items-center whitespace-nowrap text-[15px] font-medium transition-colors duration-150',
-    transparent ? 'text-white/85 hover:text-white' : 'text-ink hover:text-navy'
-  )
+  /* The menu grows from the menu button, which sits at the end edge. */
+  const origin = lang === 'ar' ? '3rem 2.5rem' : 'calc(100% - 3rem) 2.5rem'
 
   return (
+    <>
     <header
+      onFocusCapture={() => setHidden(false)}
       className={cn(
-        'fixed inset-x-0 top-0 z-50 transition-colors duration-200',
-        transparent ? 'bg-transparent' : 'border-b hairline bg-paper'
+        'fixed inset-x-0 top-0 z-50 px-3 pt-3 transition-transform duration-500 ease-out',
+        hidden && !open ? '-translate-y-[130%]' : 'translate-y-0'
       )}
     >
       <nav
-        className="mx-auto flex h-16 max-w-shell items-center justify-between gap-2 px-6 min-[1280px]:gap-4"
         aria-label={content.nav.mainLabel}
+        className={cn(
+          'mx-auto flex h-16 items-center justify-between gap-3 rounded-full border transition-[max-width,background-color,border-color,box-shadow,padding] duration-500 ease-out',
+          scrolled
+            ? 'glass max-w-[1240px] border-white/10 pe-2 ps-4 shadow-[0_24px_60px_-32px_rgba(79,139,255,0.55)]'
+            : 'max-w-shell border-transparent px-3'
+        )}
       >
-        <Link href={localizedPath(lang, '/')} aria-label={content.nav.homeLabel} className="shrink-0 whitespace-nowrap">
-          <Logo dark={!transparent} />
+        <Link
+          href={localizedPath(lang, '/')}
+          aria-label={content.nav.homeLabel}
+          className="group shrink-0 whitespace-nowrap rounded-full"
+        >
+          <Logo />
         </Link>
 
-        <ul className="hidden shrink-0 items-center gap-4 min-[1280px]:flex">
-          {links.map((link) => (
-            <li key={link.href}>
-              <Link href={localizedPath(lang, link.href)} className={linkCls}>
-                {link.label}
-              </Link>
-            </li>
-          ))}
+        <ul className="hidden shrink-0 items-center gap-1 min-[1280px]:flex">
+          {links.map((link) => {
+            const active = isActive(link.href)
+            return (
+              <li key={link.href} className="relative">
+                <Link
+                  href={localizedPath(lang, link.href)}
+                  aria-current={active ? 'page' : undefined}
+                  className={cn(
+                    'relative isolate flex h-10 items-center whitespace-nowrap rounded-full px-3.5 text-[0.9375rem] font-medium transition-colors duration-200',
+                    active ? 'text-fg' : 'text-fg-muted hover:text-fg'
+                  )}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="nav-active"
+                      aria-hidden
+                      className="absolute inset-0 -z-10 rounded-full bg-white/[0.09] ring-1 ring-inset ring-white/10"
+                      transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                    />
+                  )}
+                  {link.label}
+                </Link>
+              </li>
+            )
+          })}
         </ul>
 
-        <div className="hidden shrink-0 items-center gap-4 min-[1280px]:flex">
-          <div className={cn('ms-4 border-s ps-4', transparent ? 'border-white/30' : 'border-navy/15')}>
-            <LanguageSwitcher dark={transparent} label={content.nav.languageLabel} />
-          </div>
-          <Link
-            href={localizedPath(lang, '/contact')}
-            className={cn(
-              'inline-flex h-12 shrink-0 items-center gap-2 whitespace-nowrap rounded-sm px-4 text-copy font-medium transition-colors duration-150',
-              'bg-navy text-white hover:bg-royal'
-            )}
-          >
-            {content.nav.cta}
-            <ArrowRight size={16} className="rtl:-scale-x-100" />
+        <div className="hidden shrink-0 items-center gap-3 min-[1280px]:flex">
+          <LanguageSwitcher label={content.nav.languageLabel} />
+          <Link href={localizedPath(lang, '/contact')} className="btn btn-primary btn-sm" data-magnetic="">
+            <span>{content.nav.cta}</span>
+            <span className="btn-arrow" aria-hidden>
+              <ArrowRight size={14} strokeWidth={2.25} />
+            </span>
           </Link>
         </div>
 
-        <div className="flex shrink-0 items-center gap-1 min-[1280px]:hidden">
-          <LanguageSwitcher dark={transparent} label={content.nav.languageLabel} variant="compact" />
+        <div className="flex shrink-0 items-center gap-2 min-[1280px]:hidden">
+          <LanguageSwitcher label={content.nav.languageLabel} variant="compact" />
           <button
             ref={menuRef}
             type="button"
             onClick={() => setOpen(true)}
             aria-label={content.nav.menuLabel}
             aria-expanded={open}
-            className={cn('flex h-11 w-11 shrink-0 items-center justify-center', transparent ? 'text-white' : 'text-navy')}
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-fg text-void transition-transform duration-300 hover:scale-105"
           >
-            <Menu size={24} />
+            <Menu size={20} />
           </button>
         </div>
       </nav>
+    </header>
 
       <AnimatePresence>
         {open && (
           <motion.div
-            initial={reduceMotion ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: reduceMotion ? 0 : 0.2 }}
+            initial={reduceMotion ? false : { clipPath: `circle(0% at ${origin})` }}
+            animate={{ clipPath: `circle(150% at ${origin})` }}
+            exit={{ clipPath: `circle(0% at ${origin})` }}
+            transition={{ duration: reduceMotion ? 0 : 0.6, ease: [0.22, 1, 0.36, 1] }}
             ref={dialogRef}
-            className="fixed inset-0 z-50 flex flex-col bg-navy min-[1280px]:hidden"
+            className="tone-dark fixed inset-0 z-[55] flex flex-col overflow-y-auto min-[1280px]:hidden"
             role="dialog"
             aria-modal="true"
             aria-label={content.nav.mobileLabel}
           >
-            <div className="flex h-16 items-center justify-between px-6">
+            <div aria-hidden className="grid-bp grid-bp-fade pointer-events-none absolute inset-0" />
+            <div aria-hidden className="glow-pool pointer-events-none -bottom-40 -start-40 h-[30rem] w-[30rem]" />
+            <div className="relative flex h-[5.5rem] items-center justify-between px-6">
               <Logo />
               <button
                 ref={closeRef}
@@ -160,44 +198,47 @@ export function Navbar({ content, lang }: { content: Pick<Content, 'nav'>; lang:
                   menuRef.current?.focus()
                 }}
                 aria-label={content.nav.closeLabel}
-                className="flex h-11 w-11 items-center justify-center text-white"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-line text-fg"
               >
-                <X size={26} />
+                <X size={22} />
               </button>
             </div>
-            <nav className="flex flex-1 flex-col justify-center px-8" aria-label={content.nav.mobileLabel}>
+            <nav className="relative flex flex-1 flex-col justify-center px-6 pb-10" aria-label={content.nav.mobileLabel}>
               <ul>
                 {links.map((link, i) => (
                   <motion.li
                     key={link.href}
-                    initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+                    initial={reduceMotion ? false : { opacity: 0, y: 24 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: reduceMotion ? 0 : 0.04 * i, duration: reduceMotion ? 0 : 0.3 }}
-                    className="border-b border-white/15"
+                    transition={{ delay: reduceMotion ? 0 : 0.12 + 0.05 * i, duration: reduceMotion ? 0 : 0.5, ease: [0.22, 1, 0.36, 1] }}
+                    className="border-b border-line"
                   >
                     <Link
                       href={localizedPath(lang, link.href)}
-                      className="flex min-h-[56px] items-center text-h3 font-medium tracking-tight text-white transition-colors hover:text-white/70"
+                      aria-current={isActive(link.href) ? 'page' : undefined}
+                      className={cn(
+                        'flex min-h-[60px] items-center font-display wide text-[clamp(1.5rem,6.5vw,2.25rem)] font-semibold tracking-[-0.02em] transition-colors',
+                        isActive(link.href) ? 'text-accent' : 'text-fg hover:text-accent'
+                      )}
                     >
                       {link.label}
                     </Link>
                   </motion.li>
                 ))}
               </ul>
-              <div className="mt-10 flex items-center justify-between">
-                <LanguageSwitcher dark label={content.nav.languageLabel} />
-                <Link
-                  href={localizedPath(lang, '/contact')}
-                  className="inline-flex h-12 items-center gap-2 rounded-sm bg-white px-6 font-medium text-navy"
-                >
-                  {content.nav.cta}
-                  <ArrowRight size={16} className="rtl:-scale-x-100" />
+              <div className="mt-10 flex flex-wrap items-center justify-between gap-6">
+                <LanguageSwitcher label={content.nav.languageLabel} />
+                <Link href={localizedPath(lang, '/contact')} className="btn btn-primary">
+                  <span>{content.nav.cta}</span>
+                  <span className="btn-arrow" aria-hidden>
+                    <ArrowRight size={15} strokeWidth={2.25} />
+                  </span>
                 </Link>
               </div>
             </nav>
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </>
   )
 }

@@ -65,6 +65,10 @@
     },
     "linkedin": "LinkedIn — Anwar Ouazzani-Chahdi"
   },
+  "motion": {
+    "pause": "Pause animations",
+    "play": "Play animations"
+  },
   "home": {
     "hero": {
       "eyebrow": "Engineering for nuclear and industrial projects",

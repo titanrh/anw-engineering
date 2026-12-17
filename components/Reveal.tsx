@@ -1,33 +1,39 @@
-'use client'
+import type { CSSProperties, ReactNode } from 'react'
 
-import { motion, useReducedMotion } from 'framer-motion'
-import type { ReactNode } from 'react'
+export type RevealVariant = 'up' | 'fade' | 'blur' | 'scale' | 'clip'
+type RevealTag = 'div' | 'li' | 'section' | 'article' | 'aside' | 'figure' | 'p' | 'span' | 'header'
 
 /**
- * Scroll reveal: fade up 12px, once. No loops, no float, no parallax.
- * Disabled entirely under prefers-reduced-motion.
+ * Scroll reveal. A server component: it only marks the element with
+ * `data-reveal`; the client RevealObserver adds `data-revealed` when it comes
+ * into view. Styles hide the element only after the observer has marked the
+ * page ready, so server HTML (no JS, crawlers) is always fully visible.
+ * `delay` is in seconds.
  */
 export function Reveal({
   children,
   delay = 0,
   className,
   as = 'div',
+  variant = 'up',
+  style,
+  id,
 }: {
   children: ReactNode
   delay?: number
   className?: string
-  as?: 'div' | 'li'
+  as?: RevealTag
+  variant?: RevealVariant
+  style?: CSSProperties
+  id?: string
 }) {
-  const reduce = useReducedMotion()
-  const Tag = as === 'li' ? motion.li : motion.div
+  const Tag = as
   return (
     <Tag
+      id={id}
+      data-reveal={variant}
       className={className}
-      // Keep server-rendered content visible; motion only adds a small offset.
-      initial={{ opacity: 1, y: reduce ? 0 : 12 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: reduce ? 0 : 0.5, delay: reduce ? 0 : delay, ease: [0.22, 1, 0.36, 1] }}
+      style={{ ...style, ['--reveal-delay' as string]: `${Math.round(delay * 1000)}ms` } as CSSProperties}
     >
       {children}
     </Tag>

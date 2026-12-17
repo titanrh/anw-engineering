@@ -1,11 +1,11 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
-import { ArrowRight } from 'lucide-react'
 import { getContent } from '@/lib/content'
 import { localizedPath, type Locale } from '@/lib/i18n'
 import { localizedPageMetadata } from '@/lib/metadata'
 import { PageHero } from '@/components/PageHero'
 import { Reveal } from '@/components/Reveal'
+import { Section } from '@/components/ui/Section'
+import { ButtonLink } from '@/components/ui/ButtonLink'
 import { cn } from '@/lib/utils'
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
@@ -20,52 +20,46 @@ export default async function EngagementModelsPage({ params }: { params: Promise
 
   return (
     <>
-      <PageHero index="01" eyebrow={m.hero.eyebrow} title={m.hero.title} intro={m.hero.intro} />
+      <PageHero eyebrow={m.hero.eyebrow} title={m.hero.title} intro={m.hero.intro} />
 
-      <section className="bg-paper">
-        <div className="mx-auto max-w-shell px-6 section-pad">
-          <ol className="border-t hairline">
-            {m.models.map((model, i) => (
-              <Reveal
-                as="li"
-                key={model.title}
-                delay={i * 0.05}
+      <Section tone="light" sheet>
+        <ul className="space-y-5">
+          {m.models.map((model, i) => (
+            <Reveal as="li" key={model.title} delay={i * 0.06}>
+              <article
+                data-spotlight=""
                 className={cn(
-                  'group grid gap-3 border-b hairline py-10 transition-transform duration-150 hover:translate-x-1 rtl:hover:-translate-x-1 sm:grid-cols-12 sm:gap-6',
-                  model.featured && 'border-s-2 border-s-royal ps-6 sm:ps-8'
+                  'panel grid gap-6 p-8 sm:p-10 lg:grid-cols-12 lg:gap-10',
+                  model.featured && 'border-accent/40 shadow-[0_30px_80px_-40px_rgba(26,58,138,0.55)]'
                 )}
               >
-                <span className="font-mono text-small text-royal sm:col-span-1">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                <div className="sm:col-span-6">
-                  <h2 className="text-h3 text-navy">{model.title}</h2>
+                {model.featured && (
+                  <span aria-hidden className="absolute inset-x-10 top-0 h-[2px] rounded-full bg-gradient-to-r from-gold via-glow to-ion" />
+                )}
+                <div className="lg:col-span-5">
                   {'badge' in model && model.badge && (
-                    <p className="mt-2 font-mono text-small uppercase text-royal">{model.badge}</p>
+                    <p className="mb-5 inline-flex rounded-full bg-gold/15 px-3 py-1 text-micro text-gold-ink">{model.badge}</p>
                   )}
-                  <p className="mt-3 font-mono text-small uppercase text-secondary">{model.bestFor}</p>
+                  <h2 className="font-display wide text-h3 text-fg">{model.title}</h2>
+                  <p className="mt-3 text-small font-medium text-accent">{model.bestFor}</p>
                 </div>
-                <div className="sm:col-span-5">
-                  <p className="max-w-measure text-copy text-secondary">{model.text}</p>
+                <div className="lg:col-span-7">
+                  <p className="max-w-measure text-copy text-fg-body">{model.text}</p>
                   {model.featured && (
-                    <Link
-                      href={localizedPath(lang, '/engagement-models/dedicated-centre')}
-                      className="link-slide mt-5 inline-flex min-h-[44px] items-center gap-2 text-copy font-medium text-royal"
-                    >
+                    <ButtonLink href={localizedPath(lang, '/engagement-models/dedicated-centre')} size="sm" className="mt-7">
                       {model.title}
-                      <ArrowRight size={16} className="rtl:-scale-x-100" />
-                    </Link>
+                    </ButtonLink>
                   )}
                 </div>
-              </Reveal>
-            ))}
-          </ol>
+              </article>
+            </Reveal>
+          ))}
+        </ul>
 
-          <Reveal className="mt-12 max-w-measure">
-            <p className="border-s-2 border-royal ps-6 text-copy text-secondary">{m.note}</p>
-          </Reveal>
-        </div>
-      </section>
+        <Reveal className="mt-14 max-w-measure">
+          <p className="border-s-2 border-accent ps-6 text-copy text-fg-muted">{m.note}</p>
+        </Reveal>
+      </Section>
     </>
   )
 }
