@@ -1,7 +1,18 @@
+import type { Metadata } from 'next'
 import { getContent } from '@/lib/content'
 import type { Locale } from '@/lib/i18n'
+import { localizedPageMetadata } from '@/lib/metadata'
 import { PageHero } from '@/components/PageHero'
 import { Reveal } from '@/components/Reveal'
+import { Section } from '@/components/ui/Section'
+
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  const { lang } = await params
+  return localizedPageMetadata(lang, '/legal/privacy', (c) => ({
+    title: c.legal.privacy.hero.title,
+    description: c.legal.privacy.sections[0]?.paragraphs[0],
+  }))
+}
 
 export default async function PrivacyPage({ params }: { params: Promise<{ lang: Locale }> }) {
   const { lang } = await params
@@ -11,24 +22,22 @@ export default async function PrivacyPage({ params }: { params: Promise<{ lang: 
   return (
     <>
       <PageHero eyebrow={p.hero.eyebrow} title={p.hero.title} intro={p.hero.intro || undefined} />
-      <section className="bg-paper">
-        <div className="mx-auto max-w-3xl px-6 section-pad">
-          {p.sections.map((section, i) => (
-            <Reveal key={section.heading} delay={i * 0.04}>
-              <article className="mb-14">
-                <h2 className="text-h3 text-navy">{section.heading}</h2>
-                <div className="mt-4 space-y-5">
-                  {section.paragraphs.map((para, j) => (
-                    <p key={j} className="max-w-measure text-copy text-ink">
-                      {para}
-                    </p>
-                  ))}
-                </div>
-              </article>
-            </Reveal>
-          ))}
-        </div>
-      </section>
+      <Section tone="light" sheet narrow>
+        {p.sections.map((section, i) => (
+          <Reveal key={section.heading} delay={Math.min(i, 3) * 0.04}>
+            <article className="border-b border-line py-10 first:pt-0 last:border-b-0">
+              <h2 className="font-display wide text-h3 text-fg">{section.heading}</h2>
+              <div className="mt-5 space-y-5">
+                {section.paragraphs.map((para, j) => (
+                  <p key={j} className="max-w-measure text-copy text-fg-body">
+                    {para}
+                  </p>
+                ))}
+              </div>
+            </article>
+          </Reveal>
+        ))}
+      </Section>
     </>
   )
 }

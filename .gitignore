@@ -9,3 +9,9 @@ out
 .DS_Store
 .build-check
 .config
+# Admin database + private attachments (never deployed)
+/data/
+/storage/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm

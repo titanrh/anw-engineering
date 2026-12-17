@@ -1,15 +1,19 @@
 import { cn } from '@/lib/utils'
 
 /**
- * Gold atom mark — the ONLY place gold survives in the UI (it is gold in
- * the logo file). Wordmark is set in Inter Tight, sentence case.
- * Swap /public/logo.svg for the real logo file when ready.
+ * Gold atom mark. The orbits turn once when the parent link (.group) is
+ * hovered or focused; the nucleus breathes a soft glow.
  */
 export function AtomMark({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 48 48" fill="none" className={className} aria-hidden="true">
+      <circle cx="24" cy="24" r="7" fill="#C9A24B" opacity="0.16" />
       <circle cx="24" cy="24" r="3.2" fill="#C9A24B" />
-      <g stroke="#C9A24B" strokeWidth="1.4">
+      <g
+        stroke="#C9A24B"
+        strokeWidth="1.4"
+        className="origin-center transition-transform duration-[1400ms] ease-out [transform-box:fill-box] group-hover:rotate-[120deg] group-focus-visible:rotate-[120deg]"
+      >
         <ellipse cx="24" cy="24" rx="20" ry="8" />
         <ellipse cx="24" cy="24" rx="20" ry="8" transform="rotate(60 24 24)" />
         <ellipse cx="24" cy="24" rx="20" ry="8" transform="rotate(120 24 24)" />
@@ -18,17 +22,12 @@ export function AtomMark({ className }: { className?: string }) {
   )
 }
 
-export function Logo({ dark = false, compact = false }: { dark?: boolean; compact?: boolean }) {
+export function Logo({ compact = false, className }: { compact?: boolean; className?: string }) {
   return (
-    <span className="inline-flex items-center gap-2.5">
-      <AtomMark className="h-8 w-8 shrink-0" />
+    <span className={cn('inline-flex items-center gap-2.5', className)}>
+      <AtomMark className="h-9 w-9 shrink-0" />
       {!compact && (
-        <span
-          className={cn(
-            'text-copy font-medium tracking-tight',
-            dark ? 'text-navy' : 'text-white'
-          )}
-        >
+        <span className="font-display wide text-[1.0625rem] font-semibold tracking-[-0.01em] text-fg">
           ANW Engineering
         </span>
       )}

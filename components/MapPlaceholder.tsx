@@ -1,35 +1,36 @@
+import Image from 'next/image'
+import { isSecureExternalUrl, siteConfig } from '@/lib/site'
+import { NewTabNote } from './ExternalLink'
+
 /**
- * Minimal map placeholder for the Rabat design office.
- * Replace with a real map (embed or static image) when ready.
+ * Static map preview for the Rabat design office, linking to Google Maps.
+ * The map eases in on hover.
  */
-export function MapPlaceholder({ label }: { label: string }) {
+export function MapPlaceholder({ label, newTabLabel }: { label: string; newTabLabel: string }) {
+  const mapUrl = isSecureExternalUrl(siteConfig.address.mapUrl) ? siteConfig.address.mapUrl : undefined
+  const preview = (
+    <div className="relative h-56 w-full overflow-hidden bg-surface-raised">
+      <Image
+        src="/images/rabat-map.jpg"
+        alt={label}
+        fill
+        sizes="(min-width: 1024px) 460px, 100vw"
+        className="object-cover object-[50%_38%] transition-transform duration-700 ease-out group-hover:scale-105"
+      />
+    </div>
+  )
+
   return (
-    <figure className="border hairline">
-      <svg viewBox="0 0 400 240" className="h-52 w-full" role="img" aria-label={label}>
-        <defs>
-          <pattern id="mapgrid" width="32" height="32" patternUnits="userSpaceOnUse">
-            <path d="M32 0H0V32" fill="none" stroke="#0A1F4B" strokeOpacity="0.08" />
-          </pattern>
-        </defs>
-        <rect width="400" height="240" fill="#F3F4F8" />
-        <rect width="400" height="240" fill="url(#mapgrid)" />
-        <path
-          d="M40 240 C120 185 150 150 210 112 C260 82 300 55 360 0"
-          fill="none"
-          stroke="#1A3A8A"
-          strokeOpacity="0.3"
-          strokeWidth="6"
-          strokeLinecap="round"
-        />
-        <path d="M0 140 H400 M120 0 V240 M260 0 V240" stroke="#0A1F4B" strokeOpacity="0.12" strokeWidth="2" />
-        <g transform="translate(200 120)">
-          <circle r="22" fill="#1A3A8A" fillOpacity="0.1" />
-          <circle r="5" fill="#1A3A8A" />
-        </g>
-      </svg>
-      <figcaption className="border-t hairline px-4 py-3 font-mono text-small uppercase text-secondary">
-        {label}
-      </figcaption>
+    <figure className="group overflow-hidden rounded-panel border border-line">
+      {mapUrl ? (
+        <a href={mapUrl} target="_blank" rel="noopener noreferrer" className="block">
+          {preview}
+          <NewTabNote label={newTabLabel} />
+        </a>
+      ) : (
+        preview
+      )}
+      <figcaption className="border-t border-line bg-surface-raised px-5 py-3 text-small text-fg-muted">{label}</figcaption>
     </figure>
   )
 }

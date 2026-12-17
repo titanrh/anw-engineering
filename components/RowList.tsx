@@ -1,3 +1,4 @@
+import { cn, pad2 } from '@/lib/utils'
 import { Reveal } from './Reveal'
 
 export type RowItem = {
@@ -7,32 +8,53 @@ export type RowItem = {
 }
 
 /**
- * Editorial row list — replaces cards. Each row: mono index, title,
- * one-line description; the supporting sentence is always present in the
- * DOM and visible on mobile, focus and (on desktop) hover. Rows nudge 4px
- * on hover. Separated by hairlines, no boxes.
+ * Editorial row list. Each row: wide title, description, optional detail
+ * (always visible — nothing hides behind hover). On hover a Cherenkov line
+ * sweeps along the row's base and the title leans in. Numbers only when the
+ * rows really are a sequence (`numbered`).
  */
-export function RowList({ items, startIndex = 1 }: { items: RowItem[]; startIndex?: number }) {
+export function RowList({
+  items,
+  numbered = false,
+  startIndex = 1,
+}: {
+  items: RowItem[]
+  numbered?: boolean
+  startIndex?: number
+}) {
+  const List = numbered ? 'ol' : 'ul'
   return (
-    <ol className="border-t hairline">
+    <List className="border-t border-line">
       {items.map((item, i) => (
-        <Reveal key={item.title} delay={i * 0.05}>
-          <li className="group grid gap-2 border-b hairline py-7 transition-transform duration-150 hover:translate-x-1 rtl:hover:-translate-x-1 sm:grid-cols-12 sm:gap-6 sm:py-8">
-            <span className="font-mono text-small text-royal sm:col-span-1">
-              {String(startIndex + i).padStart(2, '0')}
+        <Reveal
+          as="li"
+          key={item.title}
+          delay={i * 0.07}
+          className="group relative grid gap-3 border-b border-line py-8 sm:grid-cols-12 sm:gap-8 sm:py-10"
+        >
+          <span
+            aria-hidden
+            className="absolute inset-x-0 -bottom-px h-px origin-left scale-x-0 bg-gradient-to-r from-glow via-ion to-transparent transition-transform duration-700 ease-out group-hover:scale-x-100 rtl:origin-right rtl:bg-gradient-to-l"
+          />
+          {numbered && (
+            <span className="font-mono text-small text-accent sm:col-span-1">
+              {pad2(startIndex + i)}
             </span>
-            <h3 className="text-h3 sm:col-span-4">{item.title}</h3>
-            <div className="sm:col-span-7">
-              <p className="text-copy text-ink">{item.text}</p>
-              {item.detail && (
-                <p className="mt-2 max-w-measure text-copy text-secondary transition-opacity duration-200 lg:opacity-0 lg:group-hover:opacity-100 lg:group-focus-within:opacity-100">
-                  {item.detail}
-                </p>
-              )}
-            </div>
-          </li>
+          )}
+          <h3
+            className={cn(
+              'font-display wide text-h3 text-fg transition-transform duration-500 ease-out group-hover:translate-x-2 rtl:group-hover:-translate-x-2',
+              numbered ? 'sm:col-span-4' : 'sm:col-span-5'
+            )}
+          >
+            {item.title}
+          </h3>
+          <div className="sm:col-span-7">
+            <p className="max-w-measure text-copy text-fg-body">{item.text}</p>
+            {item.detail && <p className="mt-2 max-w-measure text-copy text-fg-muted">{item.detail}</p>}
+          </div>
         </Reveal>
       ))}
-    </ol>
+    </List>
   )
 }

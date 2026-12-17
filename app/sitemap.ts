@@ -12,6 +12,7 @@ const routes = [
   '/quality',
   '/catalogue',
   '/contact',
+  '/news',
   '/legal/privacy',
   '/legal/legal-notice',
   '/legal/cookies',
@@ -19,7 +20,7 @@ const routes = [
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const allRoutes = featureFlags.showHtrPage ? [...routes, '/htr-pm600'] : routes
-  return allRoutes.flatMap((route) =>
+  const localizedEntries = allRoutes.flatMap((route) =>
     locales.map((lang) => ({
       url: `${siteConfig.url}/${lang}${route}`,
       lastModified: new Date(),
@@ -34,4 +35,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
       },
     }))
   )
+  return localizedEntries
 }

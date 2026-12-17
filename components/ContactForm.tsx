@@ -1,13 +1,34 @@
 'use client'
 
-import { useState } from 'react'
-import { useSearchParams } from 'next/navigation'
+import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, CheckCircle2, Loader2, Paperclip } from 'lucide-react'
+import { motion } from 'framer-motion'
 import { contactSchema, projectTypes } from '@/lib/validation'
 import type { Content } from '@/lib/content'
 import type { Locale } from '@/lib/i18n'
 
 type Status = 'idle' | 'loading' | 'success' | 'error'
+
+const UTM_FIELDS = [
+  ['utmSource', 'utm_source'],
+  ['utmMedium', 'utm_medium'],
+  ['utmCampaign', 'utm_campaign'],
+  ['utmTerm', 'utm_term'],
+  ['utmContent', 'utm_content'],
+] as const
+
+function appendAttribution(data: FormData) {
+  try {
+    data.set('sourcePage', window.location.pathname.slice(0, 300))
+    data.set('referrer', document.referrer.slice(0, 1000))
+    const search = new URLSearchParams(window.location.search)
+    for (const [field, param] of UTM_FIELDS) {
+      data.set(field, (search.get(param) ?? '').slice(0, 200))
+    }
+  } catch {
+    /* Attribution is best-effort; never block submission. */
+  }
+}
 
 /**
  * Contact / RFQ form. Posts multipart data (optional PDF ≤ 10 MB) to
@@ -18,17 +39,26 @@ type ContactFormContent = Pick<Content['contact'], 'form' | 'honeypotLabel'>
 
 export function ContactForm({ content, lang }: { content: ContactFormContent; lang: Locale }) {
   const c = content.form
-  const params = useSearchParams()
-  const preset = params.get('type')
   const [status, setStatus] = useState<Status>('idle')
   const [error, setError] = useState('')
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({})
   const [fileName, setFileName] = useState('')
+  const [projectType, setProjectType] = useState('')
+  const submittingRef = useRef(false)
+
+  useEffect(() => {
+    const preset = new URLSearchParams(window.location.search).get('type')
+    if (preset && (projectTypes as readonly string[]).includes(preset)) {
+      setProjectType(preset)
+    }
+  }, [])
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
+    if (submittingRef.current) return
     const form = e.currentTarget
     const data = new FormData(form)
+    appendAttribution(data)
 
     const uploadedFile = data.get('file')
     if (uploadedFile instanceof File && uploadedFile.size > 0) {
@@ -81,6 +111,7 @@ export function ContactForm({ content, lang }: { content: ContactFormContent; la
     }
 
     setFieldErrors({})
+    submittingRef.current = true
     setStatus('loading')
     setError('')
     try {
@@ -98,26 +129,38 @@ export function ContactForm({ content, lang }: { content: ContactFormContent; la
       setStatus('success')
       form.reset()
       setFileName('')
+      setProjectType('')
     } catch {
       setStatus('error')
       setError(c.errorMessage)
+    } finally {
+      submittingRef.current = false
     }
   }
 
   if (status === 'success') {
     return (
-      <div className="border-t-2 border-navy pt-10" role="status">
-        <CheckCircle2 className="text-royal" size={32} />
-        <h3 className="mt-5 text-h3 text-navy">{c.successTitle}</h3>
-        <p className="mt-3 max-w-measure text-copy text-secondary">{c.successMessage}</p>
-      </div>
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+        className="panel p-8 sm:p-10"
+        role="status"
+      >
+        <span className="relative grid h-14 w-14 place-items-center rounded-full bg-accent/10 text-accent">
+          <span aria-hidden data-loop="" className="absolute inset-0 animate-pulse-ring rounded-full bg-accent/20" />
+          <CheckCircle2 size={30} aria-hidden />
+        </span>
+        <h3 className="mt-6 font-display wide text-h3 text-fg">{c.successTitle}</h3>
+        <p className="mt-3 max-w-measure text-copy text-fg-body">{c.successMessage}</p>
+      </motion.div>
     )
   }
 
   const inputCls =
-    'w-full border-b border-navy/25 bg-transparent py-3 text-copy text-navy placeholder:text-secondary/60 transition-colors duration-150 focus:border-royal focus:outline-none'
-  const labelCls = 'block text-copy font-medium text-navy'
-  const errCls = 'mt-2 text-small text-[#B3261E]'
+    'field w-full rounded-none border-b border-fg/25 bg-transparent py-3 text-copy text-fg placeholder:text-fg-muted/60 transition-colors duration-200 hover:border-fg/50 focus:border-accent focus:outline-none aria-[invalid=true]:border-danger'
+  const labelCls = 'block text-small font-semibold text-fg'
+  const errCls = 'mt-2 text-small font-medium text-danger'
 
   const fieldError = (key: string) =>
     fieldErrors[key] ? <p id={`error-${key}`} className={errCls} role="alert">{fieldErrors[key]}</p> : null
@@ -134,14 +177,14 @@ export function ContactForm({ content, lang }: { content: ContactFormContent; la
       </div>
 
       <div className="grid gap-8 sm:grid-cols-2">
-        <div>
+        <div className="field-wrap">
           <label className={labelCls} htmlFor="name">
             {c.name} *
           </label>
           <input id="name" name="name" required maxLength={100} className={inputCls} autoComplete="name" aria-invalid={Boolean(fieldErrors.name)} aria-describedby={fieldErrors.name ? 'error-name' : undefined} />
           {fieldError('name')}
         </div>
-        <div>
+        <div className="field-wrap">
           <label className={labelCls} htmlFor="company">
             {c.company} *
           </label>
@@ -151,13 +194,13 @@ export function ContactForm({ content, lang }: { content: ContactFormContent; la
       </div>
 
       <div className="grid gap-8 sm:grid-cols-2">
-        <div>
+        <div className="field-wrap">
           <label className={labelCls} htmlFor="role">
             {c.role}
           </label>
           <input id="role" name="role" maxLength={100} className={inputCls} />
         </div>
-        <div>
+        <div className="field-wrap">
           <label className={labelCls} htmlFor="phone">
             {c.phone}
           </label>
@@ -165,7 +208,7 @@ export function ContactForm({ content, lang }: { content: ContactFormContent; la
         </div>
       </div>
 
-      <div>
+      <div className="field-wrap">
         <label className={labelCls} htmlFor="email">
           {c.email} *
         </label>
@@ -173,7 +216,7 @@ export function ContactForm({ content, lang }: { content: ContactFormContent; la
         {fieldError('email')}
       </div>
 
-      <div>
+      <div className="field-wrap">
         <label className={labelCls} htmlFor="projectType">
           {c.projectType} *
         </label>
@@ -181,9 +224,11 @@ export function ContactForm({ content, lang }: { content: ContactFormContent; la
           id="projectType"
           name="projectType"
           required
-          defaultValue={preset && (projectTypes as readonly string[]).includes(preset) ? preset : ''}
-          className={inputCls}
+          value={projectType}
+          onChange={(e) => setProjectType(e.target.value)}
+          className={`${inputCls} min-w-0 max-w-full`}
           aria-invalid={Boolean(fieldErrors.projectType)}
+          aria-describedby={fieldErrors.projectType ? 'error-projectType' : undefined}
         >
           <option value="" disabled>
             {c.projectTypePlaceholder}
@@ -197,7 +242,7 @@ export function ContactForm({ content, lang }: { content: ContactFormContent; la
         {fieldError('projectType')}
       </div>
 
-      <div>
+      <div className="field-wrap">
         <label className={labelCls} htmlFor="message">
           {c.message} *
         </label>
@@ -210,10 +255,10 @@ export function ContactForm({ content, lang }: { content: ContactFormContent; la
           {c.file}
         </span>
         <label
-          className="mt-2 flex min-h-[48px] cursor-pointer items-center gap-3 border-b border-dashed border-navy/30 py-3 text-copy text-secondary transition-colors duration-150 hover:border-royal focus-within:outline focus-within:outline-2 focus-within:outline-royal focus-within:outline-offset-2"
+          className="mt-3 flex min-h-[56px] min-w-0 max-w-full cursor-pointer items-center gap-3 rounded-2xl border border-dashed border-fg/30 px-4 py-3 text-copy text-fg-muted transition-colors duration-200 hover:border-accent hover:bg-accent/[0.04] focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent"
         >
-          <Paperclip size={18} className="shrink-0 text-royal" />
-          <span id="file-hint" className="truncate">{fileName || c.fileHint}</span>
+          <Paperclip size={18} className="shrink-0 text-accent" aria-hidden />
+          <span id="file-hint" className="min-w-0 flex-1 truncate">{fileName || c.fileHint}</span>
           <input
             id="file"
             name="file"
@@ -230,15 +275,15 @@ export function ContactForm({ content, lang }: { content: ContactFormContent; la
       </div>
 
       <div>
-        <label className="flex items-start gap-3 text-copy leading-relaxed text-secondary">
-          <input type="checkbox" name="consent" value="true" required aria-invalid={Boolean(fieldErrors.consent)} aria-describedby={fieldErrors.consent ? 'error-consent' : undefined} className="mt-1 h-4 w-4 shrink-0 accent-[#1A3A8A]" />
+        <label className="flex items-start gap-3 text-copy leading-relaxed text-fg-body">
+          <input id="consent" type="checkbox" name="consent" value="true" required aria-invalid={Boolean(fieldErrors.consent)} aria-describedby={fieldErrors.consent ? 'error-consent' : undefined} className="mt-1 h-5 w-5 shrink-0 accent-accent" />
           <span>{c.consent} *</span>
         </label>
         {fieldError('consent')}
       </div>
 
       {status === 'error' && !Object.keys(fieldErrors).length && (
-        <p role="alert" className="text-copy text-[#B3261E]">
+        <p role="alert" className="text-copy text-danger">
           {error}
         </p>
       )}
@@ -246,12 +291,15 @@ export function ContactForm({ content, lang }: { content: ContactFormContent; la
       <button
         type="submit"
         disabled={status === 'loading'}
-        className="inline-flex h-12 items-center gap-2 rounded-sm bg-navy px-8 text-copy font-medium text-white transition-colors duration-150 hover:bg-royal disabled:opacity-60"
+        data-magnetic=""
+        className="btn btn-primary"
       >
-        {status === 'loading' ? <Loader2 size={18} className="animate-spin" /> : <ArrowRight size={18} className="rtl:-scale-x-100" />}
         {c.submit}
+        <span aria-hidden className="btn-arrow">
+          {status === 'loading' ? <Loader2 size={16} className="animate-spin" /> : <ArrowRight size={16} />}
+        </span>
       </button>
-      <p className="text-small text-secondary">{c.privacyNote}</p>
+      <p className="text-small text-fg-muted">{c.privacyNote}</p>
     </form>
   )
 }
